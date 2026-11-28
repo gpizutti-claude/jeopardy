@@ -32,3 +32,7 @@ O banco foi reorganizado em 3 grupos, sem mudar nenhum ID:
 - Conhecimentos gerais: a antiga Conhecimentos gerais e Cultura pop e esporte.
 
 Por isso os prefixos dos IDs (REU, SJO, MED, CLI, HIS, PED, GER, POP) indicam a origem da pista, não o grupo atual.
+
+## Revisão geral (28/11/2026)
+
+Revisão de todas as 1.488 pistas, sem mudar nenhum ID. Foram corrigidas 105 pistas: a pergunta final do estudo RACAT, que tinha sido extraída com o texto da tela do jogo; o recorde de artilharia das Copas, atualizado para Messi com 18 gols em 2026; pistas fora do formato (lacunas, "Cite", "Qual o diagnóstico"); erros factuais; pistas que entregavam a resposta; pistas longas demais; e as explicações que faltavam nas 60 primeiras pistas de Reumatologia. O antes e o depois de cada mudança estão na aba REVISAO_GERAL da planilha de revisão.
