@@ -1,4 +1,4 @@
-# Jeopardy da Reumatologia
+# Quiz Show
 
 Jogo estilo Jeopardy para o navegador, com buzina pelo celular. Site: https://gpizutti-claude.github.io/jeopardy/
 
@@ -13,7 +13,7 @@ Jogo estilo Jeopardy para o navegador, com buzina pelo celular. Site: https://gp
 
 ## Como jogar
 
-1. No menu, escolha as equipes e a origem do painel: sorteio do banco (por tema), Excel no modelo `JeopardyQuestionTemplate` ou painel de exemplo.
+1. No menu, escolha as equipes e a origem do painel: sorteio do banco (por tema), Excel no modelo `modelos/Modelo_Quiz_Show.xlsx` (botão "Baixar modelo do Excel" no menu; o arquivo antigo `JeopardyQuestionTemplate` continua aceito) ou painel de exemplo.
 2. "Abrir sala" mostra o QR code para os celulares.
 3. Clique numa casa, leia a pista e aperte **Espaço**: as buzinas são liberadas e o cronômetro de 10 s começa sozinho. **R** mostra a resposta e a explicação; **Esc** volta ao painel.
 4. Há um Daily Double escondido em cada rodada. A equipe que o encontra aposta (pelo telão ou pelo celular) e responde sozinha.
@@ -30,3 +30,7 @@ O telão agenda a liberação para daqui a 600 ms no relógio do servidor. Cada 
 ## Visual
 
 Cores, fontes (Oswald, Libre Baskerville e Inter, do Google Fonts) e texturas são livres e apenas lembram o estilo do programa; o jogo não usa o logotipo, as músicas nem outros elementos de marca do Jeopardy.
+
+## Modelo de Excel
+
+`modelos/Modelo_Quiz_Show.xlsx` tem as abas INSTRUÇÕES, PAINEL (rodada 1 em A4:F33, rodada 2 em A35:F64, título em B1), PERGUNTA_FINAL (B1, B3, B4, B5), EXEMPLO e PROMPT_IA (texto pronto para pedir a uma IA que monte o painel). Para regenerá-lo: `python3 modelos/gerar_modelo.py`.

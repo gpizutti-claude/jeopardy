@@ -238,7 +238,7 @@ function comecar(modo) {
   } catch (e) { return aviso(e.message); }
   // pergunta final: sorteada do banco (ou a do arquivo, se não houver banco); removida se desligada
   if (!menu.final) painel.final = null;
-  else if (modo !== "sortear" && modo !== "pronto" && banco.length) painel.final = Banco.sortearFinal(banco, painel, op) || painel.final;
+  else if (modo !== "sortear" && modo !== "pronto" && !painel.final?.pista && banco.length) painel.final = Banco.sortearFinal(banco, painel, op);
   if (!duplo) painel.rodadas[2] = null;
   if (modo === "sortear" || modo === "pronto") {
     const ids = Banco.idsDoJogo(painel);
@@ -257,7 +257,7 @@ $("#btnMenu").onclick = () => { salvar(); equipesMenu = estado.equipes.map(q => 
 // =====================================================================
 function desenharPainel() {
   publicarHost();
-  $("#titulo").textContent = "JEOPARDY · " + (estado.painel.titulo || "");
+  $("#titulo").textContent = "QUIZ SHOW · " + (estado.painel.titulo || "");
   document.querySelectorAll("#topo [data-rodada]").forEach(b => {
     b.classList.toggle("ativo", +b.dataset.rodada === estado.rodada);
     b.disabled = !estado.painel.rodadas[b.dataset.rodada];
@@ -601,8 +601,8 @@ $("#arquivo").onchange = async ev => {
   catch (e) { aviso("Não foi possível ler o arquivo: " + e.message); }
 };
 function lerModelo(wb, nomeArquivo) {
-  const avisos = [], ws = wb.Sheets["JeopardyQuestionTemplate"];
-  if (!ws) throw new Error("a aba JeopardyQuestionTemplate não foi encontrada.");
+  const avisos = [], ws = wb.Sheets["PAINEL"] || wb.Sheets["JeopardyQuestionTemplate"];
+  if (!ws) throw new Error("a aba PAINEL não foi encontrada. Use o modelo disponível no menu.");
   const cel = (c, l) => { const v = ws[c + l]; return v ? String(v.v).trim() : ""; };
   const lerRodada = (inicio, n) => {
     const cats = []; let alguma = false;
@@ -630,7 +630,7 @@ function lerModelo(wb, nomeArquivo) {
     final = { categoria: g("B1"), pista: g("B3"), resposta: g("B4"), explicacao: g("B5") };
     if (!final.pista) { avisos.push("Aba PERGUNTA_FINAL sem pista em B3."); final = null; }
   } else avisos.push("Aba PERGUNTA_FINAL não encontrada; o jogo ficará sem pergunta final.");
-  const titulo = nomeArquivo.replace(/\.[^.]+$/, "").replace(/^Banco_Perguntas_Jeopardy_/i, "").replace(/_/g, " ");
+  const titulo = (wb.Sheets["PAINEL"] && cel("B", 1)) || nomeArquivo.replace(/\.[^.]+$/, "").replace(/^(Banco_Perguntas_Jeopardy_|Modelo_)/i, "").replace(/_/g, " ");
   return { painel: { titulo, rodadas: { 1: r1, 2: r2 }, final, origem: "excel" }, avisos };
 }
 function previa({ painel, avisos }) {
