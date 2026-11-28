@@ -7,6 +7,7 @@ Jogo estilo Jeopardy para o navegador, com buzina pelo celular. Site: https://gp
 - `telao.html` + `jogo.js`: tela projetada. Menu inicial, painel, pistas (com imagem opcional), Daily Double, pergunta final e placar.
 - `banco.js`: lê `banco/questoes.json` e sorteia painéis equilibrados (fácil nas linhas 1 e 2, média na 3, difícil nas 4 e 5), sem repetir categoria nem resposta no mesmo jogo.
 - `jogador.html?sala=ABCD`: celular do jogador. Buzina, aposta do Daily Double e aposta e resposta da pergunta final.
+  Ao entrar, o celular escolhe ser competidor (de uma equipe da lista ou de uma equipe nova, criada com o nome digitado) ou apresentador. Só um celular pode ser o apresentador: ele vê a resposta e a explicação da pista aberta e marca acertos e erros.
 - `sala.js`: sala online do telão (QR code, arbitragem da buzina, Daily Double e pergunta final pelo celular).
 - `rede.js`: Firebase Realtime Database, sincronização de relógio e classificação dos toques.
 

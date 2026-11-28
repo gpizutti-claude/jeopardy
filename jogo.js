@@ -84,7 +84,7 @@ function abrirMenu() {
   mostrarTela("menu");
   const salvo = carregar();
   equipesMenu ||= salvo?.equipes?.map(q => q.nome) || ["Equipe 1", "Equipe 2", "Equipe 3"];
-  desenharEquipesMenu();
+  desenharEquipesMenu(); window.salaEventos?.equipesMudaram(); publicarHost();
   $("#menuContinuar").style.display = salvo?.painel ? "" : "none";
   atualizarHistorico();
 }
@@ -95,12 +95,28 @@ function desenharEquipesMenu() {
     const l = document.createElement("div"); l.className = "equipe-linha";
     l.innerHTML = `<input type="text" maxlength="24" value="${esc(n)}" aria-label="Nome da equipe ${i + 1}"><button title="Remover equipe">×</button>`;
     l.querySelector("input").oninput = ev => { equipesMenu[i] = ev.target.value; };
-    l.querySelector("button").onclick = () => { if (equipesMenu.length > 1) { equipesMenu.splice(i, 1); desenharEquipesMenu(); } };
+    l.querySelector("input").onchange = () => window.salaEventos?.equipesMudaram();
+    l.querySelector("button").onclick = () => { if (equipesMenu.length > 1) { equipesMenu.splice(i, 1); desenharEquipesMenu(); window.salaEventos?.equipeRemovida(i); window.salaEventos?.equipesMudaram(); } };
     d.appendChild(l);
   });
   $("#menuAddEquipe").disabled = equipesMenu.length >= 8;
 }
-$("#menuAddEquipe").onclick = () => { equipesMenu.push(`Equipe ${equipesMenu.length + 1}`); desenharEquipesMenu(); };
+$("#menuAddEquipe").onclick = () => { equipesMenu.push(`Equipe ${equipesMenu.length + 1}`); desenharEquipesMenu(); window.salaEventos?.equipesMudaram(); };
+
+// Equipes vistas pela sala: as do menu (antes de começar) ou as do jogo em andamento.
+const noMenu = () => $("#menu").classList.contains("ativa") || !estado?.equipes;
+function nomesEquipes() { return noMenu() ? (equipesMenu || ["Equipe 1", "Equipe 2", "Equipe 3"]).map((n, i) => n.trim() || `Equipe ${i + 1}`) : estado.equipes.map(q => q.nome); }
+// Um celular pediu uma equipe com este nome: reaproveita a de mesmo nome ou cria uma nova. Devolve o número, ou -1 se estiver cheio.
+function equipeDoCelular(nome) {
+  const norm = t => String(t).normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
+  const lista = nomesEquipes(), achou = lista.findIndex(n => norm(n) === norm(nome));
+  if (achou >= 0) return achou;
+  if (lista.length >= 8) return -1;
+  if (noMenu()) { equipesMenu ||= lista; equipesMenu.push(nome); desenharEquipesMenu(); }
+  else { estado.equipes.push({ nome, pontos: 0 }); salvar(); desenharPlacar(); }
+  window.salaEventos?.equipesMudaram();
+  return lista.length;
+}
 
 // ---- modo, formato e pergunta final ----
 document.querySelectorAll(".modo").forEach(b => b.onclick = () => escolherModo(b.dataset.modo));
@@ -271,6 +287,7 @@ function desenharPlacar() {
     pl.appendChild(d);
   });
   const add = document.createElement("button"); add.id = "addEquipe"; add.textContent = "+"; add.title = "Adicionar equipe";
+  publicarHost();
   add.onclick = () => { if (estado.equipes.length < 8) { estado.equipes.push({ nome: `Equipe ${estado.equipes.length + 1}`, pontos: 0 }); salvar(); desenharPlacar(); window.salaEventos?.equipesMudaram(); } };
   pl.appendChild(add);
 }
@@ -280,7 +297,7 @@ function editarPontos(i) {
     <p>Pontos: <input id="novoPonto" type="number" value="${q.pontos}" style="width:140px"></p>
     <div class="botoes"><button id="remEquipe">Remover equipe</button><button onclick="fecharModal()">Cancelar</button><button class="primario" id="okPonto">Salvar</button></div>`);
   $("#okPonto").onclick = () => { q.pontos = +$("#novoPonto").value || 0; salvar(); desenharPlacar(); fecharModal(); };
-  $("#remEquipe").onclick = () => { if (estado.equipes.length > 1) { estado.equipes.splice(i, 1); if (estado.controle === i) estado.controle = null; salvar(); desenharPlacar(); window.salaEventos?.equipesMudaram(); } fecharModal(); };
+  $("#remEquipe").onclick = () => { if (estado.equipes.length > 1) { estado.equipes.splice(i, 1); if (estado.controle === i) estado.controle = null; else if (estado.controle > i) estado.controle--; salvar(); desenharPlacar(); window.salaEventos?.equipeRemovida(i); window.salaEventos?.equipesMudaram(); } fecharModal(); };
 }
 function pontuar(i, v) {
   estado.equipes[i].pontos += v;
@@ -348,8 +365,10 @@ function desenharAcoes() {
   const rev = document.createElement("button"); rev.textContent = "Mostrar resposta (R)"; rev.onclick = revelar;
   const vol = document.createElement("button"); vol.textContent = "Voltar ao painel (Esc)"; vol.onclick = fecharPista;
   a.append(rev, vol);
+  publicarHost();
 }
 function julgar(i, sinal) {
+  if (!atual || atual.final || !estado.equipes[i] || (atual.dd && atual.ddEquipe !== i)) return;
   atual.julgadas ||= {};
   if (atual.julgadas[i]) return;
   atual.julgadas[i] = sinal; pontuar(i, sinal * atual.valor);
@@ -371,7 +390,7 @@ window.aoResultadoBuzina = lista => {
   atual.vencedor = typeof eq === "number" ? eq : null;
   desenharAcoes();
 };
-function revelar() { if (!atual) return; $("#pista").classList.add("revelada"); pararCrono(); }
+function revelar() { if (!atual) return; $("#pista").classList.add("revelada"); pararCrono(); publicarHost(); }
 function fecharPista() {
   if (!atual) return;
   estado.usadas[atual.k] = true;
@@ -454,7 +473,7 @@ function instrucoesDD() {
     $("#ddNota").textContent = window.salaEventos?.ativa() ? "Os celulares desta equipe também podem digitar a aposta." : "";
     window.salaEventos?.dailyDouble?.(i, max);
   };
-  $("#ddEquipe").onchange = atualizar; atualizar();
+  $("#ddEquipe").onchange = atualizar; atualizar(); publicarHost();
   $("#ddValor").focus();
   $("#ddValor").addEventListener("keydown", e => { if (e.key === "Enter") confirmarDD(); });
   $("#ddOk").onclick = confirmarDD;
@@ -528,10 +547,7 @@ function desenharFinal() {
   if (fin.etapa === "revelar") fin.animou = true; // a virada das cartas acontece só uma vez
   if (fin.etapa === "pista") d.prepend($("#timer"));
   d.querySelectorAll(".chip").forEach(c => c.onclick = () => digitarFinal(+c.dataset.i));
-  d.querySelectorAll(".carta button").forEach(b => b.onclick = () => {
-    const i = +b.dataset.i, s = +b.dataset.s, ap = fin.apostas[i] ?? 0;
-    fin.julgadas[i] = s; estado.equipes[i].pontos += s * ap; salvar(); desenharPlacar(); desenharFinal();
-  });
+  d.querySelectorAll(".carta button").forEach(b => b.onclick = () => julgarFinal(+b.dataset.i, +b.dataset.s));
   $("#fPista") && ($("#fPista").onclick = () => {
     fin.etapa = "pista"; window.salaEventos?.finalPista?.(SEG_FINAL); desenharFinal();
     iniciarCrono(SEG_FINAL, () => { if (fin?.etapa === "pista") window.salaEventos?.finalFechar?.(); });
@@ -541,6 +557,12 @@ function desenharFinal() {
   $("#fPlacar") && ($("#fPlacar").onclick = () => { fin.etapa = "placar"; desenharFinal(); bip(523, .2); setTimeout(() => bip(659, .2), 180); setTimeout(() => bip(784, .5), 360); });
   $("#fSair") && ($("#fSair").onclick = sairFinal);
   $("#fMenu") && ($("#fMenu").onclick = () => { sairFinal(); $("#btnMenu").click(); });
+  publicarHost();
+}
+function julgarFinal(i, s) {
+  if (!fin || !["revelar", "correta"].includes(fin.etapa) || fin.julgadas[i] || !estado.equipes[i]) return;
+  const ap = fin.apostas[i] ?? 0;
+  fin.julgadas[i] = s; estado.equipes[i].pontos += s * ap; salvar(); desenharPlacar(); desenharFinal();
 }
 function digitarFinal(i) {
   const q = estado.equipes[i], ap = fin.etapa === "apostas";
@@ -558,7 +580,7 @@ function digitarFinal(i) {
 function sairFinal() {
   pararCrono(); $("#pista").prepend($("#timer"));
   $("#final").className = "sobre"; atual = null; fin = null;
-  window.salaEventos?.finalLimpar?.();
+  window.salaEventos?.finalLimpar?.(); publicarHost();
 }
 
 // =====================================================================
@@ -637,7 +659,38 @@ document.addEventListener("keydown", ev => {
 });
 
 function desenharTudo() { desenharPainel(); desenharPlacar(); }
-window.jeopardy = { estado: () => estado, pistaAtual: () => atual, desenharPlacar: () => estado && desenharPlacar() };
+
+// =====================================================================
+// APRESENTADOR (celular)
+// =====================================================================
+// O telão publica a pista aberta, com resposta e explicação, para o celular do apresentador.
+let hostAgendado = false;
+function publicarHost() {
+  if (hostAgendado || !window.salaEventos?.ativa()) return;
+  hostAgendado = true;
+  queueMicrotask(() => {
+    hostAgendado = false;
+    const naTela = $("#jogo").classList.contains("ativa") || !!fin;
+    const h = { tipo: "nenhuma", equipes: naTela && estado ? estado.equipes.map(q => ({ nome: q.nome, pontos: q.pontos })) : [] };
+    if (naTela && atual) Object.assign(h, { cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem });
+    if (naTela && atual && fin) Object.assign(h, { tipo: "final", etapa: fin.etapa, apostas: fin.apostas, respostas: fin.respostas, julgadas: fin.julgadas });
+    else if (naTela && atual) Object.assign(h, { tipo: "pista", valor: atual.valor, dd: !!atual.dd, ddEquipe: atual.ddEquipe ?? null,
+      liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada") });
+    window.salaEventos.host(JSON.parse(JSON.stringify(h)));
+  });
+}
+// Comandos que o apresentador manda pelo celular.
+window.aoComandoApresentador = c => {
+  if (!estado) return;
+  const i = +c.equipe, s = c.sinal > 0 ? 1 : -1;
+  if (c.acao === "julgar" && atual && !fin) julgar(i, s);
+  else if (c.acao === "liberar") liberar();
+  else if (c.acao === "revelar" && atual && !fin) revelar();
+  else if (c.acao === "fechar" && atual && !fin && !$("#dd").classList.contains("aberta")) fecharPista();
+  else if (c.acao === "julgarFinal") julgarFinal(i, s);
+  else if (c.acao === "finalCorreta" && fin?.etapa === "revelar") { fin.etapa = "correta"; desenharFinal(); }
+};
+window.jeopardy = { estado: () => estado, pistaAtual: () => atual, desenharPlacar: () => estado && desenharPlacar(), nomesEquipes, equipeDoCelular, publicarHost };
 Object.assign(window, { abrirModal, fecharModal, esc, bip, aviso });
 
 estado = carregar();
