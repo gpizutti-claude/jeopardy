@@ -11,3 +11,7 @@ Imagens: `imagens/manual1-*` vieram do painel manual 1 do Gustavo (origem a conf
 ## Painéis prontos
 
 `paineis.json` traz 10 painéis montados a partir do banco, com categorias e pistas variadas: Reumatologia geral I, II e III, Sjögren, Pediatria e provas, Reumatologia com Sjögren, Básico, História e cultura, Criativo e clínica e Grande mistura. Formato: `{versao, atualizadoEm, paineis: [{id, titulo, descricao, temas, rodadas: [[{nome, tema, pistas: [5 ids, do fácil ao difícil]} ×6], [...]], final: id}]}`. A rodada 1 é o painel único; a rodada 2 é a do painel duplo, com valores dobrados. A pergunta final é opcional no menu.
+
+## Pistas das provas de título da SBR
+
+Desde 28/11/2026, o banco inclui 226 pistas elaboradas a partir das provas de título de especialista da SBR (2012, 2017 e 2021 a 2025). Cada uma tem a tag `prova-titulo` e a tag `sbr-<ano>`, e a `fonte` traz "Prova de título SBR <ano>, questão <n>". A explicação termina citando a prova e a questão. Todas estão em `rascunho` até a revisão médica. Questões anuladas ou com gabarito desatualizado não foram usadas.
