@@ -124,11 +124,11 @@ function escolherModo(m) {
   menu.modo = m;
   document.querySelectorAll(".modo").forEach(b => b.classList.toggle("ativo", b.dataset.modo === m));
   $("#areaSortear").hidden = m !== "sortear"; $("#areaPronto").hidden = m !== "pronto"; $("#areaExcel").hidden = m !== "excel";
-  atualizarViabilidade();
+  atualizarViabilidade(); publicarHost();
 }
 function segmentado(id, aoMudar) {
   $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
-    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x === b)); aoMudar(b.dataset.v);
+    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x === b)); aoMudar(b.dataset.v); publicarHost();
   });
 }
 segmentado("#segFormato", v => { menu.formato = v; atualizarViabilidade(); });
@@ -170,7 +170,7 @@ function usarBanco(json, nome) {
     d.appendChild(b);
   });
   d.appendChild(todos);
-  function marcar() { d.querySelectorAll("[data-tema]").forEach(b => b.classList.toggle("ativo", menu.temas.has(b.dataset.tema))); atualizarViabilidade(); }
+  function marcar() { d.querySelectorAll("[data-tema]").forEach(b => b.classList.toggle("ativo", menu.temas.has(b.dataset.tema))); atualizarViabilidade(); publicarHost(); }
   marcar();
 }
 function atualizarViabilidade() {
@@ -193,7 +193,7 @@ function desenharProntos() {
     const b = document.createElement("button"); b.className = "pronto" + (menu.pronto === i ? " ativo" : "");
     const n = Array.isArray(p.rodadas) ? p.rodadas.filter(Boolean).length : Object.keys(p.rodadas || {}).length;
     b.innerHTML = `<b>${esc(p.titulo)}</b><small>${esc(p.descricao || "")}</small><small>${esc((p.temas || []).join(", "))} · ${n === 2 ? "único ou duplo" : "painel único"}</small>`;
-    b.onclick = () => { menu.pronto = i; desenharProntos(); };
+    b.onclick = () => { menu.pronto = i; desenharProntos(); publicarHost(); };
     d.appendChild(b);
   });
 }
@@ -256,6 +256,7 @@ $("#btnMenu").onclick = () => { salvar(); equipesMenu = estado.equipes.map(q => 
 // PAINEL E PLACAR
 // =====================================================================
 function desenharPainel() {
+  publicarHost();
   $("#titulo").textContent = "JEOPARDY · " + (estado.painel.titulo || "");
   document.querySelectorAll("#topo [data-rodada]").forEach(b => {
     b.classList.toggle("ativo", +b.dataset.rodada === estado.rodada);
@@ -472,18 +473,20 @@ function instrucoesDD() {
     $("#ddMax").textContent = "$" + max; $("#ddValor").max = max;
     $("#ddNota").textContent = window.salaEventos?.ativa() ? "Os celulares desta equipe também podem digitar a aposta." : "";
     window.salaEventos?.dailyDouble?.(i, max);
+    publicarHost();
   };
-  $("#ddEquipe").onchange = atualizar; atualizar(); publicarHost();
+  $("#ddEquipe").onchange = atualizar; atualizar();
+  $("#ddValor").oninput = publicarHost;
   $("#ddValor").focus();
   $("#ddValor").addEventListener("keydown", e => { if (e.key === "Enter") confirmarDD(); });
   $("#ddOk").onclick = confirmarDD;
 }
-window.aoApostaDD = v => { const c = $("#ddValor"); if (c && atual?.dd) { c.value = v; c.animate([{ background: "#ffe066" }, { background: "#fff" }], 600); } };
+window.aoApostaDD = v => { const c = $("#ddValor"); if (c && atual?.dd) { c.value = v; c.animate([{ background: "#ffe066" }, { background: "#fff" }], 600); publicarHost(); } };
 function confirmarDD() {
   const i = +$("#ddEquipe").value, max = maxDD(i);
   let v = Math.round(+$("#ddValor").value);
-  if (!(v >= 5)) { $("#ddNota").textContent = "Digite uma aposta de pelo menos $5."; return; }
-  if (v > max) { $("#ddNota").textContent = `A aposta máxima é $${max}.`; return; }
+  if (!(v >= 5)) { $("#ddNota").textContent = "Digite uma aposta de pelo menos $5."; publicarHost(); return; }
+  if (v > max) { $("#ddNota").textContent = `A aposta máxima é $${max}.`; publicarHost(); return; }
   atual.valor = v; atual.ddEquipe = i;
   $("#dd").className = "sobre";
   window.salaEventos?.dailyDoubleFim?.();
@@ -548,17 +551,23 @@ function desenharFinal() {
   if (fin.etapa === "pista") d.prepend($("#timer"));
   d.querySelectorAll(".chip").forEach(c => c.onclick = () => digitarFinal(+c.dataset.i));
   d.querySelectorAll(".carta button").forEach(b => b.onclick = () => julgarFinal(+b.dataset.i, +b.dataset.s));
-  $("#fPista") && ($("#fPista").onclick = () => {
-    fin.etapa = "pista"; window.salaEventos?.finalPista?.(SEG_FINAL); desenharFinal();
-    iniciarCrono(SEG_FINAL, () => { if (fin?.etapa === "pista") window.salaEventos?.finalFechar?.(); });
-  });
-  $("#fRevelar") && ($("#fRevelar").onclick = () => { fin.etapa = "revelar"; pararCrono(); $("#pista").prepend($("#timer")); window.salaEventos?.finalFechar?.(); desenharFinal(); bip(880, .15); });
-  $("#fCorreta") && ($("#fCorreta").onclick = () => { fin.etapa = "correta"; desenharFinal(); });
-  $("#fPlacar") && ($("#fPlacar").onclick = () => { fin.etapa = "placar"; desenharFinal(); bip(523, .2); setTimeout(() => bip(659, .2), 180); setTimeout(() => bip(784, .5), 360); });
+  $("#fPista") && ($("#fPista").onclick = finalMostrarPista);
+  $("#fRevelar") && ($("#fRevelar").onclick = finalRevelar);
+  $("#fCorreta") && ($("#fCorreta").onclick = finalCorreta);
+  $("#fPlacar") && ($("#fPlacar").onclick = finalPlacar);
   $("#fSair") && ($("#fSair").onclick = sairFinal);
-  $("#fMenu") && ($("#fMenu").onclick = () => { sairFinal(); $("#btnMenu").click(); });
+  $("#fMenu") && ($("#fMenu").onclick = finalNovoJogo);
   publicarHost();
 }
+function finalMostrarPista() {
+  if (fin?.etapa !== "apostas") return;
+  fin.etapa = "pista"; window.salaEventos?.finalPista?.(SEG_FINAL); desenharFinal();
+  iniciarCrono(SEG_FINAL, () => { if (fin?.etapa === "pista") window.salaEventos?.finalFechar?.(); });
+}
+function finalRevelar() { if (fin?.etapa !== "pista") return; fin.etapa = "revelar"; pararCrono(); $("#pista").prepend($("#timer")); window.salaEventos?.finalFechar?.(); desenharFinal(); bip(880, .15); }
+function finalCorreta() { if (fin?.etapa !== "revelar") return; fin.etapa = "correta"; desenharFinal(); }
+function finalPlacar() { if (!fin || !["revelar", "correta"].includes(fin.etapa)) return; fin.etapa = "placar"; desenharFinal(); bip(523, .2); setTimeout(() => bip(659, .2), 180); setTimeout(() => bip(784, .5), 360); }
+function finalNovoJogo() { sairFinal(); $("#btnMenu").click(); }
 function julgarFinal(i, s) {
   if (!fin || !["revelar", "correta"].includes(fin.etapa) || fin.julgadas[i] || !estado.equipes[i]) return;
   const ap = fin.apostas[i] ?? 0;
@@ -641,8 +650,8 @@ function previa({ painel, avisos }) {
 // =====================================================================
 // MODAL, ATALHOS E INÍCIO
 // =====================================================================
-function abrirModal(html) { $("#modalCaixa").innerHTML = html; $("#modal").className = "aberto"; }
-function fecharModal() { $("#modal").className = ""; }
+function abrirModal(html) { $("#modalCaixa").innerHTML = html; $("#modal").className = "aberto"; publicarHost(); }
+function fecharModal() { $("#modal").className = ""; publicarHost(); }
 function aviso(t) { abrirModal(`<p>${esc(t)}</p><div class="botoes"><button class="primario" onclick="fecharModal()">OK</button></div>`); }
 
 document.querySelectorAll("#topo [data-rodada]").forEach(b => b.onclick = () => { estado.rodada = +b.dataset.rodada; salvar(); desenharPainel(); });
@@ -670,25 +679,70 @@ function publicarHost() {
   hostAgendado = true;
   queueMicrotask(() => {
     hostAgendado = false;
-    const naTela = $("#jogo").classList.contains("ativa") || !!fin;
-    const h = { tipo: "nenhuma", equipes: naTela && estado ? estado.equipes.map(q => ({ nome: q.nome, pontos: q.pontos })) : [] };
-    if (naTela && atual) Object.assign(h, { cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem });
-    if (naTela && atual && fin) Object.assign(h, { tipo: "final", etapa: fin.etapa, apostas: fin.apostas, respostas: fin.respostas, julgadas: fin.julgadas });
-    else if (naTela && atual) Object.assign(h, { tipo: "pista", valor: atual.valor, dd: !!atual.dd, ddEquipe: atual.ddEquipe ?? null,
-      liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada") });
+    const modal = !$("#modal").classList.contains("aberto") ? "" : $("#qr") ? "O QR code da sala está aberto no telão." : $("#modalCaixa").innerText.replace(/\s+/g, " ").trim().slice(0, 240);
+    const naMenu = $("#menu").classList.contains("ativa");
+    const h = { tipo: "nenhuma", modal, equipes: !naMenu && estado ? estado.equipes.map(q => ({ nome: q.nome, pontos: q.pontos })) : [] };
+    if (naMenu) {
+      const salvo = carregar();
+      Object.assign(h, { tipo: "menu", continuar: !!salvo?.painel, modo: menu.modo, formato: menu.formato, final: menu.final,
+        temas: menu.temas ? [...menu.temas] : [], pronto: menu.pronto != null ? prontos[menu.pronto]?.titulo || "" : "", excel: painelExcel?.titulo || "",
+        equipesMenu: nomesEquipes() });
+    } else if (atual && fin) {
+      Object.assign(h, { tipo: "final", cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "",
+        etapa: fin.etapa, apostas: fin.apostas, respostas: fin.respostas, julgadas: fin.julgadas });
+    } else if (atual) {
+      const ddAberto = $("#dd").classList.contains("aberta");
+      Object.assign(h, { tipo: "pista", cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem,
+        valor: atual.valor, dd: !!atual.dd, ddEquipe: atual.ddEquipe ?? null,
+        liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada") });
+      if (atual.dd && atual.ddEquipe == null) Object.assign(h, {
+        ddFase: ddAberto && $("#dd").classList.contains("instrucoes") ? "aposta" : "animacao",
+        ddSel: $("#ddEquipe") ? +$("#ddEquipe").value : (estado.controle ?? 0), ddValor: $("#ddValor")?.value || "",
+        ddMax: estado.equipes.map((_, i) => maxDD(i)), ddNota: $("#ddNota")?.textContent || "" });
+    } else if (estado?.painel) {
+      const r = estado.rodada, cats = estado.painel.rodadas[r] || [];
+      Object.assign(h, { tipo: "painel", rodada: r, temR2: !!estado.painel.rodadas[2], temFinal: !!estado.painel.final, controle: estado.controle ?? null,
+        valores: VALORES[r], cats: cats.map((c, ci) => ({ nome: c.nome, usadas: [0, 1, 2, 3, 4].map(l => !!estado.usadas[`${r}-${ci}-${l}`]) })) });
+    }
     window.salaEventos.host(JSON.parse(JSON.stringify(h)));
   });
 }
-// Comandos que o apresentador manda pelo celular.
+// Comandos que o apresentador manda pelo celular: tudo o que o mouse e o teclado fazem no telão.
 window.aoComandoApresentador = c => {
+  const a = c.acao, i = +c.equipe, s = c.sinal > 0 ? 1 : -1;
+  if (a === "fecharAviso") { fecharModal(); publicarHost(); return; }
+  if ($("#menu").classList.contains("ativa")) {
+    fecharModal();
+    if (a === "comecar") comecar(menu.modo);
+    else if (a === "continuar") $("#menuContinuar").click();
+    publicarHost(); return;
+  }
   if (!estado) return;
-  const i = +c.equipe, s = c.sinal > 0 ? 1 : -1;
-  if (c.acao === "julgar" && atual && !fin) julgar(i, s);
-  else if (c.acao === "liberar") liberar();
-  else if (c.acao === "revelar" && atual && !fin) revelar();
-  else if (c.acao === "fechar" && atual && !fin && !$("#dd").classList.contains("aberta")) fecharPista();
-  else if (c.acao === "julgarFinal") julgarFinal(i, s);
-  else if (c.acao === "finalCorreta" && fin?.etapa === "revelar") { fin.etapa = "correta"; desenharFinal(); }
+  if ($("#modal").classList.contains("aberto") && !["julgar", "julgarFinal", "pontos"].includes(a)) fecharModal(); // ex.: QR code ainda aberto
+  if (a === "abrirCasa" && !atual) {
+    const r = estado.rodada, ncat = (estado.painel.rodadas[r] || []).length, ci = +c.ci, l = +c.l;
+    if (ci >= 0 && ci < ncat && l >= 0 && l < 5 && !estado.usadas[`${r}-${ci}-${l}`]) abrirCasa(ci, l, document.querySelectorAll("#painel .casa")[l * ncat + ci]);
+  }
+  else if (a === "rodada" && !atual && estado.painel.rodadas[+c.n]) { estado.rodada = +c.n; salvar(); desenharPainel(); }
+  else if (a === "abrirFinal" && !atual) abrirFinal();
+  else if (a === "pontos" && estado.equipes[i]) { estado.equipes[i].pontos = Math.round(+c.valor || 0); salvar(); desenharPlacar(); }
+  else if (a === "julgar" && atual && !fin) julgar(i, s);
+  else if (a === "liberar") liberar();
+  else if (a === "revelar" && atual && !fin) revelar();
+  else if (a === "fechar" && atual && !fin && !$("#dd").classList.contains("aberta")) fecharPista();
+  else if (a === "ddEquipe" && $("#ddEquipe") && estado.equipes[i]) { $("#ddEquipe").value = String(i); $("#ddEquipe").onchange(); }
+  else if (a === "ddConfirmar" && atual?.dd && $("#ddEquipe")) {
+    if (estado.equipes[i]) { $("#ddEquipe").value = String(i); $("#ddEquipe").onchange(); }
+    $("#ddValor").value = c.valor; confirmarDD();
+  }
+  else if (a === "julgarFinal") julgarFinal(i, s);
+  else if (a === "finalPista") finalMostrarPista();
+  else if (a === "finalRevelar") finalRevelar();
+  else if (a === "finalCorreta") finalCorreta();
+  else if (a === "finalPlacar") finalPlacar();
+  else if (a === "finalSair" && fin) sairFinal();
+  else if (a === "finalNovoJogo" && fin) finalNovoJogo();
+  publicarHost();
 };
 window.jeopardy = { estado: () => estado, pistaAtual: () => atual, desenharPlacar: () => estado && desenharPlacar(), nomesEquipes, equipeDoCelular, publicarHost };
 Object.assign(window, { abrirModal, fecharModal, esc, bip, aviso });

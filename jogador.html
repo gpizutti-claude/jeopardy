@@ -66,7 +66,25 @@
   .h-equipe .marca { grid-column: 2 / 4; font-weight: 700; }
   .h-acoes { display: grid; gap: 8px; } .h-acoes button { background: #2a336b; font-size: 17px; }
   .h-acoes button.prim { background: #f4c542; color: #000; }
-  .h-placar { font-size: 14px; opacity: .85; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .h-nota { font-size: 14px; opacity: .8; margin: 0; }
+  .h-aviso { background: #fff3c4; color: #222; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .h-aviso span { flex: 1; } .h-aviso button { border: 0; border-radius: 8px; padding: 8px 10px; background: #222; color: #fff; font-weight: 700; }
+  .h-topo2 { display: flex; flex-direction: column; gap: 6px; }
+  .h-seg { display: flex; gap: 6px; } .h-seg button { flex: 1; border: 2px solid rgba(255,255,255,.25); background: transparent; color: #fff; border-radius: 10px; padding: 10px 6px; font-size: 15px; font-weight: 700; }
+  .h-seg button.ativo { background: #f4c542; color: #000; border-color: #f4c542; }
+  .h-grade { display: grid; gap: 4px; }
+  .h-cat { font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.15; padding: 4px 2px; background: #0b1f8f; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; min-height: 52px; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+  .h-casa { border: 0; border-radius: 8px; background: #1a2bd0; color: #f4c542; font-size: 17px; font-weight: 900; padding: 14px 0; }
+  .h-casa:disabled { background: rgba(255,255,255,.06); }
+  .h-dd { font-size: 34px; color: #f4c542; text-align: center; margin: 8px 0; }
+  .h-campo { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .h-campo select, .h-campo input { font-size: 20px; padding: 10px; border-radius: 10px; border: 0; }
+  .h-ajuste { background: rgba(255,255,255,.05); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .h-ajuste summary { cursor: pointer; line-height: 1.5; }
+  .h-pt { display: grid; grid-template-columns: 1fr 110px auto; gap: 8px; align-items: center; margin-top: 8px; }
+  .h-pt input { font-size: 17px; padding: 8px; border-radius: 8px; border: 0; width: 100%; }
+  .h-pt button { border: 0; border-radius: 8px; padding: 9px 12px; background: #2a336b; color: #fff; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -228,45 +246,92 @@ function comando(acao, extra = {}) {
   set(ref(db, `salas/${codigo}/comando`), { id: Math.random().toString(36).slice(2, 10), acao, ...extra, em: serverTimestamp() });
   vibrar(30);
 }
+// O que o apresentador está digitando não pode sumir quando o telão manda uma atualização.
+let hostContexto = null; const digitados = {};
 function desenharHost(h) {
   const c = $("#hCorpo"), eqs = h.equipes || [];
-  const placar = eqs.length ? `<div class="h-placar">${eqs.map(q => `<span>${esc(q.nome)}: <b>${din(q.pontos)}</b></span>`).join("")}</div>` : "";
+  const ctx = [h.tipo, h.cat, h.etapa, h.rodada].join("|");
+  if (ctx !== hostContexto) { hostContexto = ctx; for (const k in digitados) delete digitados[k]; }
+  const foco = document.activeElement?.id;
   const segredo = `<div class="segredo"><div class="resp">${esc(h.resposta)}</div>${h.explicacao ? `<div class="expl">${esc(h.explicacao)}</div>` : ""}</div>`;
-  if (h.tipo === "pista") {
+  const aviso = h.modal ? `<div class="h-aviso"><span>${esc(h.modal)}</span><button data-a="fecharAviso">Fechar no telão</button></div>` : "";
+  let html = "";
+  if (h.tipo === "menu") {
+    const origem = h.modo === "pronto" ? `painel pronto${h.pronto ? `: ${esc(h.pronto)}` : " (nenhum escolhido)"}`
+      : h.modo === "excel" ? `Excel${h.excel ? `: ${esc(h.excel)}` : " (nenhum arquivo)"}` : `sorteio do banco${h.temas?.length ? ` (${esc(h.temas.join(", "))})` : ""}`;
+    html = `<div class="h-rotulo">Menu do telão</div>
+      <p class="h-pista">Painel: ${origem}<br>Formato: ${h.formato === "duplo" ? "painel duplo" : "painel único"}, ${h.final ? "com" : "sem"} pergunta final<br>Equipes: ${esc((h.equipesMenu || []).join(", "))}</p>
+      <p class="h-nota">As opções são escolhidas no telão. Daqui você começa o jogo com elas.</p>
+      <div class="h-acoes"><button class="prim" data-a="comecar">Começar o jogo</button>${h.continuar ? `<button data-a="continuar">Continuar jogo salvo</button>` : ""}</div>`;
+  } else if (h.tipo === "painel") {
+    const n = h.cats.length;
+    html = `<div class="h-topo2">
+        <div class="h-seg">${[1, 2].map(r => r === 1 || h.temR2 ? `<button data-a="rodada" data-n="${r}" class="${h.rodada === r ? "ativo" : ""}">Rodada ${r}</button>` : "").join("")}
+        ${h.temFinal ? `<button data-a="abrirFinal">Final</button>` : ""}</div>
+        ${h.controle != null && eqs[h.controle] ? `<div class="h-nota">Escolhe agora: <b>${esc(eqs[h.controle].nome)}</b></div>` : ""}</div>
+      <div class="h-grade" style="grid-template-columns:repeat(${n},1fr)">
+        ${h.cats.map(c => `<div class="h-cat">${esc(c.nome)}</div>`).join("")}
+        ${[0, 1, 2, 3, 4].map(l => h.cats.map((c, ci) => `<button class="h-casa" data-ci="${ci}" data-l="${l}" ${c.usadas[l] ? "disabled" : ""}>${c.usadas[l] ? "" : h.valores[l]}</button>`).join("")).join("")}
+      </div>
+      <p class="h-nota">Toque na casa que a equipe escolheu.</p>`;
+  } else if (h.tipo === "pista" && h.dd && h.ddEquipe == null) {
+    if (h.ddFase !== "aposta") html = `<div class="h-rotulo">${esc(h.cat)}</div><h2 class="h-dd">Daily Double!</h2>${segredo}`;
+    else {
+      const sel = h.ddSel ?? 0, max = h.ddMax?.[sel] ?? 0;
+      html = `<div class="h-rotulo">${esc(h.cat)} · Daily Double</div>${segredo}
+        <label class="h-campo">Equipe <select id="hDdEquipe">${eqs.map((q, i) => `<option value="${i}" ${i === sel ? "selected" : ""}>${esc(q.nome)}</option>`).join("")}</select></label>
+        <label class="h-campo">Aposta (de $5 até $${max}) <input id="hDdValor" type="number" inputmode="numeric" min="5" max="${max}" value="${esc(h.ddValor)}"></label>
+        ${h.ddNota ? `<p class="h-nota">${esc(h.ddNota)}</p>` : ""}
+        <div class="h-acoes"><button class="prim" id="hDdOk">Mostrar a pista</button></div>`;
+    }
+  } else if (h.tipo === "pista") {
     const jul = h.julgadas || {}, valor = h.valor;
     let ordem = eqs.map((_, i) => i);
-    if (h.dd) ordem = h.ddEquipe == null ? [] : [h.ddEquipe];
+    if (h.dd) ordem = [h.ddEquipe];
     else if (h.vencedor != null) ordem = [h.vencedor, ...ordem.filter(i => i !== h.vencedor)];
     const linhas = ordem.map(i => {
       const j = jul[i];
       return `<div class="h-equipe ${h.vencedor === i ? "vencedor" : ""}"><div class="n">${esc(eqs[i]?.nome)}<small>${h.vencedor === i ? "buzinou primeiro · " : ""}${din(eqs[i]?.pontos ?? 0)}</small></div>
         ${j ? `<div class="marca">${j > 0 ? "✓ acertou" : "✗ errou"}</div>` : `<button class="certo" data-i="${i}" data-s="1">✓ +${valor}</button><button class="errado" data-i="${i}" data-s="-1">✗ −${valor}</button>`}</div>`;
     }).join("");
-    c.innerHTML = `<div class="h-rotulo">${esc(h.cat)} · ${h.dd ? "Daily Double" + (h.ddEquipe != null ? ` · aposta $${valor}` : "") : "$" + valor}</div>
-      <div class="h-pista">${esc(h.pista)}${h.imagem ? " <i>(pista com imagem)</i>" : ""}</div>${segredo}
-      ${h.dd && h.ddEquipe == null ? `<p>Aguardando a aposta no telão.</p>` : linhas}
-      <div class="h-acoes">${!h.dd && !h.liberada ? `<button class="prim" data-a="liberar">Liberar buzina</button>` : ""}
+    html = `<div class="h-rotulo">${esc(h.cat)} · ${h.dd ? `Daily Double · aposta $${valor}` : "$" + valor}</div>
+      <div class="h-pista">${esc(h.pista)}${h.imagem ? " <i>(pista com imagem)</i>" : ""}</div>${segredo}${linhas}
+      <div class="h-acoes">${!h.dd && !h.liberada ? `<button class="prim" data-a="liberar">Liberar buzina e cronômetro</button>` : ""}
         ${h.revelada ? "" : `<button data-a="revelar">Mostrar resposta no telão</button>`}
-        ${h.dd && h.ddEquipe == null ? "" : `<button data-a="fechar">Voltar ao painel</button>`}</div>`;
+        <button data-a="fechar">Voltar ao painel</button></div>`;
   } else if (h.tipo === "final") {
     const ap = h.apostas || {}, rs = h.respostas || {}, jul = h.julgadas || {}, n = eqs.length;
     const conta = o => eqs.filter((_, i) => o[i] != null && o[i] !== "").length;
     let meio = "";
-    if (h.etapa === "apostas") meio = `<p>Apostas registradas: <b>${conta(ap)} de ${n}</b>. Mostre a pista no telão quando todos apostarem.</p>`;
-    else if (h.etapa === "pista") meio = `<p>Respostas recebidas: <b>${conta(rs)} de ${n}</b>.</p>`;
+    if (h.etapa === "apostas") meio = `<p>Apostas registradas: <b>${conta(ap)} de ${n}</b>.</p>
+      <div class="h-acoes"><button class="prim" data-a="finalPista">Mostrar a pista (30 s)</button><button data-a="finalSair">Cancelar e voltar ao painel</button></div>`;
+    else if (h.etapa === "pista") meio = `<p>Respostas recebidas: <b>${conta(rs)} de ${n}</b>.</p>
+      <div class="h-acoes"><button class="prim" data-a="finalRevelar">Encerrar e revelar respostas</button></div>`;
     else if (h.etapa === "revelar" || h.etapa === "correta") meio = eqs.map((q, i) => {
       const j = jul[i];
       return `<div class="h-equipe"><div class="n">${esc(q.nome)}<small>“${esc(rs[i] || "sem resposta")}” · aposta $${ap[i] ?? 0}</small></div>
         ${j ? `<div class="marca">${j > 0 ? "✓ acertou" : "✗ errou"}</div>` : `<button class="certo" data-f="${i}" data-s="1">✓</button><button class="errado" data-f="${i}" data-s="-1">✗</button>`}</div>`;
-    }).join("") + (h.etapa === "revelar" ? `<div class="h-acoes"><button data-a="finalCorreta">Mostrar resposta correta no telão</button></div>` : "");
-    c.innerHTML = `<div class="h-rotulo">Pergunta final · ${esc(h.cat)}</div><div class="h-pista">${esc(h.pista)}</div>${segredo}${meio}`;
+    }).join("") + `<div class="h-acoes">${h.etapa === "revelar" ? `<button data-a="finalCorreta">Mostrar resposta correta no telão</button>` : ""}<button class="prim" data-a="finalPlacar">Placar final</button></div>`;
+    else if (h.etapa === "placar") meio = `<div class="h-acoes"><button data-a="finalSair">Voltar ao painel</button><button class="prim" data-a="finalNovoJogo">Novo jogo (menu)</button></div>`;
+    html = `<div class="h-rotulo">Pergunta final · ${esc(h.cat)}</div>${h.etapa === "apostas" ? "" : `<div class="h-pista">${esc(h.pista)}</div>`}${segredo}${meio}`;
   } else {
-    c.innerHTML = `<p>Nenhuma pista aberta. Quando uma casa for escolhida no telão, a resposta aparece aqui.</p>`;
+    html = `<p>Aguardando o telão.</p>`;
   }
-  c.insertAdjacentHTML("beforeend", placar);
+  const placar = eqs.length ? `<details class="h-ajuste"><summary>Placar${eqs.map(q => ` · ${esc(q.nome)} <b>${din(q.pontos)}</b>`).join("")}</summary>
+    ${eqs.map((q, i) => `<div class="h-pt"><span>${esc(q.nome)}</span><input id="hPt${i}" type="number" inputmode="numeric" value="${q.pontos}"><button data-pt="${i}">Salvar</button></div>`).join("")}</details>` : "";
+  const aberto = c.querySelector(".h-ajuste")?.open;
+  c.innerHTML = aviso + html + placar;
+  if (aberto) c.querySelector(".h-ajuste").open = true;
+  for (const [id, v] of Object.entries(digitados)) { const el = document.getElementById(id); if (el) el.value = v; }
+  if (foco && document.getElementById(foco)) document.getElementById(foco).focus();
+  c.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => { digitados[el.id] = el.value; }));
   c.querySelectorAll("[data-i]").forEach(b => b.onclick = () => comando("julgar", { equipe: +b.dataset.i, sinal: +b.dataset.s }));
   c.querySelectorAll("[data-f]").forEach(b => b.onclick = () => comando("julgarFinal", { equipe: +b.dataset.f, sinal: +b.dataset.s }));
-  c.querySelectorAll("[data-a]").forEach(b => b.onclick = () => comando(b.dataset.a));
+  c.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => comando("abrirCasa", { ci: +b.dataset.ci, l: +b.dataset.l }));
+  c.querySelectorAll("[data-a]").forEach(b => b.onclick = () => comando(b.dataset.a, b.dataset.n ? { n: +b.dataset.n } : {}));
+  c.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { const i = +b.dataset.pt; comando("pontos", { equipe: i, valor: +$("#hPt" + i).value || 0 }); delete digitados["hPt" + i]; });
+  $("#hDdEquipe") && ($("#hDdEquipe").onchange = () => { delete digitados.hDdEquipe; comando("ddEquipe", { equipe: +$("#hDdEquipe").value }); });
+  $("#hDdOk") && ($("#hDdOk").onclick = () => { comando("ddConfirmar", { equipe: +$("#hDdEquipe").value, valor: +$("#hDdValor").value || 0 }); delete digitados.hDdValor; });
 }
 $("#hOcultar").onclick = () => { const o = document.body.classList.toggle("oculto"); $("#hOcultar").textContent = o ? "Mostrar respostas" : "Ocultar respostas"; };
 
