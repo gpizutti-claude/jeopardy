@@ -1,0 +1,576 @@
+// Lógica do telão: menu, painel, pistas, Daily Double, pergunta final e placar.
+"use strict";
+
+const VALORES = { 1: [100, 200, 300, 400, 500], 2: [200, 400, 600, 800, 1000] };
+const CHAVE = "jeopardy-telao-v2", CHAVE_HIST = "jeopardy-historico-v1";
+const SEG_BUZINA = 10, SEG_DD = 15, SEG_FINAL = 30;
+
+// ---------- Painel de exemplo ----------
+const p = (pista, resposta, explicacao, dificuldade) => ({ pista, resposta, explicacao, dificuldade });
+const EXEMPLO = {
+  titulo: "Painel de exemplo", origem: "exemplo",
+  rodadas: {
+    1: [
+      { nome: "Artrites", pistas: [
+        p("ESTE autoanticorpo, dirigido contra a porção Fc da IgG, é o clássico da artrite reumatoide.", "Fator reumatoide.", "Positivo em cerca de 70 a 80% dos casos, mas pouco específico: aparece em idosos, hepatite C e outras doenças."),
+        p("ESTE anticorpo é mais específico que o fator reumatoide para artrite reumatoide.", "Anti-CCP.", "Especificidade em torno de 95%; pode preceder a doença em anos e indica pior prognóstico erosivo."),
+        p("ESTE sinal ultrassonográfico da gota é uma linha hiperecoica sobre a cartilagem.", "Sinal do duplo contorno.", "Representa depósito de urato monossódico na superfície da cartilagem hialina."),
+        p("ESTA articulação costuma ser poupada na artrite reumatoide e acometida na osteoartrite das mãos.", "Interfalângica distal.", "Nódulos de Heberden ocorrem nas IFD na osteoartrite; a AR prefere MCF, IFP e punhos."),
+        p("ESTE cristal tem birrefringência positiva fraca à luz polarizada.", "Pirofosfato de cálcio.", "Cristais romboides; o urato é em agulha com birrefringência negativa forte.") ] },
+      { nome: "Lúpus", pistas: [
+        p("ESTE exame de triagem é positivo em mais de 95% dos pacientes com lúpus.", "FAN.", "Alta sensibilidade e baixa especificidade; é critério de entrada no ACR/EULAR 2019."),
+        p("ESTE anticorpo é muito específico para lúpus e acompanha a atividade da nefrite.", "Anti-DNA de dupla hélice.", "Os títulos sobem com a atividade renal, junto com o consumo de complemento."),
+        p("ESTA lesão de pele em asa de borboleta poupa o sulco nasolabial.", "Eritema malar.", "Lesão do lúpus cutâneo agudo, fotossensível."),
+        p("ESTE antimalárico é recomendado para quase todos os pacientes com lúpus.", "Hidroxicloroquina.", "Reduz surtos, trombose e mortalidade; exige rastreio oftalmológico."),
+        p("ESTE anticorpo materno associa-se ao bloqueio cardíaco congênito.", "Anti-Ro/SSA.", "Atravessa a placenta e lesa o sistema de condução fetal; a hidroxicloroquina reduz o risco.") ] },
+      { nome: "Vasculites", pistas: [
+        p("ESTA vasculite de grandes vasos causa cefaleia e claudicação de mandíbula em idosos.", "Arterite de células gigantes.", "Risco de amaurose; corticoide em dose alta não deve esperar a biópsia."),
+        p("ESTE ANCA, de padrão citoplasmático, associa-se à granulomatose com poliangiite.", "Anti-PR3 (c-ANCA).", "O anti-MPO (p-ANCA) associa-se mais à poliangiite microscópica."),
+        p("ESTA vasculite da infância cursa com púrpura palpável, dor abdominal e artrite.", "Vasculite por IgA (Henoch-Schönlein).", "A vasculite mais comum da infância; acompanhar a função renal."),
+        p("ESTA doença causa aftas orais e genitais recorrentes e uveíte.", "Doença de Behçet.", "Vasculite de vasos de todos os calibres; teste de patergia pode ser positivo."),
+        p("ESTA vasculite com asma e eosinofilia era chamada de Churg-Strauss.", "Granulomatose eosinofílica com poliangiite.", "ANCA positivo em cerca de 40%, geralmente anti-MPO.") ] },
+      { nome: "Sjögren", pistas: [
+        p("ESTE sintoma faz o paciente precisar de água para engolir um biscoito seco.", "Xerostomia.", "Boca seca; é pergunta de triagem nos critérios de classificação."),
+        p("ESTAS glândulas, à frente das orelhas, aumentam de forma recorrente.", "Parótidas.", "Aumento persistente de parótida levanta suspeita de linfoma."),
+        p("ESTE teste mede a produção de lágrima com uma tira de papel.", "Teste de Schirmer.", "Positivo se até 5 mm em 5 minutos."),
+        p("ESTE achado da biópsia de glândula salivar labial vale 3 pontos nos critérios de 2016.", "Focus score maior ou igual a 1.", "O outro item de 3 pontos é o anti-Ro/SSA positivo."),
+        p("ESTA neoplasia tem risco muito aumentado no Sjögren.", "Linfoma não Hodgkin (MALT).", "Fatores de risco: parotidomegalia, púrpura, crioglobulinemia e C4 baixo.") ] },
+      { nome: "Espondiloartrites", pistas: [
+        p("ESTE alelo HLA é o mais associado à espondilite anquilosante.", "HLA-B27.", "Presente em cerca de 90% dos pacientes com EA em populações europeias."),
+        p("ESTA inflamação da inserção de tendões e ligamentos é típica das espondiloartrites.", "Entesite.", "O calcâneo (Aquiles e fáscia plantar) é local clássico."),
+        p("ESTE dedo em salsicha é comum na artrite psoriásica.", "Dactilite.", "Inflamação do dedo inteiro, de tendões e articulações."),
+        p("ESTE teste mede a mobilidade da coluna lombar em flexão.", "Teste de Schober.", "Aumento menor que 5 cm a partir de 10 cm sugere limitação."),
+        p("ESTA manifestação ocular é a extra-articular mais comum da espondilite.", "Uveíte anterior aguda.", "Unilateral, alternante, com dor e vermelhidão.") ] },
+      { nome: "Farmacologia", pistas: [
+        p("ESTA vitamina é prescrita junto com o metotrexato para reduzir efeitos adversos.", "Ácido fólico.", "Reduz mucosite, alterações hepáticas e citopenias."),
+        p("ESTE exame rastreia tuberculose latente antes do anti-TNF.", "PPD ou IGRA.", "Se positivo, tratar a infecção latente antes ou junto do início."),
+        p("ESTE antídoto é usado na intoxicação por metotrexato.", "Ácido folínico (leucovorina).", "Contorna o bloqueio da di-hidrofolato redutase."),
+        p("ESTE inibidor da xantina oxidase é o hipouricemiante mais usado.", "Alopurinol.", "Iniciar em dose baixa e titular; atenção ao HLA-B*58:01."),
+        p("ESTES exames oftalmológicos monitoram a toxicidade da hidroxicloroquina.", "Campo visual e OCT.", "Rastreio anual após 5 anos de uso, ou antes se houver fatores de risco.") ] },
+    ],
+    2: null,
+  },
+  final: { categoria: "Critérios", pista: "Nos critérios ACR/EULAR 2016 para Sjögren, ESTES dois itens valem 3 pontos cada.",
+    resposta: "Anti-Ro/SSA e focus score maior ou igual a 1.", explicacao: "Os demais itens valem 1 ponto; a classificação exige 4 pontos." },
+};
+EXEMPLO.rodadas[1].forEach(c => c.pistas.forEach((q, i) => q.dificuldade = ["facil", "facil", "media", "dificil", "dificil"][i]));
+
+// ---------- Estado ----------
+let estado = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (_) {} }
+function carregar() { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (_) { return null; } }
+function historico() { try { return JSON.parse(localStorage.getItem(CHAVE_HIST)) || []; } catch (_) { return []; } }
+
+function novoJogo(painel, nomesEquipes) {
+  const e = { tela: "jogo", painel, rodada: 1, usadas: {}, controle: null, dailyDoubles: {},
+    equipes: nomesEquipes.map(nome => ({ nome, pontos: 0 })) };
+  for (const r of [1, 2]) {   // um Daily Double por painel, fora da linha de menor valor
+    if (!painel.rodadas[r]) continue;
+    e.dailyDoubles[`${r}-${Math.floor(Math.random() * 6)}-${1 + Math.floor(Math.random() * 4)}`] = true;
+  }
+  return e;
+}
+function mostrarTela(id) { document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === id)); }
+
+// =====================================================================
+// MENU
+// =====================================================================
+let banco = [], painelExcel = null, equipesMenu = null;
+
+function abrirMenu() {
+  mostrarTela("menu");
+  const salvo = carregar();
+  equipesMenu ||= salvo?.equipes?.map(q => q.nome) || ["Equipe 1", "Equipe 2", "Equipe 3"];
+  desenharEquipesMenu();
+  $("#menuContinuar").style.display = salvo?.painel ? "" : "none";
+  atualizarHistorico();
+}
+
+function desenharEquipesMenu() {
+  const d = $("#menuEquipes"); d.innerHTML = "";
+  equipesMenu.forEach((n, i) => {
+    const l = document.createElement("div"); l.className = "equipe-linha";
+    l.innerHTML = `<input type="text" maxlength="24" value="${esc(n)}"><button title="Remover">×</button>`;
+    l.querySelector("input").oninput = ev => { equipesMenu[i] = ev.target.value; };
+    l.querySelector("button").onclick = () => { if (equipesMenu.length > 1) { equipesMenu.splice(i, 1); desenharEquipesMenu(); } };
+    d.appendChild(l);
+  });
+  $("#menuAddEquipe").disabled = equipesMenu.length >= 8;
+}
+$("#menuAddEquipe").onclick = () => { equipesMenu.push(`Equipe ${equipesMenu.length + 1}`); desenharEquipesMenu(); };
+
+async function carregarBancoPadrao() {
+  try {
+    const r = await fetch("banco/questoes.json", { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status === 404 ? "ainda não há banco publicado" : "erro " + r.status);
+    usarBanco(await r.json(), "banco/questoes.json");
+  } catch (e) {
+    banco = [];
+    $("#bancoStatus").innerHTML = `Banco indisponível (${esc(e.message)}). Use o painel de exemplo, importe um Excel ou carregue um banco .json.`;
+    $("#temas").innerHTML = "";
+    if (document.querySelector("input[name=origem]:checked").value === "banco") document.querySelector("input[value=exemplo]").checked = true;
+  }
+}
+function usarBanco(json, nome) {
+  banco = Banco.prepararBanco(json);
+  const r = Banco.resumo(banco), temas = Object.keys(r).sort((a, b) => a.localeCompare(b, "pt"));
+  const tot = banco.length, dif = { facil: 0, media: 0, dificil: 0 }, img = banco.filter(q => q.imagem).length;
+  banco.forEach(q => dif[q.dificuldade]++);
+  $("#bancoStatus").textContent = `${tot} pistas em ${temas.length} temas (${dif.facil} fáceis, ${dif.media} médias, ${dif.dificil} difíceis${img ? `, ${img} com imagem` : ""}) · ${nome}`;
+  $("#temas").innerHTML = temas.map(t => `<label><input type="checkbox" value="${esc(t)}" checked> ${esc(t)} <small>(${r[t].total})</small></label>`).join("")
+    + (temas.length > 1 ? `<label><button class="link" id="temasTodos">marcar/desmarcar todos</button></label>` : "");
+  $("#temasTodos")?.addEventListener("click", () => {
+    const cs = [...document.querySelectorAll("#temas input")], todos = cs.every(c => c.checked);
+    cs.forEach(c => c.checked = !todos);
+  });
+  document.querySelector("input[value=banco]").checked = true;
+}
+function atualizarHistorico() {
+  const n = historico().length;
+  $("#historico").textContent = n ? `${n} pistas já usadas em jogos anteriores.` : "Nenhuma pista usada ainda.";
+}
+$("#limparHistorico").onclick = () => { try { localStorage.removeItem(CHAVE_HIST); } catch (_) {} atualizarHistorico(); };
+$("#carregarBanco").onclick = () => $("#arquivoBanco").click();
+$("#arquivoBanco").onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  try { usarBanco(JSON.parse(await f.text()), f.name); } catch (e) { aviso("Arquivo de banco inválido: " + e.message); }
+};
+$("#menuImportar").onclick = () => $("#arquivo").click();
+
+$("#menuContinuar").onclick = () => { estado = carregar(); if (estado?.painel) { estado.tela = "jogo"; salvar(); entrarNoJogo(); } };
+$("#menuComecar").onclick = () => {
+  const nomes = equipesMenu.map((n, i) => n.trim() || `Equipe ${i + 1}`);
+  const origem = document.querySelector("input[name=origem]:checked").value;
+  let painel;
+  if (origem === "exemplo") painel = structuredClone(EXEMPLO);
+  else if (origem === "excel") { if (!painelExcel) return aviso("Escolha primeiro um arquivo Excel."); painel = structuredClone(painelExcel); }
+  else {
+    if (!banco.length) return aviso("O banco de questões não está disponível.");
+    const temas = [...document.querySelectorAll("#temas input:checked")].map(c => c.value);
+    if (!temas.length) return aviso("Marque pelo menos um tema.");
+    try {
+      painel = Banco.gerarJogo(banco, { temas, rodadas: +$("#opRodadas").value, final: $("#opFinal").checked,
+        imagens: $("#opImagens").checked, evitarIds: $("#opEvitar").checked ? historico() : [], titulo: temas.length === 1 ? temas[0] : "Painel sorteado" });
+    } catch (e) { return aviso(e.message); }
+    const ids = Banco.idsDoJogo(painel);
+    try { localStorage.setItem(CHAVE_HIST, JSON.stringify([...new Set([...historico(), ...ids])])); } catch (_) {}
+    if (painel.avisos?.length) setTimeout(() => aviso(painel.avisos.join(" ")), 300);
+  }
+  estado = novoJogo(painel, nomes);
+  salvar(); entrarNoJogo();
+};
+
+function entrarNoJogo() { mostrarTela("jogo"); desenharTudo(); window.salaEventos?.equipesMudaram(); }
+$("#btnMenu").onclick = () => { salvar(); equipesMenu = estado.equipes.map(q => q.nome); abrirMenu(); };
+
+// =====================================================================
+// PAINEL E PLACAR
+// =====================================================================
+function desenharPainel() {
+  $("#titulo").textContent = "JEOPARDY · " + (estado.painel.titulo || "");
+  document.querySelectorAll("#topo [data-rodada]").forEach(b => {
+    b.classList.toggle("ativo", +b.dataset.rodada === estado.rodada);
+    b.disabled = !estado.painel.rodadas[b.dataset.rodada];
+  });
+  $("#btnFinal").disabled = !estado.painel.final;
+  const cats = estado.painel.rodadas[estado.rodada] || [];
+  const p = $("#painel"); p.innerHTML = "";
+  cats.forEach(c => { const d = document.createElement("div"); d.className = "cat"; d.textContent = c.nome; p.appendChild(d); });
+  for (let l = 0; l < 5; l++) cats.forEach((c, ci) => {
+    const k = `${estado.rodada}-${ci}-${l}`, b = document.createElement("button");
+    b.className = "casa" + (estado.usadas[k] ? " usada" : "");
+    b.textContent = "$" + VALORES[estado.rodada][l];
+    if (!estado.usadas[k]) b.onclick = ev => abrirCasa(ci, l, ev.currentTarget);
+    p.appendChild(b);
+  });
+}
+
+function desenharPlacar() {
+  const pl = $("#placar"); pl.innerHTML = "";
+  const jog = window.salaEventos?.jogadoresPorEquipe?.() || {};
+  estado.equipes.forEach((q, i) => {
+    const d = document.createElement("div"); d.className = "equipe" + (estado.controle === i ? " controle" : "");
+    d.innerHTML = `<input class="nome" value="${esc(q.nome)}" title="Nome da equipe">
+      <div class="pontos ${q.pontos < 0 ? "neg" : ""}" title="Clique para ajustar">${q.pontos < 0 ? "−$" + Math.abs(q.pontos) : "$" + q.pontos}</div>
+      <div class="jog">${esc((jog[i] || []).join(", "))}</div>`;
+    d.querySelector(".nome").onchange = ev => { q.nome = ev.target.value; salvar(); window.salaEventos?.equipesMudaram(); };
+    d.querySelector(".pontos").onclick = () => editarPontos(i);
+    pl.appendChild(d);
+  });
+  const add = document.createElement("button"); add.id = "addEquipe"; add.textContent = "+"; add.title = "Adicionar equipe";
+  add.onclick = () => { if (estado.equipes.length < 8) { estado.equipes.push({ nome: `Equipe ${estado.equipes.length + 1}`, pontos: 0 }); salvar(); desenharPlacar(); window.salaEventos?.equipesMudaram(); } };
+  pl.appendChild(add);
+}
+function editarPontos(i) {
+  const q = estado.equipes[i];
+  abrirModal(`<h2>${esc(q.nome)}</h2>
+    <p>Pontos: <input id="novoPonto" type="number" value="${q.pontos}" style="width:140px"></p>
+    <div class="botoes"><button id="remEquipe">Remover equipe</button><button onclick="fecharModal()">Cancelar</button><button class="primario" id="okPonto">Salvar</button></div>`);
+  $("#okPonto").onclick = () => { q.pontos = +$("#novoPonto").value || 0; salvar(); desenharPlacar(); fecharModal(); };
+  $("#remEquipe").onclick = () => { if (estado.equipes.length > 1) { estado.equipes.splice(i, 1); if (estado.controle === i) estado.controle = null; salvar(); desenharPlacar(); window.salaEventos?.equipesMudaram(); } fecharModal(); };
+}
+function pontuar(i, v) {
+  estado.equipes[i].pontos += v;
+  if (v > 0) estado.controle = i;
+  salvar(); desenharPlacar();
+}
+
+// =====================================================================
+// PISTA
+// =====================================================================
+let atual = null;
+
+function abrirCasa(ci, l, botao) {
+  const cat = estado.painel.rodadas[estado.rodada][ci], pista = cat.pistas[l];
+  const k = `${estado.rodada}-${ci}-${l}`;
+  atual = { k, valor: VALORES[estado.rodada][l], cat: cat.nome, ...normPista(pista), dd: !!estado.dailyDoubles[k] };
+  if (botao) {
+    const r = botao.getBoundingClientRect();
+    $("#pista").style.setProperty("--ox", `${r.left + r.width / 2}px`); $("#pista").style.setProperty("--oy", `${r.top + r.height / 2}px`);
+  }
+  if (atual.dd) abrirDailyDouble(); else mostrarPista();
+}
+function normPista(x) {
+  if (Array.isArray(x)) return { pista: x[0], resposta: x[1], explicacao: x[2] || "" };
+  return { pista: x.pista, resposta: x.resposta, explicacao: x.explicacao || "", imagem: x.imagem || null, credito: x.credito || "", id: x.id };
+}
+
+function mostrarPista() {
+  const pi = $("#pista");
+  pi.className = "sobre aberta" + (atual.imagem ? " com-imagem" : "");
+  $("#pRotulo").textContent = atual.dd ? `${atual.cat} · Daily Double de ${estado.equipes[atual.ddEquipe].nome}: $${atual.valor}` : `${atual.cat} · $${atual.valor}`;
+  $("#pTexto").textContent = atual.pista;
+  $("#pImagem").src = atual.imagem || ""; $("#pImagem").alt = atual.imagem ? "Imagem da pista" : "";
+  $("#pResposta").textContent = atual.resposta;
+  $("#pExplicacao").textContent = atual.explicacao || "";
+  $("#pExplicacao").classList.toggle("tem", !!atual.explicacao);
+  $("#pCredito").textContent = atual.credito ? "Imagem: " + atual.credito : "";
+  $("#ranking").innerHTML = "";
+  pararCrono();
+  if (atual.dd) { iniciarCrono(SEG_DD); }
+  else window.salaEventos?.pistaAberta();
+  desenharAcoes();
+}
+
+function desenharAcoes() {
+  const a = $("#pAcoes"); a.innerHTML = "";
+  if (!atual) return;
+  const equipes = atual.dd ? [atual.ddEquipe] : estado.equipes.map((_, i) => i);
+  if (!atual.dd && !atual.liberada) {
+    const lib = document.createElement("button"); lib.className = "liberar";
+    lib.textContent = window.salaEventos?.ativa() ? "Liberar buzina e cronômetro (Espaço)" : "Iniciar cronômetro (Espaço)";
+    lib.onclick = liberar; a.append(lib);
+  }
+  equipes.forEach(i => {
+    const q = estado.equipes[i], g = document.createElement("span");
+    g.className = "grupo" + (atual.vencedor === i ? " vencedor" : "");
+    g.innerHTML = `<span>${esc(q.nome)}</span>`;
+    const mais = document.createElement("button"); mais.className = "mais"; mais.textContent = `✓ +${atual.valor}`;
+    const menos = document.createElement("button"); menos.className = "menos"; menos.textContent = `✗ −${atual.valor}`;
+    const marca = atual.julgadas?.[i];
+    if (marca) { mais.disabled = menos.disabled = true; (marca > 0 ? mais : menos).style.outline = "3px solid #fff"; }
+    mais.onclick = () => julgar(i, +1); menos.onclick = () => julgar(i, -1);
+    g.append(mais, menos); a.append(g);
+  });
+  const rev = document.createElement("button"); rev.textContent = "Mostrar resposta (R)"; rev.onclick = revelar;
+  const vol = document.createElement("button"); vol.textContent = "Voltar ao painel (Esc)"; vol.onclick = fecharPista;
+  a.append(rev, vol);
+}
+function julgar(i, sinal) {
+  atual.julgadas ||= {};
+  if (atual.julgadas[i]) return;
+  atual.julgadas[i] = sinal; pontuar(i, sinal * atual.valor);
+  if (sinal > 0 || atual.dd) revelar();
+  desenharAcoes();
+}
+
+function liberar() {
+  if (!atual || atual.dd || atual.final || atual.liberada) return;
+  atual.liberada = true;
+  const online = window.salaEventos?.ativa() && window.salaEventos.liberar(() => iniciarCrono(SEG_BUZINA));
+  if (!online) iniciarCrono(SEG_BUZINA);
+  desenharAcoes();
+}
+// chamado pela sala quando o ranking da buzina muda
+window.aoResultadoBuzina = lista => {
+  if (!atual || !lista?.length) return;
+  const eq = lista[0].equipe;
+  atual.vencedor = typeof eq === "number" ? eq : null;
+  desenharAcoes();
+};
+function revelar() { if (!atual) return; $("#pista").classList.add("revelada"); pararCrono(); }
+function fecharPista() {
+  if (!atual) return;
+  estado.usadas[atual.k] = true;
+  atual = null; pararCrono(); salvar();
+  $("#pista").className = "sobre"; $("#dd").className = "sobre";
+  window.salaEventos?.pistaFechada();
+  desenharPainel(); desenharPlacar();
+}
+
+// ---------- Cronômetro ----------
+let cronoId = null;
+function iniciarCrono(seg, aoFim) {
+  pararCrono();
+  const t = $("#timer"), barra = t.querySelector("i"), num = t.querySelector("b");
+  const fim = performance.now() + seg * 1000;
+  t.className = "ativo"; barra.style.transition = "none"; barra.style.transform = "scaleX(1)";
+  requestAnimationFrame(() => requestAnimationFrame(() => { barra.style.transition = `transform ${seg}s linear`; barra.style.transform = "scaleX(0)"; }));
+  const passo = () => {
+    const resta = Math.max(0, Math.ceil((fim - performance.now()) / 1000));
+    num.textContent = resta;
+    if (resta <= 3 && resta > 0 && num.dataset.ult != resta) bip(660, .08);
+    num.dataset.ult = resta;
+    if (resta === 0) { t.classList.add("fim"); clearInterval(cronoId); cronoId = null; bip(300, .7); aoFim?.(); }
+  };
+  passo(); cronoId = setInterval(passo, 100);
+}
+function pararCrono() { clearInterval(cronoId); cronoId = null; $("#timer").className = ""; }
+
+// ---------- Sons sintetizados (sem músicas de terceiros) ----------
+let audio = null;
+function bip(freq = 440, dur = .3, tipo = "sine", vol = .25) {
+  try {
+    audio ||= new AudioContext();
+    const o = audio.createOscillator(), g = audio.createGain();
+    o.type = tipo; o.frequency.value = freq; g.gain.value = vol;
+    g.gain.exponentialRampToValueAtTime(.001, audio.currentTime + dur);
+    o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + dur);
+  } catch (_) {}
+}
+function somDailyDouble() {
+  try {
+    audio ||= new AudioContext();
+    const t = audio.currentTime, o = audio.createOscillator(), g = audio.createGain();
+    o.type = "sawtooth"; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(1400, t + 1.4);
+    g.gain.setValueAtTime(.001, t); g.gain.exponentialRampToValueAtTime(.18, t + .2); g.gain.exponentialRampToValueAtTime(.001, t + 1.6);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t + 1.7);
+    [0, .12, .24].forEach((d, i) => setTimeout(() => bip([784, 988, 1319][i], .35, "triangle", .3), 1500 + d * 1000));
+  } catch (_) {}
+}
+
+// =====================================================================
+// DAILY DOUBLE
+// =====================================================================
+function maxDD(i) { return Math.max(estado.equipes[i].pontos, Math.max(...VALORES[estado.rodada])); }
+function abrirDailyDouble() {
+  const dd = $("#dd"); dd.className = "sobre aberta animando";
+  somDailyDouble();
+  setTimeout(() => { if (atual?.dd) instrucoesDD(); }, 2300);
+}
+function instrucoesDD() {
+  const dd = $("#dd"); dd.className = "sobre aberta instrucoes";
+  const eq = estado.controle ?? 0;
+  $("#ddCaixa").innerHTML = `
+    <p><b>${esc(atual.cat)}</b></p>
+    <p>A equipe que escolheu esta casa responde <b>sozinha</b>, sem buzina, e é <b>obrigada a responder</b>.
+       Ela aposta quanto quiser: de $5 até o seu placar ou até o maior valor do painel, o que for maior.
+       Se acertar, ganha a aposta; se errar, perde.</p>
+    <div class="linha">
+      <label>Equipe <select id="ddEquipe">${estado.equipes.map((q, i) => `<option value="${i}" ${i === eq ? "selected" : ""}>${esc(q.nome)}</option>`).join("")}</select></label>
+      <span>Aposta máxima: <span class="max" id="ddMax"></span></span>
+    </div>
+    <div class="linha">
+      <input id="ddValor" type="number" min="5" step="100" placeholder="aposta" inputmode="numeric">
+      <button class="btn ouro" id="ddOk" style="font-size:22px">Mostrar pista</button>
+    </div>
+    <p class="nota" id="ddNota" style="font-size:.75em;opacity:.8"></p>`;
+  const atualizar = () => {
+    const i = +$("#ddEquipe").value, max = maxDD(i);
+    $("#ddMax").textContent = "$" + max; $("#ddValor").max = max;
+    $("#ddNota").textContent = window.salaEventos?.ativa() ? "Os celulares desta equipe também podem digitar a aposta." : "";
+    window.salaEventos?.dailyDouble?.(i, max);
+  };
+  $("#ddEquipe").onchange = atualizar; atualizar();
+  $("#ddValor").focus();
+  $("#ddValor").addEventListener("keydown", e => { if (e.key === "Enter") confirmarDD(); });
+  $("#ddOk").onclick = confirmarDD;
+}
+window.aoApostaDD = v => { const c = $("#ddValor"); if (c && atual?.dd) { c.value = v; c.animate([{ background: "#ffe066" }, { background: "#fff" }], 600); } };
+function confirmarDD() {
+  const i = +$("#ddEquipe").value, max = maxDD(i);
+  let v = Math.round(+$("#ddValor").value);
+  if (!(v >= 5)) { $("#ddNota").textContent = "Digite uma aposta de pelo menos $5."; return; }
+  if (v > max) { $("#ddNota").textContent = `A aposta máxima é $${max}.`; return; }
+  atual.valor = v; atual.ddEquipe = i;
+  $("#dd").className = "sobre";
+  window.salaEventos?.dailyDoubleFim?.();
+  mostrarPista();
+}
+
+// =====================================================================
+// PERGUNTA FINAL
+// =====================================================================
+let fin = null; // { etapa, apostas:{i:v}, respostas:{i:txt}, julgadas:{i:±1} }
+function abrirFinal() {
+  const f = estado.painel.final; if (!f) return aviso("Este painel não tem pergunta final.");
+  atual = { final: true, ...normPista(f), cat: f.categoria };
+  fin = { etapa: "apostas", apostas: {}, respostas: {}, julgadas: {} };
+  window.salaEventos?.finalApostas?.(estado.equipes.map(q => Math.max(0, q.pontos)));
+  desenharFinal();
+  bip(523, .2, "triangle"); setTimeout(() => bip(784, .4, "triangle"), 200);
+}
+window.aoDadosFinal = dados => {   // { equipe: { aposta, resposta } } vindos dos celulares
+  if (!fin) return;
+  for (const [i, d] of Object.entries(dados || {})) {
+    if (d.aposta != null && fin.etapa === "apostas") fin.apostas[i] = Math.min(Math.max(0, Math.round(d.aposta)), Math.max(0, estado.equipes[i]?.pontos ?? 0));
+    // aceita também respostas que chegam logo após o encerramento (rascunho enviado automaticamente), se ainda não houver uma
+    if (d.resposta != null && (fin.etapa === "pista" || (["revelar", "correta"].includes(fin.etapa) && !fin.respostas[i] && !fin.julgadas[i])))
+      fin.respostas[i] = String(d.resposta).slice(0, 200);
+  }
+  if (fin.etapa !== "placar") desenharFinal();
+};
+function desenharFinal() {
+  $("#pista").prepend($("#timer")); // tira o cronômetro antes de redesenhar
+  const d = $("#final"); d.className = "sobre aberta" + (atual.imagem && fin.etapa !== "apostas" ? " com-imagem" : "");
+  const f = atual, eqs = estado.equipes;
+  const chips = campo => `<div class="final-equipes">${eqs.map((q, i) => `<div class="chip ${fin[campo][i] != null && fin[campo][i] !== "" ? "ok" : ""}" data-i="${i}">
+      <b>${esc(q.nome)}</b><small>${fin[campo][i] != null && fin[campo][i] !== "" ? (campo === "apostas" ? "aposta registrada" : "resposta registrada") : "aguardando…"}</small></div>`).join("")}</div>`;
+  let html = `<div class="final-titulo">PERGUNTA FINAL</div><div class="final-cat">${esc(f.cat)}</div>`;
+  if (fin.etapa === "apostas") {
+    html += `<p style="font-size:20px;text-align:center;max-width:900px">Cada equipe aposta em segredo, pelo celular, de $0 até o próprio placar. Sem celular, clique no nome da equipe para digitar.</p>
+      ${chips("apostas")}
+      <div class="acoes"><button class="liberar" id="fPista">Mostrar a pista (${SEG_FINAL} s)</button><button id="fSair">Voltar ao painel</button></div>`;
+  } else if (fin.etapa === "pista") {
+    html += `<img class="imagem" src="${esc(f.imagem || "")}" alt=""><div class="texto">${esc(f.pista)}</div>${chips("respostas")}
+      <div class="acoes"><button class="liberar" id="fRevelar">Encerrar e revelar respostas</button></div>`;
+  } else if (fin.etapa === "revelar" || fin.etapa === "correta") {
+    html += `<div class="texto" style="font-size:clamp(18px,2vw,30px)">${esc(f.pista)}</div>
+      ${fin.etapa === "correta" ? `<div class="resposta" style="display:block">${esc(f.resposta)}</div>${f.explicacao ? `<div class="explicacao tem" style="display:block">${esc(f.explicacao)}</div>` : ""}` : ""}
+      <div class="cartas">${eqs.map((q, i) => {
+        const j = fin.julgadas[i], ap = fin.apostas[i] ?? 0;
+        return `<div class="carta ${j ? "julgada" : ""} ${fin.animou ? "" : "anim"}" style="animation-delay:${i * .25}s"><h3>${esc(q.nome)}</h3>
+          <div class="resp">${esc(fin.respostas[i] || "(sem resposta)")}</div>
+          <div class="ap">aposta $${ap}</div>
+          ${j ? `<div>${j > 0 ? "✓ acertou: +" : "✗ errou: −"}$${ap}</div>` : `<button class="certo" data-i="${i}" data-s="1">✓ Acertou</button><button class="errado" data-i="${i}" data-s="-1">✗ Errou</button>`}
+          </div>`;
+      }).join("")}</div>
+      <div class="acoes">${fin.etapa === "revelar" ? `<button id="fCorreta">Mostrar resposta correta</button>` : ""}<button class="liberar" id="fPlacar">Placar final</button></div>`;
+  } else if (fin.etapa === "placar") {
+    const ord = eqs.map((q, i) => ({ ...q, i })).sort((a, b) => b.pontos - a.pontos);
+    html = `<div class="final-titulo">PLACAR FINAL</div><div class="podio">${ord.map((q, k) => `<div><span>${k + 1}º ${esc(q.nome)}</span><span>$${q.pontos}</span></div>`).join("")}</div>
+      <div class="acoes"><button id="fSair">Voltar ao painel</button><button class="liberar" id="fMenu">Novo jogo (menu)</button></div>`;
+  }
+  d.innerHTML = html;
+  if (fin.etapa === "revelar") fin.animou = true; // a virada das cartas acontece só uma vez
+  if (fin.etapa === "pista") d.prepend($("#timer"));
+  d.querySelectorAll(".chip").forEach(c => c.onclick = () => digitarFinal(+c.dataset.i));
+  d.querySelectorAll(".carta button").forEach(b => b.onclick = () => {
+    const i = +b.dataset.i, s = +b.dataset.s, ap = fin.apostas[i] ?? 0;
+    fin.julgadas[i] = s; estado.equipes[i].pontos += s * ap; salvar(); desenharPlacar(); desenharFinal();
+  });
+  $("#fPista") && ($("#fPista").onclick = () => {
+    fin.etapa = "pista"; window.salaEventos?.finalPista?.(SEG_FINAL); desenharFinal();
+    iniciarCrono(SEG_FINAL, () => { if (fin?.etapa === "pista") window.salaEventos?.finalFechar?.(); });
+  });
+  $("#fRevelar") && ($("#fRevelar").onclick = () => { fin.etapa = "revelar"; pararCrono(); $("#pista").prepend($("#timer")); window.salaEventos?.finalFechar?.(); desenharFinal(); bip(880, .15); });
+  $("#fCorreta") && ($("#fCorreta").onclick = () => { fin.etapa = "correta"; desenharFinal(); });
+  $("#fPlacar") && ($("#fPlacar").onclick = () => { fin.etapa = "placar"; desenharFinal(); bip(523, .2); setTimeout(() => bip(659, .2), 180); setTimeout(() => bip(784, .5), 360); });
+  $("#fSair") && ($("#fSair").onclick = sairFinal);
+  $("#fMenu") && ($("#fMenu").onclick = () => { sairFinal(); $("#btnMenu").click(); });
+}
+function digitarFinal(i) {
+  const q = estado.equipes[i], ap = fin.etapa === "apostas";
+  abrirModal(`<h2>${esc(q.nome)}: ${ap ? "aposta" : "resposta"}</h2>
+    ${ap ? `<p>Aposta de $0 até $${Math.max(0, q.pontos)}: <input id="fCampo" type="number" min="0" max="${Math.max(0, q.pontos)}" value="${fin.apostas[i] ?? ""}"></p>`
+         : `<p><textarea id="fCampo" rows="3" style="width:100%">${esc(fin.respostas[i] || "")}</textarea></p>`}
+    <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="fOk">Salvar</button></div>`);
+  $("#fCampo").focus();
+  $("#fOk").onclick = () => {
+    const v = $("#fCampo").value;
+    if (ap) fin.apostas[i] = Math.min(Math.max(0, Math.round(+v || 0)), Math.max(0, q.pontos)); else fin.respostas[i] = v;
+    fecharModal(); desenharFinal();
+  };
+}
+function sairFinal() {
+  pararCrono(); $("#pista").prepend($("#timer"));
+  $("#final").className = "sobre"; atual = null; fin = null;
+  window.salaEventos?.finalLimpar?.();
+}
+
+// =====================================================================
+// IMPORTAÇÃO DO EXCEL
+// =====================================================================
+$("#arquivo").onchange = async ev => {
+  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
+  try { previa(lerModelo(XLSX.read(await f.arrayBuffer(), { type: "array" }), f.name)); }
+  catch (e) { aviso("Não foi possível ler o arquivo: " + e.message); }
+};
+function lerModelo(wb, nomeArquivo) {
+  const avisos = [], ws = wb.Sheets["JeopardyQuestionTemplate"];
+  if (!ws) throw new Error("a aba JeopardyQuestionTemplate não foi encontrada.");
+  const cel = (c, l) => { const v = ws[c + l]; return v ? String(v.v).trim() : ""; };
+  const lerRodada = (inicio, n) => {
+    const cats = []; let alguma = false;
+    for (let ci = 0; ci < 6; ci++) {
+      const l0 = inicio + ci * 5; let nome = cel("A", l0); const pistas = [];
+      for (let k = 0; k < 5; k++) {
+        const l = l0 + k, pista = cel("C", l), resposta = cel("D", l);
+        if (pista || resposta) alguma = true;
+        if (!pista) avisos.push(`Rodada ${n}, linha ${l}: pista vazia.`);
+        if (!resposta) avisos.push(`Rodada ${n}, linha ${l}: resposta vazia.`);
+        pistas.push({ pista, resposta, explicacao: cel("E", l), imagem: cel("F", l) || null,
+          dificuldade: ["facil", "facil", "media", "dificil", "dificil"][k] });
+      }
+      if (!nome) { nome = `Categoria ${ci + 1}`; if (alguma) avisos.push(`Rodada ${n}, linha ${l0}: categoria sem nome.`); }
+      cats.push({ nome, pistas });
+    }
+    return alguma ? cats : null;
+  };
+  const r1 = lerRodada(4, 1), n1 = avisos.length, r2 = lerRodada(35, 2);
+  if (!r2) avisos.splice(n1);
+  if (!r1) throw new Error("a rodada 1 (linhas 4 a 33) está vazia.");
+  let final = null; const wf = wb.Sheets["PERGUNTA_FINAL"];
+  if (wf) {
+    const g = c => (wf[c] ? String(wf[c].v).trim() : "");
+    final = { categoria: g("B1"), pista: g("B3"), resposta: g("B4"), explicacao: g("B5") };
+    if (!final.pista) { avisos.push("Aba PERGUNTA_FINAL sem pista em B3."); final = null; }
+  } else avisos.push("Aba PERGUNTA_FINAL não encontrada; o jogo ficará sem pergunta final.");
+  const titulo = nomeArquivo.replace(/\.[^.]+$/, "").replace(/^Banco_Perguntas_Jeopardy_/i, "").replace(/_/g, " ");
+  return { painel: { titulo, rodadas: { 1: r1, 2: r2 }, final, origem: "excel" }, avisos };
+}
+function previa({ painel, avisos }) {
+  const tab = n => painel.rodadas[n] ? `<h3>Rodada ${n}</h3><table><tr><th>Categoria</th><th>Valor</th><th>Pista</th><th>Resposta</th><th>Explicação</th></tr>${
+    painel.rodadas[n].flatMap(c => c.pistas.map((p, i) => `<tr><td>${i ? "" : esc(c.nome)}</td><td>${VALORES[n][i]}</td><td>${esc(p.pista)}${p.imagem ? " 🖼" : ""}</td><td>${esc(p.resposta)}</td><td>${esc(p.explicacao)}</td></tr>`)).join("")}</table>` : `<p>Rodada ${n}: vazia.</p>`;
+  abrirModal(`<h2>Prévia: ${esc(painel.titulo)}</h2>
+    ${avisos.length ? `<div class="aviso"><b>Avisos (${avisos.length}):</b><ul>${avisos.slice(0, 30).map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : "<p>Nenhum problema encontrado.</p>"}
+    ${tab(1)}${tab(2)}
+    ${painel.final ? `<h3>Pergunta final</h3><p><b>${esc(painel.final.categoria)}</b>: ${esc(painel.final.pista)}<br><i>${esc(painel.final.resposta)}</i></p>` : ""}
+    <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="usarPainel">Usar este painel</button></div>`);
+  $("#usarPainel").onclick = () => {
+    painelExcel = painel; fecharModal();
+    document.querySelector("input[value=excel]").checked = true;
+    $("#excelStatus").innerHTML = `<b>${esc(painel.titulo)}</b> pronto para jogar. <button class="link" id="menuImportar2">trocar arquivo</button>`;
+    $("#menuImportar2").onclick = () => $("#arquivo").click();
+  };
+}
+
+// =====================================================================
+// MODAL, ATALHOS E INÍCIO
+// =====================================================================
+function abrirModal(html) { $("#modalCaixa").innerHTML = html; $("#modal").className = "aberto"; }
+function fecharModal() { $("#modal").className = ""; }
+function aviso(t) { abrirModal(`<p>${esc(t)}</p><div class="botoes"><button class="primario" onclick="fecharModal()">OK</button></div>`); }
+
+document.querySelectorAll("#topo [data-rodada]").forEach(b => b.onclick = () => { estado.rodada = +b.dataset.rodada; salvar(); desenharPainel(); });
+$("#btnFinal").onclick = abrirFinal;
+$("#btnTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.addEventListener("keydown", ev => {
+  if (["INPUT", "SELECT", "TEXTAREA"].includes(ev.target.tagName)) return;
+  if ($("#modal").classList.contains("aberto")) { if (ev.key === "Escape") fecharModal(); return; }
+  if (!atual || atual.final) return;
+  if ($("#dd").classList.contains("aberta")) return;
+  if (ev.key === "r" || ev.key === "R") revelar();
+  else if (ev.key === "Escape") fecharPista();
+  else if (ev.key === " ") { ev.preventDefault(); liberar(); }
+});
+
+function desenharTudo() { desenharPainel(); desenharPlacar(); }
+window.jeopardy = { estado: () => estado, pistaAtual: () => atual, desenharPlacar: () => estado && desenharPlacar() };
+Object.assign(window, { abrirModal, fecharModal, esc, bip, aviso });
+
+estado = carregar();
+if (estado?.tela === "jogo" && estado.painel) entrarNoJogo(); else abrirMenu();
+carregarBancoPadrao();

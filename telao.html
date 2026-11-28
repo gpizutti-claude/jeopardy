@@ -3,425 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jeopardy de Reumatologia</title>
+<title>Jeopardy da Reumatologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root {
-    --azul: #0b1f8f; --azul-escuro: #060f4d; --ouro: #f4c542; --texto: #ffffff;
-    --verde: #1fa463; --vermelho: #d93a3a; --cinza: #2a336b;
+    --azul: #060ce9; --azul2: #0814b8; --azul-escuro: #02044a; --noite: #01021c;
+    --ouro: #ffcc00; --ouro2: #e8a800; --texto: #ffffff; --verde: #17a35a; --vermelho: #d6303a; --cinza: #283070;
+    --f-valor: "Oswald", "Arial Narrow", Impact, sans-serif;
+    --f-pista: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    --f-ui: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
   * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--azul-escuro); color: var(--texto);
-    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow: hidden; }
+  html, body { margin: 0; height: 100%; overflow: hidden; color: var(--texto); font-family: var(--f-ui); }
+  body { background: var(--ruido), radial-gradient(ellipse at 50% 30%, #0b1290 0%, var(--azul-escuro) 55%, var(--noite) 100%); }
   button { font: inherit; cursor: pointer; }
+  button:disabled { cursor: default; opacity: .45; }
+  .tela { position: fixed; inset: 0; display: none; }
+  .tela.ativa { display: flex; flex-direction: column; }
 
-  #topo { display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: #000a35; }
-  #topo h1 { font-size: 20px; margin: 0; color: var(--ouro); letter-spacing: 1px; flex: 1; }
-  #topo button { background: var(--cinza); color: #fff; border: 0; padding: 6px 12px; border-radius: 6px; font-size: 14px; }
-  #topo button.ativo { background: var(--ouro); color: #000; }
+  /* ---------- Menu ---------- */
+  #menu { align-items: center; overflow: auto; padding: 3vh 3vw 4vh; }
+  .logo { font-family: var(--f-valor); font-weight: 700; font-size: clamp(54px, 9vw, 140px); line-height: .95; margin: 1vh 0 2vh;
+    color: #fff; letter-spacing: 3px; text-align: center; text-shadow: 0 0 2px #000, 4px 5px 0 #000, 0 0 40px rgba(80,120,255,.6); }
+  .logo small { display: block; font-size: .3em; letter-spacing: 10px; color: var(--ouro); text-shadow: 3px 3px 0 #000; margin-top: .4em; }
+  .cartoes { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.4fr); gap: 20px; width: min(1100px, 100%); }
+  .cartao { background: var(--ruido), linear-gradient(180deg, #0a14c9, #050b8a); border: 3px solid #000; border-radius: 10px;
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.5); padding: 18px 20px; }
+  .cartao h2 { font-family: var(--f-valor); color: var(--ouro); margin: 0 0 12px; letter-spacing: 1px; font-size: 26px; text-shadow: 2px 2px 0 #000; }
+  .cartao label { display: block; margin: 6px 0; }
+  .cartao input[type=text], .cartao select { font: inherit; padding: 7px 10px; border-radius: 6px; border: 0; width: 100%; }
+  .equipe-linha { display: flex; gap: 8px; margin-bottom: 8px; }
+  .equipe-linha button { background: var(--cinza); color: #fff; border: 0; border-radius: 6px; width: 38px; }
+  .temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2px 14px; margin: 8px 0; font-size: 14px; }
+  .temas label { margin: 2px 0; }
+  .temas small, .nota { opacity: .75; font-size: 13px; }
+  .op { border-top: 1px solid rgba(255,255,255,.15); padding-top: 10px; margin-top: 10px; }
+  .op > label { font-weight: 600; }
+  .sub { margin-left: 26px; }
+  .linha-ops { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+  .linha-ops label { display: inline-flex; gap: 6px; align-items: center; }
+  .linha-ops select { width: auto; }
+  .botoes-menu { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
+  .btn { border: 3px solid #000; border-radius: 10px; padding: 12px 22px; font-weight: 800; letter-spacing: .5px;
+    background: var(--cinza); color: #fff; box-shadow: 0 4px 0 #000; }
+  .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
+  .btn.ouro { background: linear-gradient(180deg, #ffe066, var(--ouro) 50%, var(--ouro2)); color: #000; font-family: var(--f-valor); font-size: 26px; padding: 10px 40px; }
+  .btn.mini { padding: 6px 12px; font-size: 14px; border-width: 2px; box-shadow: 0 2px 0 #000; }
+  .link { background: none; border: 0; color: #9fb4ff; text-decoration: underline; padding: 0; font-size: 13px; }
 
-  #painel { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; gap: 6px;
-    padding: 8px 12px; height: calc(100vh - 52px - 120px); }
-  .cat, .casa { background: var(--azul); border-radius: 6px; display: flex; align-items: center;
-    justify-content: center; text-align: center; padding: 6px; }
-  .cat { font-weight: 700; text-transform: uppercase; font-size: clamp(12px, 1.5vw, 22px); line-height: 1.15; }
-  .casa { color: var(--ouro); font-weight: 800; font-size: clamp(22px, 4vw, 60px); cursor: pointer;
-    text-shadow: 2px 2px 0 #000; transition: transform .1s; border: 0; }
-  .casa:hover { transform: scale(1.03); }
-  .casa.usada { background: #0a1550; color: transparent; text-shadow: none; cursor: default; }
-  .casa.dd::after { content: ""; }
-
-  #placar { display: flex; gap: 8px; padding: 6px 12px; height: 120px; }
-  .equipe { flex: 1; background: var(--azul); border-radius: 8px; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; position: relative; min-width: 0; }
-  .equipe .nome { font-size: 18px; font-weight: 600; border: 0; background: transparent; color: #fff;
-    text-align: center; width: 90%; }
-  .equipe .pontos { font-size: 34px; font-weight: 800; color: var(--ouro); }
+  /* ---------- Jogo ---------- */
+  #topo { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(0,0,0,.45); flex-wrap: wrap; }
+  #topo h1 { font-family: var(--f-valor); font-size: 22px; margin: 0; color: var(--ouro); letter-spacing: 1px; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 2px 2px 0 #000; }
+  #topo button { background: var(--cinza); color: #fff; border: 1px solid #000; padding: 5px 11px; border-radius: 6px; font-size: 13px; }
+  #topo button.ativo { background: var(--ouro); color: #000; font-weight: 700; }
+  #painel { flex: 1; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: 1.15fr repeat(5, 1fr); gap: 6px;
+    padding: 8px; margin: 8px 12px 0; background: #000; border-radius: 4px; min-height: 0; }
+  .cat, .casa { background: var(--ruido), radial-gradient(ellipse at 50% 40%, #1520f5 0%, var(--azul) 45%, #0409a8 100%);
+    display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; min-height: 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 -6px 16px rgba(0,0,0,.35); border: 0; }
+  .cat { font-family: var(--f-valor); font-weight: 700; text-transform: uppercase; font-size: clamp(12px, 1.55vw, 26px);
+    line-height: 1.1; text-shadow: 2px 2px 0 #000; border-bottom: 4px solid #000; letter-spacing: .5px; }
+  .casa { color: var(--ouro); font-family: var(--f-valor); font-weight: 700; font-size: clamp(26px, 4.6vw, 76px);
+    text-shadow: 3px 3px 0 #000, 0 0 18px rgba(255,204,0,.25); cursor: pointer; transition: filter .12s, transform .12s; }
+  .casa:hover { filter: brightness(1.25); transform: scale(1.02); }
+  .casa.usada { background: #030766; color: transparent; text-shadow: none; cursor: default; filter: none; transform: none; }
+  #placar { display: flex; gap: 8px; padding: 8px 12px 10px; height: 118px; }
+  .equipe { flex: 1; min-width: 0; position: relative; border-radius: 6px; border: 3px solid #000;
+    background: var(--ruido), linear-gradient(180deg, #0a14c9, #050b8a); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .equipe.controle { box-shadow: 0 0 0 3px var(--ouro); }
+  .equipe .nome { font-family: var(--f-pista); font-style: italic; font-size: 17px; border: 0; background: transparent; color: #fff; text-align: center; width: 92%; }
+  .equipe .pontos { font-family: var(--f-valor); font-size: 38px; font-weight: 700; color: #fff; text-shadow: 2px 2px 0 #000; cursor: pointer; }
   .equipe .pontos.neg { color: #ff8a8a; }
-  .equipe .remover { position: absolute; top: 4px; right: 6px; background: none; border: 0; color: #8f9bd6; }
-  #addEquipe { width: 60px; background: var(--cinza); border: 0; color: #fff; border-radius: 8px; font-size: 30px; }
+  .equipe .jog { font-size: 11px; opacity: .7; height: 14px; overflow: hidden; }
+  #addEquipe { width: 54px; background: var(--cinza); border: 3px solid #000; color: #fff; border-radius: 6px; font-size: 28px; }
 
-  #pista { position: fixed; inset: 0; background: var(--azul); display: none; flex-direction: column;
-    align-items: center; justify-content: center; padding: 4vh 6vw; z-index: 10; }
-  #pista.aberta { display: flex; }
-  #pista .rotulo { font-size: clamp(16px, 2vw, 28px); color: var(--ouro); text-transform: uppercase; margin-bottom: 3vh; }
-  #pista .texto { font-size: clamp(28px, 4.2vw, 72px); font-weight: 700; text-align: center; line-height: 1.2;
-    text-shadow: 2px 2px 0 #000; }
-  #pista .resposta { margin-top: 5vh; font-size: clamp(24px, 3.4vw, 56px); color: var(--ouro); font-weight: 800;
-    text-align: center; display: none; }
-  #pista .explicacao { margin-top: 2vh; font-size: clamp(16px, 1.8vw, 28px); text-align: center; max-width: 1100px;
-    opacity: .9; display: none; }
-  #pista.revelada .resposta, #pista.revelada .explicacao { display: block; }
-  #pista .acoes { position: absolute; bottom: 3vh; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  #pista .acoes button { border: 0; border-radius: 6px; padding: 10px 16px; font-size: 16px; color: #fff; background: var(--cinza); }
-  #pista .acoes button.mais { background: var(--verde); }
-  #pista .acoes button.menos { background: var(--vermelho); }
-  #pista .dica { position: absolute; top: 2vh; right: 3vw; font-size: 13px; opacity: .6; }
-  #cronometro { position: absolute; top: 2vh; left: 3vw; font-size: 28px; font-weight: 800; color: var(--ouro); }
+  /* ---------- Pista ---------- */
+  .sobre { position: fixed; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 5vh 5vw 15vh; z-index: 10; background: var(--ruido), radial-gradient(ellipse at 50% 40%, #121cf2 0%, var(--azul) 50%, #0308a0 100%); }
+  .sobre.aberta { display: flex; }
+  #pista.aberta { animation: zoom .35s ease-out; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+  @keyframes zoom { from { transform: scale(.15); opacity: .4; } to { transform: scale(1); opacity: 1; } }
+  .rotulo { font-family: var(--f-valor); font-size: clamp(16px, 2.1vw, 30px); color: var(--ouro); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2.5vh; text-shadow: 2px 2px 0 #000; text-align: center; }
+  .texto { font-family: var(--f-pista); font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 3.9vw, 66px);
+    text-align: center; line-height: 1.25; text-shadow: 3px 3px 0 #000; max-width: 1500px; }
+  .com-imagem .texto { font-size: clamp(20px, 2.6vw, 42px); }
+  .com-imagem.revelada .imagem { max-height: 24vh; margin-bottom: 1vh; }
+  .com-imagem.revelada .texto { font-size: clamp(16px, 1.8vw, 30px); }
+  .com-imagem.revelada .resposta { margin-top: 2vh; }
+  .imagem { max-height: 46vh; max-width: 80vw; border: 4px solid #000; box-shadow: 0 8px 24px rgba(0,0,0,.6); margin-bottom: 2.5vh; background: #fff; display: none; }
+  .com-imagem .imagem { display: block; }
+  .resposta { margin-top: 4vh; font-family: var(--f-valor); font-size: clamp(26px, 3.6vw, 58px); color: var(--ouro); font-weight: 700;
+    text-align: center; text-shadow: 3px 3px 0 #000; display: none; text-transform: uppercase; }
+  .explicacao { margin-top: 1.6vh; font-size: clamp(16px, 1.7vw, 27px); text-align: center; max-width: 1200px; display: none;
+    background: rgba(0,0,0,.3); border-left: 5px solid var(--ouro); padding: 12px 18px; border-radius: 4px; line-height: 1.4; }
+  .revelada .resposta, .revelada .explicacao.tem { display: block; }
+  .credito { font-size: 11px; opacity: .6; margin: -1.5vh 0 1.5vh; text-align: center; }
+  .acoes { position: absolute; bottom: 2.5vh; left: 2vw; right: 2vw; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .acoes button { border: 2px solid #000; border-radius: 6px; padding: 8px 12px; font-size: 14px; color: #fff; background: var(--cinza); box-shadow: 0 2px 0 #000; }
+  .acoes button.mais { background: var(--verde); } .acoes button.menos { background: var(--vermelho); }
+  .acoes button.liberar { background: var(--ouro); color: #000; font-weight: 800; }
+  .acoes .grupo { display: inline-flex; border-radius: 8px; overflow: hidden; background: rgba(0,0,0,.35); align-items: center; padding: 3px 3px 3px 10px; gap: 4px; }
+  .acoes .grupo.vencedor { box-shadow: 0 0 0 3px var(--ouro); }
+  .acoes .grupo span { font-size: 14px; margin-right: 4px; }
+  .acoes .grupo button { padding: 6px 10px; }
+  .dica { position: absolute; top: 2vh; right: 3vw; font-size: 12px; opacity: .55; }
+  #pista.buzina-liberada { box-shadow: inset 0 0 0 14px var(--verde); }
 
-  #dd { font-size: clamp(40px, 7vw, 120px); color: var(--ouro); font-weight: 900; text-shadow: 4px 4px 0 #000; }
-  .aposta { margin-top: 3vh; font-size: 22px; display: flex; gap: 10px; align-items: center; }
-  .aposta input, .aposta select { font-size: 22px; padding: 6px; border-radius: 6px; border: 0; width: 160px; }
-  .aposta button { font-size: 20px; padding: 8px 16px; border: 0; border-radius: 6px; background: var(--ouro); }
+  /* cronômetro: barra que encolhe e número */
+  #timer { position: absolute; top: 2.5vh; left: 50%; transform: translateX(-50%); width: min(560px, 60vw); display: none; align-items: center; gap: 12px; }
+  #timer.ativo { display: flex; }
+  #timer .barra { flex: 1; height: 14px; background: rgba(0,0,0,.45); border: 2px solid #000; border-radius: 8px; overflow: hidden; }
+  #timer .barra i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff4040, var(--ouro) 40%, #fff2a8); transform-origin: left; }
+  #timer b { font-family: var(--f-valor); font-size: 34px; color: var(--ouro); text-shadow: 2px 2px 0 #000; min-width: 2.2ch; text-align: right; }
+  #timer.fim b { color: #ff6b6b; }
 
-  #modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center;
-    justify-content: center; z-index: 20; }
+  #ranking { position: absolute; top: 2vh; left: 2vw; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; max-width: 30vw; }
+  #ranking .rk { background: rgba(0,0,0,.4); padding: 6px 12px; border-radius: 8px; font-size: 18px; }
+  #ranking .rk.primeiro { background: var(--ouro); color: #000; font-size: 26px; font-weight: 800; }
+  #ranking .rk span { opacity: .75; font-size: .8em; } #ranking .rk i { margin-left: 8px; font-size: .75em; }
+  #ranking .rk-aviso { font-size: 15px; opacity: .8; }
+
+  /* ---------- Daily Double ---------- */
+  #dd { z-index: 12; }
+  .dd-titulo { font-family: var(--f-valor); font-weight: 700; font-size: clamp(60px, 12vw, 200px); line-height: .9; text-align: center;
+    background: linear-gradient(180deg, #fff6c4 0%, var(--ouro) 45%, #c98400 55%, #ffe066 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(5px 6px 0 #000) drop-shadow(0 0 30px rgba(255,204,0,.5)); }
+  #dd.animando .dd-titulo { animation: ddGiro 2.2s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes ddGiro { 0% { transform: scale(.05) rotate(-720deg); opacity: 0; } 65% { transform: scale(1.15) rotate(8deg); opacity: 1; } 80% { transform: scale(.96) rotate(-3deg); } 100% { transform: scale(1) rotate(0); } }
+  #dd.animando { animation: ddFundo 2.2s ease-out; }
+  @keyframes ddFundo { 0%, 60% { background-size: 100%; filter: brightness(.6); } 70% { filter: brightness(1.6); } 100% { filter: brightness(1); } }
+  .dd-caixa { margin-top: 4vh; background: rgba(0,0,0,.4); border: 3px solid #000; border-radius: 12px; padding: 20px 28px; max-width: 900px; font-size: clamp(16px, 1.6vw, 24px); line-height: 1.45; display: none; text-align: center; }
+  #dd.instrucoes .dd-caixa { display: block; animation: sobe .4s ease-out; }
+  #dd.instrucoes .dd-titulo { font-size: clamp(44px, 7vw, 110px); }
+  @keyframes sobe { from { transform: translateY(30px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .dd-caixa select, .dd-caixa input { font: inherit; padding: 6px 10px; border-radius: 8px; border: 0; }
+  .dd-caixa input { width: 170px; font-family: var(--f-valor); font-size: 1.5em; text-align: center; }
+  .dd-caixa .max { color: var(--ouro); font-family: var(--f-valor); font-size: 1.4em; }
+  .dd-caixa .linha { display: flex; gap: 14px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+
+  /* ---------- Pergunta final ---------- */
+  #final { z-index: 11; }
+  .final-titulo { font-family: var(--f-valor); font-size: clamp(36px, 5.5vw, 90px); color: #fff; text-shadow: 4px 4px 0 #000; text-align: center; letter-spacing: 2px; }
+  .final-cat { font-family: var(--f-pista); font-weight: 700; text-transform: uppercase; color: var(--ouro); font-size: clamp(24px, 3.4vw, 54px); text-shadow: 3px 3px 0 #000; margin: 2vh 0; text-align: center; }
+  .final-equipes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 3vh; }
+  .chip { background: rgba(0,0,0,.4); border: 2px solid #000; border-radius: 10px; padding: 10px 16px; min-width: 170px; text-align: center; cursor: pointer; }
+  .chip b { display: block; font-size: 18px; } .chip small { opacity: .8; }
+  .chip.ok { background: rgba(23,163,90,.55); }
+  .cartas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; width: min(1400px, 92vw); margin-top: 2vh; }
+  .carta { background: var(--ruido), linear-gradient(180deg, #0a14c9, #050b8a); border: 3px solid #000; border-radius: 10px; padding: 14px; text-align: center; }
+  .carta.anim { animation: vira .5s ease-out both; }
+  @keyframes vira { from { transform: rotateY(90deg); } to { transform: none; } }
+  .carta h3 { margin: 0 0 6px; font-family: var(--f-pista); font-style: italic; }
+  .carta .resp { font-family: var(--f-pista); font-weight: 700; font-size: 22px; min-height: 2.4em; text-transform: uppercase; }
+  .carta .ap { font-family: var(--f-valor); color: var(--ouro); font-size: 24px; margin: 6px 0; }
+  .carta .ap.oculta { color: #fff; opacity: .5; }
+  .carta button { border: 2px solid #000; border-radius: 6px; padding: 6px 12px; color: #fff; margin: 0 3px; }
+  .carta .certo { background: var(--verde); } .carta .errado { background: var(--vermelho); }
+  .carta.julgada { opacity: .75; }
+  .podio { display: flex; flex-direction: column; gap: 10px; margin-top: 3vh; width: min(700px, 90vw); }
+  .podio div { display: flex; justify-content: space-between; background: rgba(0,0,0,.35); border: 2px solid #000; border-radius: 8px; padding: 10px 18px; font-size: 26px; }
+  .podio div:first-child { background: linear-gradient(180deg, #ffe066, var(--ouro)); color: #000; font-weight: 800; font-size: 34px; }
+
+  /* ---------- Modal ---------- */
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; z-index: 30; }
   #modal.aberto { display: flex; }
-  #modal .caixa { background: #fff; color: #111; border-radius: 10px; padding: 20px 24px; max-width: 900px;
-    width: 92vw; max-height: 86vh; overflow: auto; }
+  #modal .caixa { background: #fff; color: #111; border-radius: 10px; padding: 20px 24px; max-width: 980px; width: 92vw; max-height: 88vh; overflow: auto; }
   #modal h2 { margin-top: 0; }
   #modal table { border-collapse: collapse; width: 100%; font-size: 13px; }
   #modal td, #modal th { border: 1px solid #ccc; padding: 4px 6px; vertical-align: top; text-align: left; }
   #modal .aviso { color: #b00020; }
-  #modal .botoes { margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; }
+  #modal .botoes { margin-top: 14px; display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
   #modal .botoes button { padding: 8px 14px; border-radius: 6px; border: 1px solid #888; background: #eee; }
   #modal .botoes button.primario { background: var(--azul); color: #fff; border-color: var(--azul); }
+  #modal input, #modal textarea { font: inherit; padding: 6px; }
   input[type=file] { display: none; }
-  #pista.buzina-liberada { box-shadow: inset 0 0 0 14px var(--verde); }
-  #ranking { position: absolute; top: 9vh; right: 3vw; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
-  #ranking .rk { background: rgba(0,0,0,.35); padding: 6px 12px; border-radius: 8px; font-size: 18px; }
-  #ranking .rk.primeiro { background: var(--ouro); color: #000; font-size: 26px; font-weight: 700; }
-  #ranking .rk span { opacity: .75; font-size: .8em; } #ranking .rk i { margin-left: 8px; font-size: .75em; }
-  #ranking .rk-aviso { font-size: 16px; opacity: .8; }
-  #pista .acoes button.liberar { background: var(--ouro); color: #000; font-weight: 700; }
+  @media (max-width: 820px) { .cartoes { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div id="topo">
-  <h1 id="titulo">JEOPARDY DE REUMATOLOGIA</h1>
-  <button data-rodada="1" class="ativo">Rodada 1</button>
-  <button data-rodada="2">Rodada 2</button>
-  <button id="btnFinal">Pergunta final</button>
-  <button id="btnImportar">Importar painel (.xlsx)</button>
-  <button id="btnReiniciar">Reiniciar jogo</button>
-  <button id="btnSala">Abrir sala (celulares)</button>
-  <button id="btnTela">Tela cheia</button>
-  <input type="file" id="arquivo" accept=".xlsx,.xlsm,.xls">
-</div>
-<div id="painel"></div>
-<div id="placar"></div>
 
-<div id="pista">
-  <div id="cronometro"></div>
+<!-- ================= MENU ================= -->
+<div class="tela" id="menu">
+  <div class="logo">JEOPARDY<small>DA REUMATOLOGIA</small></div>
+  <div class="cartoes">
+    <div class="cartao">
+      <h2>Equipes</h2>
+      <div id="menuEquipes"></div>
+      <button class="btn mini" id="menuAddEquipe">+ Equipe</button>
+      <div class="op">
+        <h2 style="margin-top:6px">Celulares</h2>
+        <p class="nota" style="margin-top:0">Abra a sala para os jogadores entrarem pelo QR code e usarem o celular como buzina. Também dá para abrir depois, durante o jogo.</p>
+        <button class="btn mini" id="menuSala">Abrir sala</button>
+      </div>
+    </div>
+    <div class="cartao">
+      <h2>Painel</h2>
+      <div class="op" style="border:0;margin:0;padding:0">
+        <label><input type="radio" name="origem" value="banco" checked> Sortear do banco de questões</label>
+        <div class="sub" id="opBanco">
+          <div class="nota" id="bancoStatus">Carregando o banco…</div>
+          <div class="temas" id="temas"></div>
+          <div class="linha-ops">
+            <label>Rodadas <select id="opRodadas"><option value="2">2 (100–500 e 200–1000)</option><option value="1">1 (100–500)</option></select></label>
+            <label><input type="checkbox" id="opFinal" checked> Pergunta final</label>
+            <label><input type="checkbox" id="opImagens" checked> Pistas com imagem</label>
+            <label><input type="checkbox" id="opEvitar" checked> Evitar pistas já usadas</label>
+          </div>
+          <div class="nota"><span id="historico"></span> <button class="link" id="limparHistorico">limpar histórico</button> · <button class="link" id="carregarBanco">carregar outro banco (.json)</button></div>
+        </div>
+      </div>
+      <div class="op">
+        <label><input type="radio" name="origem" value="excel"> Importar painel do Excel (modelo atual)</label>
+        <div class="sub nota" id="excelStatus">Nenhum arquivo escolhido. <button class="link" id="menuImportar">escolher arquivo</button></div>
+      </div>
+      <div class="op">
+        <label><input type="radio" name="origem" value="exemplo"> Painel de exemplo</label>
+      </div>
+    </div>
+  </div>
+  <div class="botoes-menu">
+    <button class="btn" id="menuContinuar">Continuar jogo salvo</button>
+    <button class="btn ouro" id="menuComecar">COMEÇAR</button>
+  </div>
+</div>
+
+<!-- ================= JOGO ================= -->
+<div class="tela" id="jogo">
+  <div id="topo">
+    <h1 id="titulo">JEOPARDY</h1>
+    <button id="btnMenu">Menu</button>
+    <button data-rodada="1" class="ativo">Rodada 1</button>
+    <button data-rodada="2">Rodada 2</button>
+    <button id="btnFinal">Pergunta final</button>
+    <button id="btnSala">Abrir sala (celulares)</button>
+    <button id="btnTela">Tela cheia</button>
+  </div>
+  <div id="painel"></div>
+  <div id="placar"></div>
+</div>
+<input type="file" id="arquivo" accept=".xlsx,.xlsm,.xls">
+<input type="file" id="arquivoBanco" accept=".json">
+
+<div class="sobre" id="pista">
+  <div id="timer"><div class="barra"><i></i></div><b></b></div>
   <div id="ranking"></div>
-  <div class="dica">Espaço: liberar buzina · R: resposta · Esc: voltar · T: cronômetro</div>
+  <div class="dica">Espaço: liberar buzina e cronômetro · R: resposta · Esc: voltar</div>
   <div class="rotulo" id="pRotulo"></div>
+  <img class="imagem" id="pImagem" alt="">
+  <div class="credito" id="pCredito"></div>
   <div class="texto" id="pTexto"></div>
   <div class="resposta" id="pResposta"></div>
   <div class="explicacao" id="pExplicacao"></div>
   <div class="acoes" id="pAcoes"></div>
 </div>
 
+<div class="sobre" id="dd">
+  <div class="dd-titulo">DAILY<br>DOUBLE!</div>
+  <div class="dd-caixa" id="ddCaixa"></div>
+</div>
+
+<div class="sobre" id="final"></div>
+
 <div id="modal"><div class="caixa" id="modalCaixa"></div></div>
 
-<script>
-// ---------- Dados de exemplo ----------
-const EXEMPLO = {
-  titulo: "Painel de exemplo",
-  rodadas: {
-    1: [
-      { nome: "Artrites", pistas: [
-        ["ESTE fator, dirigido contra a porção Fc da IgG, é o autoanticorpo clássico da artrite reumatoide.", "Fator reumatoide.", ""],
-        ["ESTE anticorpo é mais específico que o fator reumatoide para artrite reumatoide.", "Anti-CCP.", ""],
-        ["ESTE sinal da gota aparece como dupla linha na ultrassonografia.", "Sinal do duplo contorno.", ""],
-        ["ESTA articulação costuma ser poupada na artrite reumatoide e acometida na osteoartrite das mãos.", "Interfalângica distal.", ""],
-        ["ESTE cristal tem birrefringência positiva fraca à luz polarizada.", "Pirofosfato de cálcio.", ""] ] },
-      { nome: "Lúpus", pistas: [
-        ["ESTE exame de triagem é positivo em mais de 95% dos pacientes com lúpus.", "FAN.", ""],
-        ["ESTE anticorpo é altamente específico para lúpus e se correlaciona com nefrite.", "Anti-DNA dupla hélice.", ""],
-        ["ESTA lesão de pele em asa de borboleta poupa o sulco nasolabial.", "Eritema malar.", ""],
-        ["ESTE antimalárico é recomendado para praticamente todos os pacientes com lúpus.", "Hidroxicloroquina.", ""],
-        ["ESTE anticorpo materno associa-se ao bloqueio cardíaco congênito.", "Anti-Ro/SSA.", ""] ] },
-      { nome: "Vasculites", pistas: [
-        ["ESTA vasculite de grandes vasos causa cefaleia e claudicação de mandíbula em idosos.", "Arterite de células gigantes.", ""],
-        ["ESTE ANCA, padrão c, associa-se à granulomatose com poliangiite.", "Anti-PR3.", ""],
-        ["ESTA vasculite da infância cursa com púrpura palpável, dor abdominal e artrite.", "Vasculite por IgA (Henoch-Schönlein).", ""],
-        ["ESTA doença causa aftas orais e genitais recorrentes e uveíte.", "Doença de Behçet.", ""],
-        ["ESTA vasculite com asma e eosinofilia era chamada de Churg-Strauss.", "Granulomatose eosinofílica com poliangiite.", ""] ] },
-      { nome: "Sjögren", pistas: [
-        ["ESTE sintoma faz o paciente precisar de água para engolir um biscoito seco.", "Xerostomia.", ""],
-        ["ESTAS glândulas, à frente das orelhas, aumentam de forma recorrente.", "Parótidas.", ""],
-        ["ESTE teste mede a lágrima com uma tira de papel.", "Teste de Schirmer.", ""],
-        ["ESTE achado na biópsia de glândula salivar labial vale 3 pontos nos critérios de 2016.", "Focus score maior ou igual a 1.", ""],
-        ["ESTA neoplasia hematológica tem risco aumentado no Sjögren.", "Linfoma (MALT).", ""] ] },
-      { nome: "Espondiloartrites", pistas: [
-        ["ESTE alelo HLA é o mais associado à espondilite anquilosante.", "HLA-B27.", ""],
-        ["ESTA inflamação da inserção de tendões é típica das espondiloartrites.", "Entesite.", ""],
-        ["ESTE dedo em salsicha é comum na artrite psoriásica.", "Dactilite.", ""],
-        ["ESTE teste mede a mobilidade da coluna lombar em flexão.", "Teste de Schober.", ""],
-        ["ESTA manifestação ocular é a extra-articular mais comum da espondilite.", "Uveíte anterior aguda.", ""] ] },
-      { nome: "Farmacologia", pistas: [
-        ["ESTA vitamina é prescrita junto com o metotrexato para reduzir efeitos adversos.", "Ácido fólico.", ""],
-        ["ESTE exame deve ser feito antes de iniciar anti-TNF para rastrear infecção latente.", "PPD ou IGRA.", ""],
-        ["ESTE antídoto é usado na intoxicação por metotrexato.", "Ácido folínico (leucovorina).", ""],
-        ["ESTE inibidor da xantina oxidase é o hipouricemiante mais usado.", "Alopurinol.", ""],
-        ["ESTE exame oftalmológico monitora a toxicidade da hidroxicloroquina.", "Campo visual e OCT.", ""] ] },
-    ],
-    2: null,
-  },
-  final: { categoria: "Critérios", pista: "Nos critérios ACR/EULAR 2016 para Sjögren, ESTES dois itens valem 3 pontos cada.",
-           resposta: "Anti-SSA/Ro e focus score maior ou igual a 1.", explicacao: "" },
-};
-
-const VALORES = { 1: [100, 200, 300, 400, 500], 2: [200, 400, 600, 800, 1000] };
-const CHAVE = "jeopardy-telao-v1";
-
-// ---------- Estado ----------
-let estado = null;
-estado = carregar() || novoEstado(EXEMPLO);
-
-function novoEstado(painel) {
-  const e = { painel, rodada: 1, usadas: {}, equipes: estado?.equipes?.map(q => ({ nome: q.nome, pontos: 0 }))
-      || [{ nome: "Equipe 1", pontos: 0 }, { nome: "Equipe 2", pontos: 0 }, { nome: "Equipe 3", pontos: 0 }],
-    dailyDoubles: {} };
-  sortearDailyDoubles(e);
-  return e;
-}
-function sortearDailyDoubles(e) {
-  e.dailyDoubles = {};
-  for (const r of [1, 2]) {
-    if (!e.painel.rodadas[r]) continue;
-    const n = r === 1 ? 1 : 2, escolhidas = new Set();
-    while (escolhidas.size < n) {
-      const c = Math.floor(Math.random() * 6), l = 1 + Math.floor(Math.random() * 4); // evita a linha de 100
-      escolhidas.add(`${r}-${c}-${l}`);
-    }
-    escolhidas.forEach(k => e.dailyDoubles[k] = true);
-  }
-}
-function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (_) {} }
-function carregar() { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (_) { return null; } }
-
-// ---------- Painel ----------
-const $ = s => document.querySelector(s);
-function desenharPainel() {
-  $("#titulo").textContent = "JEOPARDY · " + (estado.painel.titulo || "");
-  document.querySelectorAll("#topo [data-rodada]").forEach(b => {
-    b.classList.toggle("ativo", +b.dataset.rodada === estado.rodada);
-    b.disabled = !estado.painel.rodadas[b.dataset.rodada];
-    b.style.opacity = b.disabled ? .4 : 1;
-  });
-  const cats = estado.painel.rodadas[estado.rodada] || [];
-  const p = $("#painel"); p.innerHTML = "";
-  cats.forEach(c => { const d = document.createElement("div"); d.className = "cat"; d.textContent = c.nome; p.appendChild(d); });
-  for (let l = 0; l < 5; l++) cats.forEach((c, ci) => {
-    const k = `${estado.rodada}-${ci}-${l}`, b = document.createElement("button");
-    b.className = "casa" + (estado.usadas[k] ? " usada" : "");
-    b.textContent = VALORES[estado.rodada][l];
-    if (!estado.usadas[k]) b.onclick = () => abrirPista(ci, l);
-    p.appendChild(b);
-  });
-}
-
-function desenharPlacar() {
-  const pl = $("#placar"); pl.innerHTML = "";
-  estado.equipes.forEach((q, i) => {
-    const d = document.createElement("div"); d.className = "equipe";
-    d.innerHTML = `<button class="remover" title="Remover equipe">×</button>
-      <input class="nome" value="${esc(q.nome)}">
-      <div class="pontos ${q.pontos < 0 ? "neg" : ""}">${q.pontos}</div>`;
-    d.querySelector(".nome").onchange = ev => { q.nome = ev.target.value; salvar(); window.salaEventos?.equipesMudaram(); };
-    d.querySelector(".pontos").ondblclick = () => editarPontos(i);
-    d.querySelector(".remover").onclick = () => { if (estado.equipes.length > 1) { estado.equipes.splice(i, 1); salvar(); desenharPlacar(); } };
-    pl.appendChild(d);
-  });
-  const add = document.createElement("button"); add.id = "addEquipe"; add.textContent = "+"; add.title = "Adicionar equipe";
-  add.onclick = () => { if (estado.equipes.length < 8) { estado.equipes.push({ nome: `Equipe ${estado.equipes.length + 1}`, pontos: 0 }); salvar(); desenharPlacar(); } };
-  pl.appendChild(add);
-  window.salaEventos?.equipesMudaram();
-}
-function editarPontos(i) {
-  abrirModal(`<h2>Ajustar pontos de ${esc(estado.equipes[i].nome)}</h2>
-    <input id="novoPonto" type="number" value="${estado.equipes[i].pontos}" style="font-size:20px;padding:6px">
-    <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="okPonto">Salvar</button></div>`);
-  $("#okPonto").onclick = () => { estado.equipes[i].pontos = +$("#novoPonto").value || 0; salvar(); desenharPlacar(); fecharModal(); };
-}
-
-// ---------- Pista ----------
-let atual = null, cronoId = null;
-function abrirPista(ci, l) {
-  const cat = estado.painel.rodadas[estado.rodada][ci], [texto, resposta, explicacao] = cat.pistas[l];
-  const k = `${estado.rodada}-${ci}-${l}`;
-  atual = { k, valor: VALORES[estado.rodada][l], texto, resposta, explicacao, cat: cat.nome, dd: !!estado.dailyDoubles[k] };
-  const p = $("#pista"); p.className = "aberta";
-  $("#pRotulo").textContent = `${cat.nome} · ${atual.valor}`;
-  if (atual.dd) mostrarDailyDouble(); else mostrarTexto();
-  window.salaEventos?.pistaAberta();
-}
-function mostrarDailyDouble() {
-  $("#pTexto").innerHTML = `<div id="dd">DAILY DOUBLE!</div>
-    <div class="aposta">Equipe: <select id="ddEquipe">${estado.equipes.map((q, i) => `<option value="${i}">${esc(q.nome)}</option>`).join("")}</select>
-    Aposta: <input id="ddValor" type="number" min="0" step="100"><button id="ddOk">Ver pista</button></div>`;
-  $("#pResposta").textContent = ""; $("#pExplicacao").textContent = ""; $("#pAcoes").innerHTML = "";
-  $("#ddOk").onclick = () => {
-    const i = +$("#ddEquipe").value, q = estado.equipes[i];
-    const max = Math.max(q.pontos, Math.max(...VALORES[estado.rodada]));
-    let v = Math.round(+$("#ddValor").value || 0); v = Math.min(Math.max(v, 5), max);
-    atual.valor = v; atual.ddEquipe = i;
-    $("#pRotulo").textContent = `${atual.cat} · Daily Double de ${q.nome}: ${v}`;
-    mostrarTexto();
-  };
-}
-function mostrarTexto() {
-  $("#pTexto").textContent = atual.texto;
-  $("#pResposta").textContent = atual.resposta;
-  $("#pExplicacao").textContent = atual.explicacao || "";
-  const a = $("#pAcoes"); a.innerHTML = "";
-  const equipes = atual.ddEquipe !== undefined ? [atual.ddEquipe] : estado.equipes.map((_, i) => i);
-  equipes.forEach(i => {
-    const q = estado.equipes[i];
-    const mais = document.createElement("button"); mais.className = "mais"; mais.textContent = `${q.nome} +${atual.valor}`;
-    mais.onclick = () => pontuar(i, atual.valor, mais);
-    const menos = document.createElement("button"); menos.className = "menos"; menos.textContent = `${q.nome} −${atual.valor}`;
-    menos.onclick = () => pontuar(i, -atual.valor, menos);
-    a.append(mais, menos);
-  });
-  if (window.salaEventos?.ativa() && atual.ddEquipe === undefined) {
-    const lib = document.createElement("button"); lib.className = "liberar"; lib.textContent = "Liberar buzina (Espaço)"; lib.onclick = () => window.salaEventos.liberar();
-    a.append(lib);
-  }
-  const rev = document.createElement("button"); rev.textContent = "Mostrar resposta (R)"; rev.onclick = revelar;
-  const vol = document.createElement("button"); vol.textContent = "Voltar ao painel (Esc)"; vol.onclick = fecharPista;
-  a.append(rev, vol);
-}
-function pontuar(i, v, botao) { estado.equipes[i].pontos += v; salvar(); desenharPlacar(); botao.disabled = true; botao.style.opacity = .4; }
-function revelar() { $("#pista").classList.add("revelada"); pararCrono(); }
-function fecharPista() {
-  if (!atual) return;
-  if (!atual.final) estado.usadas[atual.k] = true;
-  atual = null; pararCrono(); salvar();
-  window.salaEventos?.pistaFechada();
-  $("#pista").className = ""; desenharPainel();
-}
-
-// ---------- Cronômetro ----------
-function crono(seg = 10) {
-  pararCrono(); let s = seg; $("#cronometro").textContent = s;
-  cronoId = setInterval(() => { s--; $("#cronometro").textContent = s > 0 ? s : "TEMPO!"; if (s <= 0) { clearInterval(cronoId); bip(); } }, 1000);
-}
-function pararCrono() { clearInterval(cronoId); $("#cronometro").textContent = ""; }
-function bip(freq = 440, dur = .6) {
-  try { const c = new AudioContext(), o = c.createOscillator(); o.frequency.value = freq; o.connect(c.destination); o.start(); o.stop(c.currentTime + dur); } catch (_) {}
-}
-
-// ---------- Pergunta final ----------
-function abrirFinal() {
-  const f = estado.painel.final; if (!f) return aviso("Este painel não tem pergunta final.");
-  atual = { final: true, texto: f.pista, resposta: f.resposta, explicacao: f.explicacao };
-  $("#pista").className = "aberta";
-  $("#pRotulo").textContent = "Pergunta final · " + f.categoria;
-  $("#pTexto").innerHTML = `<div style="font-size:.8em">Categoria: ${esc(f.categoria)}</div>
-    <div style="font-size:.5em;margin-top:3vh">Cada equipe anota sua aposta (até o total de pontos) e depois responde por escrito.</div>
-    <div class="aposta"><button id="finalVer">Mostrar pista</button></div>`;
-  $("#pResposta").textContent = ""; $("#pExplicacao").textContent = ""; $("#pAcoes").innerHTML = "";
-  $("#finalVer").onclick = () => {
-    $("#pTexto").textContent = f.pista; $("#pResposta").textContent = f.resposta; $("#pExplicacao").textContent = f.explicacao || "";
-    crono(30);
-    const a = $("#pAcoes"); a.innerHTML = "";
-    estado.equipes.forEach((q, i) => {
-      const b = document.createElement("button"); b.textContent = `Aposta de ${q.nome}`;
-      b.onclick = () => apostaFinal(i); a.appendChild(b);
-    });
-    const rev = document.createElement("button"); rev.textContent = "Mostrar resposta (R)"; rev.onclick = revelar;
-    const vol = document.createElement("button"); vol.textContent = "Voltar (Esc)"; vol.onclick = fecharPista;
-    a.append(rev, vol);
-  };
-}
-function apostaFinal(i) {
-  const q = estado.equipes[i];
-  abrirModal(`<h2>Pergunta final · ${esc(q.nome)}</h2>
-    <p>Aposta (até ${Math.max(q.pontos, 0)}): <input id="apFinal" type="number" min="0" style="font-size:18px;padding:4px;width:140px"></p>
-    <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button id="apErrou">Errou</button><button class="primario" id="apAcertou">Acertou</button></div>`);
-  const aplicar = s => { const v = Math.min(Math.max(+$("#apFinal").value || 0, 0), Math.max(q.pontos, 0)); q.pontos += s * v; salvar(); desenharPlacar(); fecharModal(); };
-  $("#apAcertou").onclick = () => aplicar(1); $("#apErrou").onclick = () => aplicar(-1);
-}
-
-// ---------- Importação do Excel ----------
-$("#btnImportar").onclick = () => $("#arquivo").click();
-$("#arquivo").onchange = async ev => {
-  const f = ev.target.files[0]; ev.target.value = ""; if (!f) return;
-  try {
-    const wb = XLSX.read(await f.arrayBuffer(), { type: "array" });
-    const r = lerModelo(wb, f.name);
-    previa(r);
-  } catch (e) { aviso("Não foi possível ler o arquivo: " + e.message); }
-};
-function lerModelo(wb, nomeArquivo) {
-  const avisos = [];
-  const ws = wb.Sheets["JeopardyQuestionTemplate"];
-  if (!ws) throw new Error("a aba JeopardyQuestionTemplate não foi encontrada.");
-  const cel = (c, l) => { const v = ws[c + l]; return v ? String(v.v).trim() : ""; };
-  const lerRodada = (inicio, n) => {
-    const cats = []; let alguma = false;
-    for (let ci = 0; ci < 6; ci++) {
-      const l0 = inicio + ci * 5; let nome = cel("A", l0);
-      const pistas = [];
-      for (let k = 0; k < 5; k++) {
-        const l = l0 + k, p = cel("C", l), resp = cel("D", l), exp = cel("E", l);
-        if (p || resp) alguma = true;
-        if (!p) avisos.push(`Rodada ${n}, linha ${l}: pista vazia.`);
-        if (!resp) avisos.push(`Rodada ${n}, linha ${l}: resposta vazia.`);
-        const outra = cel("A", l); if (k > 0 && outra && outra !== nome) avisos.push(`Rodada ${n}, linha ${l}: categoria "${outra}" diferente de "${nome}".`);
-        pistas.push([p, resp, exp]);
-      }
-      if (!nome) { nome = `Categoria ${ci + 1}`; if (alguma) avisos.push(`Rodada ${n}, linha ${l0}: categoria sem nome.`); }
-      cats.push({ nome, pistas });
-    }
-    return alguma ? cats : null;
-  };
-  const r1 = lerRodada(4, 1), r2Avisos = avisos.length, r2 = lerRodada(35, 2);
-  if (!r2) avisos.splice(r2Avisos); // rodada 2 inteira vazia: não reclamar linha a linha
-  if (!r1) throw new Error("a rodada 1 (linhas 4 a 33) está vazia.");
-  let final = null; const wf = wb.Sheets["PERGUNTA_FINAL"];
-  if (wf) {
-    const g = c => (wf[c] ? String(wf[c].v).trim() : "");
-    final = { categoria: g("B1"), pista: g("B3"), resposta: g("B4"), explicacao: g("B5") };
-    if (!final.pista) { avisos.push("Aba PERGUNTA_FINAL sem pista em B3."); final = null; }
-  } else avisos.push("Aba PERGUNTA_FINAL não encontrada; o jogo ficará sem pergunta final.");
-  const titulo = nomeArquivo.replace(/\.[^.]+$/, "").replace(/^Banco_Perguntas_Jeopardy_/i, "").replace(/_/g, " ");
-  return { painel: { titulo, rodadas: { 1: r1, 2: r2 }, final }, avisos };
-}
-function previa({ painel, avisos }) {
-  const tab = n => painel.rodadas[n] ? `<h3>Rodada ${n}</h3><table><tr><th>Categoria</th><th>Valor</th><th>Pista</th><th>Resposta</th></tr>${
-    painel.rodadas[n].flatMap(c => c.pistas.map((p, i) => `<tr><td>${i ? "" : esc(c.nome)}</td><td>${VALORES[n][i]}</td><td>${esc(p[0])}</td><td>${esc(p[1])}</td></tr>`)).join("")}</table>` : `<p>Rodada ${n}: vazia.</p>`;
-  abrirModal(`<h2>Prévia: ${esc(painel.titulo)}</h2>
-    ${avisos.length ? `<div class="aviso"><b>Avisos (${avisos.length}):</b><ul>${avisos.slice(0, 30).map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : "<p>Nenhum problema encontrado.</p>"}
-    ${tab(1)}${tab(2)}
-    ${painel.final ? `<h3>Pergunta final</h3><p><b>${esc(painel.final.categoria)}</b>: ${esc(painel.final.pista)}<br><i>${esc(painel.final.resposta)}</i></p>` : ""}
-    <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="usarPainel">Usar este painel (zera o placar)</button></div>`);
-  $("#usarPainel").onclick = () => { estado = novoEstado(painel); salvar(); fecharModal(); desenharTudo(); };
-}
-
-// ---------- Modal e utilidades ----------
-function abrirModal(html) { $("#modalCaixa").innerHTML = html; $("#modal").className = "aberto"; }
-function fecharModal() { $("#modal").className = ""; }
-function aviso(t) { abrirModal(`<p>${esc(t)}</p><div class="botoes"><button class="primario" onclick="fecharModal()">OK</button></div>`); }
-function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-
-// ---------- Controles ----------
-document.querySelectorAll("#topo [data-rodada]").forEach(b => b.onclick = () => { estado.rodada = +b.dataset.rodada; salvar(); desenharPainel(); });
-$("#btnFinal").onclick = abrirFinal;
-$("#btnTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-$("#btnReiniciar").onclick = () => abrirModal(`<h2>Reiniciar o jogo?</h2><p>O placar volta a zero e todas as casas reabrem. O painel carregado é mantido.</p>
-  <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="okReiniciar">Reiniciar</button></div>`) || ($("#okReiniciar").onclick = () => { estado = novoEstado(estado.painel); salvar(); fecharModal(); desenharTudo(); });
-document.addEventListener("keydown", ev => {
-  if (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT") return;
-  if ($("#modal").classList.contains("aberto")) { if (ev.key === "Escape") fecharModal(); return; }
-  if (!atual) return;
-  if (ev.key === "r" || ev.key === "R") revelar();
-  else if (ev.key === "Escape") fecharPista();
-  else if (ev.key === "t" || ev.key === "T") crono(10);
-  else if (ev.key === " ") { ev.preventDefault(); if (atual.ddEquipe === undefined && !atual.final) window.salaEventos?.liberar(); }
-});
-function desenharTudo() { desenharPainel(); desenharPlacar(); }
-window.jeopardy = { estado: () => estado, pistaAtual: () => atual };
-desenharTudo();
-</script>
+<script src="banco.js"></script>
+<script src="jogo.js"></script>
 <script type="module">
   import("./sala.js").catch(e => {
-    const b = document.getElementById("btnSala");
-    b.title = "Modo online indisponível: " + e.message; b.textContent = "Sala indisponível (sem internet?)"; b.disabled = true;
+    for (const id of ["btnSala", "menuSala"]) {
+      const b = document.getElementById(id);
+      b.title = "Modo online indisponível: " + e.message; b.textContent = "Sala indisponível (sem internet?)"; b.disabled = true;
+    }
     console.warn("Sala online indisponível", e);
   });
 </script>

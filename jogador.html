@@ -32,6 +32,15 @@
   #botao.bloqueado { background: #d93a3a; }
   #botao.enviado { background: #0b1f8f; }
   #botao.primeiro { background: #f4c542; color: #000; }
+  #form { flex: 1; margin: 14px; border-radius: 22px; background: #0b1f8f; padding: 22px 18px; display: none; flex-direction: column; gap: 14px; justify-content: center; text-align: center; }
+  #form.ativo { display: flex; } #jogo.com-form #botao { display: none; }
+  #form h2 { margin: 0; color: #f4c542; font-size: 28px; }
+  #form p { margin: 0; font-size: 17px; line-height: 1.4; }
+  #form input, #form textarea { font-size: 26px; padding: 12px; border-radius: 12px; border: 0; width: 100%; text-align: center; font-family: inherit; }
+  #form textarea { font-size: 20px; text-align: left; min-height: 120px; user-select: text; -webkit-user-select: text; }
+  #form button { font-size: 22px; padding: 14px; border-radius: 12px; border: 0; background: #f4c542; font-weight: 800; }
+  #form .ok { color: #7dffb0; font-weight: 700; }
+  #form .tempo { font-size: 40px; font-weight: 800; color: #f4c542; }
 </style>
 </head>
 <body>
@@ -49,6 +58,7 @@
 
 <div class="tela" id="jogo">
   <div id="topo"><span><span id="sinal"></span><span id="quem"></span></span><span id="ping"></span></div>
+  <div id="form"></div>
   <button id="botao" class="leitura"><span id="botaoTexto">Aguarde a pista</span><small id="botaoSub"></small></button>
 </div>
 
@@ -78,6 +88,7 @@ async function iniciar() {
     const eqs = s.val() || ["Equipe 1"];
     $("#equipe").innerHTML = eqs.map((n, i) => `<option value="${i}">${n.replace(/</g, "&lt;")}</option>`).join("");
     $("#equipe").value = String(Math.min(eu.equipe, eqs.length - 1));
+    nomesEq = eqs;
     if (eu.entrou) $("#quem").textContent = `${eu.nome} · ${eqs[eu.equipe] || ""}`;
   });
   $("#nome").value = eu.nome;
@@ -113,8 +124,11 @@ async function medir() {
 }
 
 // ---------- Estado vindo do telão ----------
+const FASES_FORM = ["dd", "dd-pista", "final-apostas", "final-pista", "final-fechado"];
 function aoMudarEstado(e) {
   estado = e;
+  if (FASES_FORM.includes(e.fase)) { rodada = e.rodada; mostrarForm(e); return; }
+  esconderForm();
   if (e.rodada !== rodada) {           // pista nova: zera tudo
     rodada = e.rodada; liberarLocal = null; pendentes = []; bloqueadoAte = 0; enviado = false;
     clearTimeout(timerVerde); clearTimeout(timerBloq);
@@ -139,6 +153,61 @@ function mostrarResultado(lista) {
   const dif = meu.pos === 1 ? `${Math.round(meu.reacao)} ms de reação` : `+${Math.round(meu.reacao - lista[0].reacao)} ms do 1º`;
   pintar(meu.pos === 1 ? "primeiro" : "enviado", `${meu.pos}º lugar`, dif + (meu.empate ? " · empate técnico" : ""));
   if (meu.pos === 1) vibrar([80, 60, 80]);
+}
+
+// ---------- Daily Double e pergunta final ----------
+let nomesEq = [], formChave = null, timerFinal = null, flushFinal = null;
+const descarregar = () => { const f = flushFinal; flushFinal = null; f?.(); }; // envia o rascunho ao sair da fase
+function esconderForm() { descarregar(); formChave = null; clearInterval(timerFinal); $("#form").className = ""; $("#jogo").classList.remove("com-form"); }
+function mostrarForm(e) {
+  const chave = `${e.fase}|${e.rodada}|${e.dd?.equipe ?? ""}|${e.dd?.max ?? ""}`;
+  if (chave === formChave) return;      // não apaga o que o jogador está digitando
+  descarregar(); formChave = chave; clearInterval(timerFinal);
+  $("#form").className = "ativo"; $("#jogo").classList.add("com-form");
+  const f = $("#form"), minha = eu.equipe, nomeEq = i => (nomesEq[i] || `Equipe ${i + 1}`).replace(/</g, "&lt;");
+  if (e.fase === "dd") {
+    if (e.dd?.equipe !== minha) { f.innerHTML = `<h2>Daily Double!</h2><p>A equipe <b>${nomeEq(e.dd?.equipe)}</b> escolheu esta casa e responde sozinha. Aguarde.</p>`; return; }
+    f.innerHTML = `<h2>Daily Double!</h2><p>Sua equipe responde sozinha e é obrigada a responder.</p>
+      <p>Aposte de $5 até <b>$${e.dd.max}</b>.</p><input id="fValor" type="number" inputmode="numeric" min="5" max="${e.dd.max}" placeholder="aposta">
+      <button id="fEnviar">Enviar aposta</button><p id="fMsg"></p>`;
+    $("#fEnviar").onclick = () => {
+      const v = Math.round(+$("#fValor").value);
+      if (!(v >= 5 && v <= e.dd.max)) { $("#fMsg").textContent = `A aposta deve ficar entre $5 e $${e.dd.max}.`; return; }
+      set(ref(db, `salas/${codigo}/ddAposta/${e.rodada}`), { valor: v, por: eu.nome });
+      $("#fMsg").innerHTML = `<span class="ok">Aposta de $${v} enviada ao telão.</span> Pode alterar até a pista aparecer.`;
+    };
+  } else if (e.fase === "dd-pista") {
+    f.innerHTML = `<h2>Daily Double</h2><p>A equipe <b>${nomeEq(e.dd?.equipe)}</b> responde em voz alta.</p>`;
+  } else if (e.fase === "final-apostas") {
+    const max = Math.max(0, e.final?.max?.[minha] ?? 0);
+    f.innerHTML = `<h2>Pergunta final</h2><p>Combine com sua equipe e aposte em segredo, de $0 até <b>$${max}</b>.</p>
+      <input id="fValor" type="number" inputmode="numeric" min="0" max="${max}" placeholder="aposta"><button id="fEnviar">Registrar aposta</button><p id="fMsg"></p>`;
+    $("#fEnviar").onclick = () => {
+      const v = Math.round(+$("#fValor").value);
+      if ($("#fValor").value === "" || !(v >= 0 && v <= max)) { $("#fMsg").textContent = `A aposta deve ficar entre $0 e $${max}.`; return; }
+      update(ref(db, `salas/${codigo}/final/${e.rodada}/${minha}`), { aposta: v, por: eu.nome });
+      $("#fMsg").innerHTML = `<span class="ok">Aposta de $${v} registrada.</span> Só aparece no telão na revelação. Pode alterar até a pista.`;
+    };
+  } else if (e.fase === "final-pista") {
+    f.innerHTML = `<h2>Pergunta final</h2><div class="tempo" id="fTempo"></div><p>Leia a pista no telão e escreva a resposta da equipe.</p>
+      <textarea id="fTexto" maxlength="200" placeholder="resposta"></textarea><button id="fEnviar">Enviar resposta</button><p id="fMsg"></p>`;
+    const enviarResp = auto => {
+      const t = $("#fTexto")?.value.trim(); if (!t) return;
+      update(ref(db, `salas/${codigo}/final/${e.rodada}/${minha}`), { resposta: t, por: eu.nome });
+      $("#fMsg").innerHTML = `<span class="ok">Resposta ${auto ? "enviada automaticamente" : "enviada"}.</span>${auto ? "" : " Pode corrigir e reenviar até o tempo acabar."}`;
+    };
+    $("#fEnviar").onclick = () => enviarResp(false);
+    flushFinal = () => enviarResp(true);
+    const fimLocal = (e.fimEm || 0) - offset;
+    const tick = () => {
+      const s = Math.max(0, Math.ceil((fimLocal - agora()) / 1000));
+      $("#fTempo").textContent = e.fimEm ? s + " s" : "";
+      if (e.fimEm && s === 0) { clearInterval(timerFinal); descarregar(); $("#fEnviar").disabled = true; }
+    };
+    tick(); timerFinal = setInterval(tick, 250);
+  } else if (e.fase === "final-fechado") {
+    f.innerHTML = `<h2>Respostas encerradas</h2><p>Aguarde a revelação no telão.</p>`;
+  }
 }
 
 // ---------- Toque ----------

@@ -1,0 +1,142 @@
+// Banco de questões: leitura, filtros e geração de painéis equilibrados.
+// Formato: banco/questoes.json -> { versao, atualizadoEm, questoes: [ { id, tema, categoria, dificuldade, pista,
+//   resposta, explicacao, imagem, creditoImagem, fonte, tipo, status, final } ] }
+(function (global) {
+  const LINHAS = ["facil", "facil", "media", "dificil", "dificil"]; // dificuldade desejada por linha do painel
+  const ORDEM = { facil: 0, media: 1, dificil: 2 };
+
+  function normDif(d) {
+    const s = String(d ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    if (s.startsWith("f") || s === "1") return "facil";
+    if (s.startsWith("m") || s === "2") return "media";
+    if (s.startsWith("d") || s === "3") return "dificil";
+    return "media";
+  }
+  const normTexto = s => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+
+  // Chaves de "família": mesma resposta ou mesma questão de origem (variações e invertidas) não se repetem no jogo.
+  const chaves = q => ["r:" + normTexto(q.resposta), "o:" + (q.origemId || q.id)];
+  const usada = (set, q) => chaves(q).some(k => set.has(k));
+  const marcar = (set, q) => chaves(q).forEach(k => set.add(k));
+
+  function embaralhar(a, rnd = Math.random) {
+    const b = a.slice();
+    for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+    return b;
+  }
+
+  function prepararBanco(json) {
+    const lista = (Array.isArray(json) ? json : json?.questoes || [])
+      .filter(q => q && q.pista && q.resposta && String(q.status || "").toLowerCase() !== "descartada")
+      .map((q, i) => ({ ...q, id: q.id || `Q${i + 1}`, dificuldade: normDif(q.dificuldade),
+        tema: q.tema || "Geral", categoria: q.categoria || q.tema || "Geral" }));
+    return lista;
+  }
+
+  function resumo(lista) {
+    const temas = {};
+    for (const q of lista) {
+      const t = temas[q.tema] ||= { total: 0, facil: 0, media: 0, dificil: 0, imagens: 0 };
+      t.total++; t[q.dificuldade]++; if (q.imagem) t.imagens++;
+    }
+    return temas;
+  }
+
+  // Escolhe 5 pistas de uma categoria, da mais fácil para a mais difícil, evitando respostas repetidas no jogo.
+  function escolherCinco(qs, respostasUsadas, rnd) {
+    const pools = { facil: [], media: [], dificil: [] };
+    for (const q of embaralhar(qs, rnd)) if (!usada(respostasUsadas, q)) pools[q.dificuldade].push(q);
+    const escolhidas = [], vistos = new Set();
+    const pegar = dif => {
+      const vizinhos = { facil: ["facil", "media", "dificil"], media: ["media", "facil", "dificil"], dificil: ["dificil", "media", "facil"] }[dif];
+      for (const d of vizinhos) {
+        const i = pools[d].findIndex(q => !usada(vistos, q));
+        if (i >= 0) { const q = pools[d].splice(i, 1)[0]; marcar(vistos, q); return { q, exato: d === dif }; }
+      }
+      return null;
+    };
+    let exatas = 0;
+    for (const dif of LINHAS) { const r = pegar(dif); if (!r) return null; escolhidas.push(r.q); if (r.exato) exatas++; }
+    escolhidas.sort((a, b) => ORDEM[a.dificuldade] - ORDEM[b.dificuldade]);
+    return { pistas: escolhidas, qualidade: exatas };
+  }
+
+  // Gera um jogo: rodada 1 (e 2) com 6 categorias distintas e pergunta final de categoria não usada.
+  function gerarJogo(banco, op = {}) {
+    const rnd = op.aleatorio || Math.random;
+    const temas = op.temas && op.temas.length ? new Set(op.temas) : null;
+    const usados = new Set(op.evitarIds || []);
+    let base = banco.filter(q => (!temas || temas.has(q.tema)) && (op.imagens !== false || !q.imagem));
+    const semUsados = base.filter(q => !usados.has(q.id));
+    const avisos = [];
+    const nRodadas = op.rodadas === 1 ? 1 : 2;
+    // Só evita repetidas se ainda sobrar material suficiente.
+    if (contarCategoriasViaveis(semUsados) >= 6 * nRodadas + (op.final === false ? 0 : 1)) base = semUsados;
+    else if (usados.size) avisos.push("Poucas pistas inéditas: algumas já usadas em jogos anteriores voltaram ao sorteio.");
+
+    const porCategoria = new Map();
+    for (const q of base) { const k = q.categoria; if (!porCategoria.has(k)) porCategoria.set(k, []); porCategoria.get(k).push(q); }
+
+    const respostasUsadas = new Set(), categoriasUsadas = new Set(), rodadas = { 1: null, 2: null };
+    for (let r = 1; r <= nRodadas; r++) {
+      const candidatas = [];
+      for (const [cat, qs] of porCategoria) {
+        if (categoriasUsadas.has(cat) || qs.length < 5) continue;
+        const e = escolherCinco(qs, respostasUsadas, rnd);
+        if (e) candidatas.push({ cat, tema: qs[0].tema, ...e });
+      }
+      // Prioriza categorias com dificuldade completa e alterna temas para variar o painel.
+      const ordenadas = embaralhar(candidatas, rnd).sort((a, b) => b.qualidade - a.qualidade);
+      const escolhidas = [], temasNoPainel = {};
+      for (const passo of [1, 2, 99]) {
+        for (const c of ordenadas) {
+          if (escolhidas.length === 6) break;
+          if (escolhidas.includes(c) || (temasNoPainel[c.tema] || 0) >= passo) continue;
+          if (c.pistas.some(q => usada(respostasUsadas, q))) continue;
+          escolhidas.push(c); temasNoPainel[c.tema] = (temasNoPainel[c.tema] || 0) + 1;
+          c.pistas.forEach(q => marcar(respostasUsadas, q));
+        }
+      }
+      if (escolhidas.length < 6) {
+        if (r === 1) throw new Error(`O banco filtrado tem só ${escolhidas.length} categorias com 5 pistas; são necessárias 6. Inclua mais temas.`);
+        avisos.push("Não há categorias suficientes para a rodada 2; o jogo terá só uma rodada.");
+        break;
+      }
+      escolhidas.forEach(c => categoriasUsadas.add(c.cat));
+      if (escolhidas.some(c => c.qualidade < 5)) avisos.push(`Rodada ${r}: algumas colunas não têm a escada completa fácil/média/difícil.`);
+      rodadas[r] = embaralhar(escolhidas, rnd).map(c => ({ nome: c.cat, tema: c.tema, pistas: c.pistas.map(paraPista) }));
+    }
+
+    let final = null;
+    if (op.final !== false) {
+      const resto = banco.filter(q => (!temas || temas.has(q.tema)) && !categoriasUsadas.has(q.categoria)
+        && !usada(respostasUsadas, q) && (op.imagens !== false || !q.imagem));
+      const preferidas = resto.filter(q => q.final && !usados.has(q.id));
+      const pool = preferidas.length ? preferidas : resto.filter(q => q.dificuldade !== "facil" && !q.imagem);
+      const q = embaralhar(pool.length ? pool : resto, rnd)[0];
+      if (q) final = { categoria: q.categoria, ...paraPista(q) };
+      else avisos.push("Não sobrou pista para a pergunta final.");
+    }
+    return { titulo: op.titulo || "Painel aleatório", rodadas, final, avisos, origem: "banco" };
+  }
+
+  function contarCategoriasViaveis(qs) {
+    const c = {}; for (const q of qs) c[q.categoria] = (c[q.categoria] || 0) + 1;
+    return Object.values(c).filter(n => n >= 5).length;
+  }
+
+  function paraPista(q) {
+    return { id: q.id, pista: q.pista, resposta: q.resposta, explicacao: q.explicacao || "",
+      imagem: q.imagem || null, credito: q.creditoImagem || "", fonte: q.fonte || "", dificuldade: q.dificuldade };
+  }
+
+  function idsDoJogo(painel) {
+    const ids = [];
+    for (const r of [1, 2]) for (const c of painel.rodadas[r] || []) for (const p of c.pistas) if (p.id) ids.push(p.id);
+    if (painel.final?.id) ids.push(painel.final.id);
+    return ids;
+  }
+
+  const api = { prepararBanco, resumo, gerarJogo, idsDoJogo, normDif, embaralhar };
+  if (typeof module !== "undefined") module.exports = api; else global.Banco = api;
+})(typeof window !== "undefined" ? window : globalThis);
