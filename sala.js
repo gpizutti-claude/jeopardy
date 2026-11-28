@@ -1,46 +1,40 @@
-// Sala online do telão: QR code, jogadores conectados e arbitragem da buzina.
+// Sala online do telão: QR code, jogadores, arbitragem da buzina, Daily Double e pergunta final pelo celular.
 import { db, ref, set, update, onValue, serverTimestamp, agora, medirRelogio, novoCodigo, classificar, CFG_PADRAO } from "./rede.js";
 
 const CHAVE_SALA = "jeopardy-sala-v1";
 const cfg = { ...CFG_PADRAO };
 let codigo = null, offset = 0, rtt = null, jogadores = {}, rodada = 0;
-let ultimosToques = null, pararToques = null, timerJanela = null, timerVerde = null, janelaFechada = false, ultimoRanking = [];
+let pararToques = null, pararExtra = null, timerJanela = null, timerVerde = null, janelaFechada = false, ultimosToques = null, ranking = [];
 
 const $ = s => document.querySelector(s);
 const base = () => location.href.replace(/[^/]*([?#].*)?$/, "");
 const urlJogador = () => `${base()}jogador.html?sala=${codigo}`;
+const nomesEquipes = () => (window.jeopardy?.estado()?.equipes || [{ nome: "Equipe 1" }, { nome: "Equipe 2" }]).map(q => q.nome);
+const est = dados => update(ref(db, `salas/${codigo}/estado`), dados);
 
 // ---------- Abrir ou retomar sala ----------
 async function abrirSala(reaproveitar) {
   codigo = reaproveitar || novoCodigo();
   try { localStorage.setItem(CHAVE_SALA, codigo); } catch (_) {}
-  if (!reaproveitar) {
-    await set(ref(db, `salas/${codigo}`), {
-      criadaEm: serverTimestamp(), cfg, equipes: nomesEquipes(),
-      estado: { fase: "aguardando", rodada: 0 },
-    });
-  } else {
-    await update(ref(db, `salas/${codigo}`), { equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
-  }
+  if (!reaproveitar) await set(ref(db, `salas/${codigo}`), { criadaEm: serverTimestamp(), cfg, equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
+  else await update(ref(db, `salas/${codigo}`), { equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
   const m = await medirRelogio(`salas/${codigo}/relogio/telao`); offset = m.offset; rtt = m.rtt;
-  onValue(ref(db, `salas/${codigo}/jogadores`), s => { jogadores = s.val() || {}; desenharSelo(); desenharLobby(); });
+  onValue(ref(db, `salas/${codigo}/jogadores`), s => { jogadores = s.val() || {}; desenharSelo(); desenharLobby(); window.jeopardy?.desenharPlacar(); });
   desenharSelo();
   if (!reaproveitar) mostrarQR();
 }
 
-function nomesEquipes() { return (window.jeopardy?.estado().equipes || []).map(q => q.nome); }
-
-// ---------- Interface ----------
 function desenharSelo() {
-  const b = $("#btnSala");
-  if (!codigo) { b.textContent = "Abrir sala (celulares)"; return; }
-  const on = Object.values(jogadores).filter(j => j.online).length;
-  b.textContent = `Sala ${codigo} · ${on} jogador${on === 1 ? "" : "es"}`;
-  b.classList.add("ativo");
+  for (const b of [$("#btnSala"), $("#menuSala")]) {
+    if (!b) continue;
+    if (!codigo) { b.textContent = b.id === "menuSala" ? "Abrir sala" : "Abrir sala (celulares)"; continue; }
+    const on = Object.values(jogadores).filter(j => j.online).length;
+    b.textContent = `Sala ${codigo} · ${on} jogador${on === 1 ? "" : "es"}`;
+    b.classList.add("ativo");
+  }
 }
-
 function mostrarQR() {
-  window.abrirModal(`<h2>Entre na sala <span style="font-size:1.6em;letter-spacing:4px;color:#0b1f8f">${codigo}</span></h2>
+  window.abrirModal(`<h2>Entre na sala <span style="font-size:1.6em;letter-spacing:4px;color:#060ce9">${codigo}</span></h2>
     <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap">
       <div id="qr" style="background:#fff;padding:12px"></div>
       <div style="flex:1;min-width:240px">
@@ -49,13 +43,12 @@ function mostrarQR() {
         <h3>Jogadores</h3><div id="lobby"></div>
       </div>
     </div>
-    <div class="botoes"><button id="novaSala">Criar outra sala</button><button class="primario" onclick="fecharModal()">Começar</button></div>`);
+    <div class="botoes"><button id="novaSala">Criar outra sala</button><button class="primario" onclick="fecharModal()">Fechar</button></div>`);
   if (window.QRCode) new QRCode($("#qr"), { text: urlJogador(), width: 260, height: 260 });
   else $("#qr").textContent = "(gerador de QR indisponível)";
   $("#novaSala").onclick = () => abrirSala(null);
   desenharLobby();
 }
-
 function desenharLobby() {
   const l = $("#lobby"); if (!l) return;
   const eq = nomesEquipes();
@@ -63,78 +56,99 @@ function desenharLobby() {
   l.innerHTML = lista.length ? `<ul>${lista.map(j => `<li style="opacity:${j.online ? 1 : .4}">${window.esc(j.nome)} · ${window.esc(eq[j.equipe] || "sem equipe")}${j.online ? "" : " (desconectado)"}</li>`).join("")}</ul>`
     : "<p>Ninguém entrou ainda.</p>";
 }
+function jogadoresPorEquipe() {
+  const r = {};
+  for (const j of Object.values(jogadores)) if (j.online && typeof j.equipe === "number") (r[j.equipe] ||= []).push(j.nome);
+  return r;
+}
+
+// ---------- Rodadas ----------
+function novaRodada() {
+  if (pararToques) { pararToques(); pararToques = null; }
+  if (pararExtra) { pararExtra(); pararExtra = null; }
+  clearTimeout(timerJanela); timerJanela = null; clearTimeout(timerVerde); timerVerde = null;
+  janelaFechada = false; ultimosToques = null; ranking = [];
+  $("#pista")?.classList.remove("buzina-liberada");
+  return ++rodada;
+}
 
 // ---------- Buzina ----------
 function pistaAberta() {
   if (!codigo) return;
-  rodada++;
-  limparRodada();
-  update(ref(db, `salas/${codigo}/estado`), { fase: "leitura", rodada, liberarEm: null, resultado: null });
+  novaRodada();
+  est({ fase: "leitura", rodada, liberarEm: null, resultado: null, dd: null, final: null });
   desenharRanking();
 }
-
-async function liberar() {
-  if (!codigo || !window.jeopardy?.pistaAtual()) return;
-  if (timerVerde || pararToques) return; // já liberada nesta pista
-  const liberarEm = Math.round(agora() + offset + cfg.antecedencia);
-  await update(ref(db, `salas/${codigo}/estado`), { fase: "liberado", liberarEm, rodada });
-  const r = rodada;
-  timerVerde = setTimeout(() => { if (r === rodada) $("#pista").classList.add("buzina-liberada"); }, Math.max(0, liberarEm - offset - agora()));
-  janelaFechada = false;
+function liberar(aoVerde) {
+  if (!codigo || pararToques) return false;
+  const liberarEm = Math.round(agora() + offset + cfg.antecedencia), r = rodada;
+  est({ fase: "liberado", liberarEm, rodada });
+  timerVerde = setTimeout(() => { if (r === rodada) { $("#pista").classList.add("buzina-liberada"); aoVerde?.(); } }, Math.max(0, liberarEm - offset - agora()));
   pararToques = onValue(ref(db, `salas/${codigo}/toques/${r}`), s => {
     if (r !== rodada) return;
     const toques = s.val(); if (!toques) return;
     ultimosToques = toques;
     if (!timerJanela && !janelaFechada) timerJanela = setTimeout(() => { janelaFechada = true; publicar(ultimosToques); }, cfg.janela);
-    ultimoRanking = classificar(toques, jogadores, cfg);
-    if (janelaFechada) publicar(toques); // toque atrasado: reordena
+    else if (janelaFechada) publicar(toques); // toque atrasado: reordena
   });
   desenharRanking("liberando");
+  return true;
 }
-
 function publicar(toques) {
-  ultimoRanking = classificar(toques, jogadores, cfg);
-  update(ref(db, `salas/${codigo}/estado`), { fase: "resultado", resultado: ultimoRanking });
+  ranking = classificar(toques, jogadores, cfg);
+  est({ fase: "resultado", resultado: ranking });
   desenharRanking();
+  window.aoResultadoBuzina?.(ranking);
   window.bip?.(880, .15);
 }
-
 function pistaFechada() {
   if (!codigo) return;
-  limparRodada();
-  update(ref(db, `salas/${codigo}/estado`), { fase: "aguardando", liberarEm: null });
+  novaRodada();
+  est({ fase: "aguardando", liberarEm: null, dd: null, final: null });
 }
-
-function limparRodada() {
-  if (pararToques) { pararToques(); pararToques = null; }
-  clearTimeout(timerJanela); timerJanela = null;
-  clearTimeout(timerVerde); timerVerde = null;
-  janelaFechada = false; ultimoRanking = [];
-  $("#pista").classList.remove("buzina-liberada");
-}
-
 function desenharRanking(situacao) {
   const d = $("#ranking"); if (!d) return;
   if (!codigo) { d.innerHTML = ""; return; }
   const eq = nomesEquipes();
-  if (!janelaFechada) {
-    d.innerHTML = situacao === "liberando" ? "<div class='rk-aviso'>Buzinas liberadas!</div>"
-      : "<div class='rk-aviso'>Espaço libera as buzinas</div>";
-    return;
-  }
-  d.innerHTML = ultimoRanking.slice(0, 5).map(t => `<div class="rk ${t.pos === 1 ? "primeiro" : ""}">
+  if (!janelaFechada) { d.innerHTML = `<div class='rk-aviso'>${situacao === "liberando" ? "Buzinas liberadas!" : "Espaço libera as buzinas"}</div>`; return; }
+  d.innerHTML = ranking.slice(0, 5).map(t => `<div class="rk ${t.pos === 1 ? "primeiro" : ""}">
       <b>${t.pos}º</b> ${window.esc(t.nome)} <span>${window.esc(eq[t.equipe] || "")}</span>
-      <i>${t.pos === 1 ? Math.round(t.reacao) + " ms" : "+" + Math.round(t.reacao - ultimoRanking[0].reacao) + " ms"}${t.empate ? " · empate técnico" : ""}</i></div>`).join("")
+      <i>${t.pos === 1 ? Math.round(t.reacao) + " ms" : "+" + Math.round(t.reacao - ranking[0].reacao) + " ms"}${t.empate ? " · empate técnico" : ""}</i></div>`).join("")
     || "<div class='rk-aviso'>Ninguém buzinou.</div>";
 }
+
+// ---------- Daily Double ----------
+function dailyDouble(equipe, max) {
+  if (!codigo) return;
+  if (!pararExtra || window.__ddRodada !== rodada) {
+    novaRodada(); window.__ddRodada = rodada;
+    const r = rodada;
+    pararExtra = onValue(ref(db, `salas/${codigo}/ddAposta/${r}`), s => { const v = s.val(); if (v != null && r === rodada) window.aoApostaDD?.(v.valor); });
+  }
+  est({ fase: "dd", rodada, dd: { equipe, max }, liberarEm: null, resultado: null });
+}
+function dailyDoubleFim() { if (codigo) est({ fase: "dd-pista" }); }
+
+// ---------- Pergunta final ----------
+function finalApostas(maximos) {
+  if (!codigo) return;
+  novaRodada();
+  const r = rodada;
+  pararExtra = onValue(ref(db, `salas/${codigo}/final/${r}`), s => { if (r === rodada) window.aoDadosFinal?.(s.val() || {}); });
+  est({ fase: "final-apostas", rodada, final: { max: maximos }, dd: null, liberarEm: null, resultado: null });
+}
+function finalPista(seg) { if (codigo) est({ fase: "final-pista", fimEm: Math.round(agora() + offset + seg * 1000) }); }
+function finalFechar() { if (codigo) est({ fase: "final-fechado" }); }
+function finalLimpar() { if (codigo) { novaRodada(); est({ fase: "aguardando", final: null }); } }
 
 // ---------- Ligação com o telão ----------
 window.salaEventos = {
   ativa: () => !!codigo,
-  pistaAberta, pistaFechada, liberar,
+  pistaAberta, pistaFechada, liberar, jogadoresPorEquipe,
+  dailyDouble, dailyDoubleFim, finalApostas, finalPista, finalFechar, finalLimpar,
   equipesMudaram: () => { if (codigo) set(ref(db, `salas/${codigo}/equipes`), nomesEquipes()); },
 };
-$("#btnSala").onclick = () => (codigo ? mostrarQR() : abrirSala(null));
+for (const id of ["btnSala", "menuSala"]) $("#" + id).onclick = () => (codigo ? mostrarQR() : abrirSala(null));
 let anterior = null; try { anterior = localStorage.getItem(CHAVE_SALA); } catch (_) {}
 if (anterior) abrirSala(anterior).catch(() => {});
 desenharSelo();

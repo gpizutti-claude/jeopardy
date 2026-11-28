@@ -1,16 +1,31 @@
-# Jeopardy de Reumatologia
+# Jeopardy da Reumatologia
 
-Jogo estilo Jeopardy para o navegador, com buzina pelo celular.
+Jogo estilo Jeopardy para o navegador, com buzina pelo celular. Site: https://gpizutti-claude.github.io/jeopardy/
 
-- `telao.html`: tela projetada (painel, pistas, placar, pergunta final). Funciona sem internet; importa painéis no modelo Excel `JeopardyQuestionTemplate`.
-- `jogador.html?sala=ABCD`: buzina no celular. Os jogadores entram pelo QR code exibido no telão em "Abrir sala".
+## Arquivos
+
+- `telao.html` + `jogo.js`: tela projetada. Menu inicial, painel, pistas (com imagem opcional), Daily Double, pergunta final e placar.
+- `banco.js`: lê `banco/questoes.json` e sorteia painéis equilibrados (fácil nas linhas 1 e 2, média na 3, difícil nas 4 e 5), sem repetir categoria nem resposta no mesmo jogo.
+- `jogador.html?sala=ABCD`: celular do jogador. Buzina, aposta do Daily Double e aposta e resposta da pergunta final.
+- `sala.js`: sala online do telão (QR code, arbitragem da buzina, Daily Double e pergunta final pelo celular).
 - `rede.js`: Firebase Realtime Database, sincronização de relógio e classificação dos toques.
-- `sala.js`: sala online do telão e arbitragem da buzina.
+
+## Como jogar
+
+1. No menu, escolha as equipes e a origem do painel: sorteio do banco (por tema), Excel no modelo `JeopardyQuestionTemplate` ou painel de exemplo.
+2. "Abrir sala" mostra o QR code para os celulares.
+3. Clique numa casa, leia a pista e aperte **Espaço**: as buzinas são liberadas e o cronômetro de 10 s começa sozinho. **R** mostra a resposta e a explicação; **Esc** volta ao painel.
+4. Há um Daily Double escondido em cada rodada. A equipe que o encontra aposta (pelo telão ou pelo celular) e responde sozinha.
+5. Na pergunta final, cada equipe aposta e responde pelo celular, em segredo. O telão revela todas as respostas juntas, e o apresentador marca acerto ou erro.
+
+## Banco de questões
+
+`banco/questoes.json`: `{ versao, atualizadoEm, questoes: [ { id, tema, categoria, dificuldade ("facil" | "media" | "dificil"), valor, pista, resposta, explicacao, imagem, creditoImagem, fonte, tipo, status, final, tags, origemId } ] }`. Imagens ficam em `imagens/`, sempre com licença livre e crédito.
 
 ## Como a buzina fica justa
 
-O telão agenda a liberação para daqui a 600 ms no relógio do servidor. Cada celular sincroniza o próprio relógio, acende no mesmo instante e mede o tempo de reação localmente. Assim, a diferença de ping entre celulares não decide quem ganha. Toques antes da liberação bloqueiam o jogador por 0,5 s; diferenças menores que 20 ms aparecem como empate técnico.
+O telão agenda a liberação para daqui a 600 ms no relógio do servidor. Cada celular sincroniza o próprio relógio, acende no mesmo instante e mede o tempo de reação localmente; assim, a diferença de ping não decide quem ganha. Toque antes da liberação bloqueia por 0,5 s; diferenças menores que 20 ms aparecem como empate técnico.
 
-## Atalhos do telão
+## Visual
 
-Espaço libera a buzina · R mostra a resposta · Esc volta ao painel · T inicia o cronômetro de 10 s.
+Cores, fontes (Oswald, Libre Baskerville e Inter, do Google Fonts) e texturas são livres e apenas lembram o estilo do programa; o jogo não usa o logotipo, as músicas nem outros elementos de marca do Jeopardy.
