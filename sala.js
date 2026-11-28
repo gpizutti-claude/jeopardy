@@ -1,15 +1,15 @@
 // Sala online do telão: QR code, jogadores, arbitragem da buzina, Daily Double e pergunta final pelo celular.
-import { db, ref, set, update, onValue, serverTimestamp, agora, medirRelogio, novoCodigo, classificar, CFG_PADRAO } from "./rede.js";
+import { db, ref, set, update, remove, onValue, serverTimestamp, agora, medirRelogio, novoCodigo, classificar, CFG_PADRAO } from "./rede.js";
 
 const CHAVE_SALA = "jeopardy-sala-v1";
 const cfg = { ...CFG_PADRAO };
-let codigo = null, offset = 0, rtt = null, jogadores = {}, rodada = 0;
+let codigo = null, offset = 0, rtt = null, jogadores = {}, rodada = 0, apresentador = null, ultimoComando = undefined, pararSala = [];
 let pararToques = null, pararExtra = null, timerJanela = null, timerVerde = null, janelaFechada = false, ultimosToques = null, ranking = [];
 
 const $ = s => document.querySelector(s);
 const base = () => location.href.replace(/[^/]*([?#].*)?$/, "");
 const urlJogador = () => `${base()}jogador.html?sala=${codigo}`;
-const nomesEquipes = () => (window.jeopardy?.estado()?.equipes || [{ nome: "Equipe 1" }, { nome: "Equipe 2" }]).map(q => q.nome);
+const nomesEquipes = () => window.jeopardy?.nomesEquipes?.() || ["Equipe 1", "Equipe 2"];
 const est = dados => update(ref(db, `salas/${codigo}/estado`), dados);
 
 // ---------- Abrir ou retomar sala ----------
@@ -19,7 +19,17 @@ async function abrirSala(reaproveitar) {
   if (!reaproveitar) await set(ref(db, `salas/${codigo}`), { criadaEm: serverTimestamp(), cfg, equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
   else await update(ref(db, `salas/${codigo}`), { equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
   const m = await medirRelogio(`salas/${codigo}/relogio/telao`); offset = m.offset; rtt = m.rtt;
-  onValue(ref(db, `salas/${codigo}/jogadores`), s => { jogadores = s.val() || {}; desenharSelo(); desenharLobby(); window.jeopardy?.desenharPlacar(); });
+  pararSala.forEach(f => f()); ultimoComando = undefined;
+  pararSala = [
+    onValue(ref(db, `salas/${codigo}/jogadores`), s => { jogadores = s.val() || {}; criarEquipesPedidas(); desenharSelo(); desenharLobby(); window.jeopardy?.desenharPlacar(); }),
+    onValue(ref(db, `salas/${codigo}/apresentador`), s => { apresentador = s.val(); desenharLobby(); window.jeopardy?.publicarHost?.(); }),
+    onValue(ref(db, `salas/${codigo}/comando`), s => {
+      const c = s.val();
+      if (ultimoComando === undefined) { ultimoComando = c?.id ?? null; return; } // ignora o comando antigo ao (re)abrir a sala
+      if (!c || c.id === ultimoComando) return;
+      ultimoComando = c.id; window.aoComandoApresentador?.(c);
+    }),
+  ];
   desenharSelo();
   if (!reaproveitar) mostrarQR();
 }
@@ -49,12 +59,33 @@ function mostrarQR() {
   $("#novaSala").onclick = () => abrirSala(null);
   desenharLobby();
 }
+// Celular que pediu uma equipe nova: o telão cria (ou reaproveita, se o nome já existir) e vincula pelo número.
+function criarEquipesPedidas() {
+  for (const [id, j] of Object.entries(jogadores)) {
+    if (!j.novaEquipe || typeof j.equipe === "number") continue;
+    const i = window.jeopardy?.equipeDoCelular?.(String(j.novaEquipe).slice(0, 24)) ?? -1;
+    update(ref(db, `salas/${codigo}/jogadores/${id}`), i >= 0 ? { equipe: i, novaEquipe: null, erro: null }
+      : { novaEquipe: null, erro: "O jogo já tem o número máximo de equipes. Escolha uma da lista." });
+  }
+}
+// Equipe removida no telão: quem estava nela fica sem equipe e os números seguintes descem um.
+function equipeRemovida(i) {
+  if (!codigo) return;
+  const mud = {};
+  for (const [id, j] of Object.entries(jogadores)) {
+    if (j.equipe === i) mud[`${id}/equipe`] = null;
+    else if (typeof j.equipe === "number" && j.equipe > i) mud[`${id}/equipe`] = j.equipe - 1;
+  }
+  if (Object.keys(mud).length) update(ref(db, `salas/${codigo}/jogadores`), mud);
+}
 function desenharLobby() {
   const l = $("#lobby"); if (!l) return;
   const eq = nomesEquipes();
+  const ap = apresentador?.online ? `<p><b>Apresentador:</b> ${window.esc(apresentador.nome)}</p>` : `<p style="font-size:13px;color:#555">Nenhum apresentador. No celular, escolha "Apresentador" para ver as respostas e marcar acertos.</p>`;
   const lista = Object.values(jogadores).sort((a, b) => (a.equipe ?? 99) - (b.equipe ?? 99));
   l.innerHTML = lista.length ? `<ul>${lista.map(j => `<li style="opacity:${j.online ? 1 : .4}">${window.esc(j.nome)} · ${window.esc(eq[j.equipe] || "sem equipe")}${j.online ? "" : " (desconectado)"}</li>`).join("")}</ul>`
     : "<p>Ninguém entrou ainda.</p>";
+  l.insertAdjacentHTML("afterbegin", ap);
 }
 function jogadoresPorEquipe() {
   const r = {};
@@ -147,6 +178,9 @@ window.salaEventos = {
   pistaAberta, pistaFechada, liberar, jogadoresPorEquipe,
   dailyDouble, dailyDoubleFim, finalApostas, finalPista, finalFechar, finalLimpar,
   equipesMudaram: () => { if (codigo) set(ref(db, `salas/${codigo}/equipes`), nomesEquipes()); },
+  equipeRemovida,
+  temApresentador: () => !!apresentador?.online,
+  host: dados => { if (codigo) set(ref(db, `salas/${codigo}/host`), dados); },
 };
 for (const id of ["btnSala", "menuSala"]) $("#" + id).onclick = () => (codigo ? mostrarQR() : abrirSala(null));
 let anterior = null; try { anterior = localStorage.getItem(CHAVE_SALA); } catch (_) {}
