@@ -268,7 +268,9 @@ function comecar(modo) {
   } catch (e) { return aviso(e.message); }
   // pergunta final: sorteada do banco (ou a do arquivo, se não houver banco); removida se desligada
   if (!menu.final) painel.final = null;
-  else if (modo !== "sortear" && modo !== "pronto" && !painel.final?.pista && banco.length) painel.final = Banco.sortearFinal(banco, painel, op);
+  // Excel ou exemplo sem pergunta final: sorteia dentro dos grupos e subcategorias marcados no menu
+  else if (modo !== "sortear" && modo !== "pronto" && !painel.final?.pista && banco.length)
+    painel.final = Banco.sortearFinal(banco, painel, { ...op, temas: [...(menu.temas || [])], categorias: categoriasEscolhidas() });
   if (!duplo) painel.rodadas[2] = null;
   if (modo === "sortear" || modo === "pronto") {
     const ids = Banco.idsDoJogo(painel);

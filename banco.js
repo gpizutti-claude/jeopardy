@@ -116,27 +116,36 @@
     return painel;
   }
 
-  // Sorteia a pergunta final do banco, fora das categorias e respostas já usadas no painel.
+  // Sorteia a pergunta final dentro dos grandes grupos (temas) e subcategorias escolhidos para o painel.
+  // Preferência: marcada como final e de dificuldade média; depois média; depois difícil; fácil só em último caso.
+  // A resposta deve ser direta (curta). Categorias que já estão no painel são evitadas, mas aceitas se faltar opção.
+  // Só sai do escopo escolhido se não houver nenhuma pista nele.
   function sortearFinal(banco, painel, op = {}) {
     const rnd = op.aleatorio || Math.random;
     const temas = op.temas && op.temas.length ? new Set(op.temas) : null;
-    const usados = new Set(op.evitarIds || []);
+    const subcats = op.categorias && op.categorias.length ? new Set(op.categorias) : null;
+    const evitar = new Set(op.evitarIds || []);
     const cats = new Set(), resp = new Set();
     for (const r of [1, 2]) for (const c of painel?.rodadas?.[r] || []) {
       cats.add(c.nome);
       for (const p of c.pistas) marcar(resp, { resposta: p.resposta ?? p[1], id: p.id, origemId: p.origemId });
     }
-    const base = banco.filter(q => !cats.has(q.categoria) && !usada(resp, q) && !q.imagem && (!op.somenteRevisadas || q.status === "revisada"));
-    const subcats = op.categorias && op.categorias.length ? new Set(op.categorias) : null;
-    const noTema = base.filter(q => (!temas || temas.has(q.tema)) && (!subcats || subcats.has(q.categoria)));
-    const camadas = [
-      noTema.filter(q => q.final && !usados.has(q.id)),
-      noTema.filter(q => q.dificuldade !== "facil" && !usados.has(q.id)),
-      noTema.filter(q => q.dificuldade !== "facil"),
-      base.filter(q => q.dificuldade !== "facil"),
-      base,
+    const valida = banco.filter(q => !usada(resp, q) && !q.imagem && q.pista && q.resposta && (!op.somenteRevisadas || q.status === "revisada"));
+    const curta = q => String(q.resposta).length <= 45 && !/[;\n]/.test(q.resposta);
+    const livre = q => !cats.has(q.categoria) && !evitar.has(q.id);
+    const nivel = q => normDif(q.dificuldade);
+    const camadas = escopo => [
+      escopo.filter(q => q.final && nivel(q) === "media" && curta(q) && livre(q)),
+      escopo.filter(q => nivel(q) === "media" && curta(q) && livre(q)),
+      escopo.filter(q => (q.final || nivel(q) === "media") && curta(q) && !evitar.has(q.id)),
+      escopo.filter(q => nivel(q) === "media" && curta(q)),
+      escopo.filter(q => nivel(q) === "dificil" && curta(q) && !evitar.has(q.id)),
+      escopo.filter(q => nivel(q) !== "facil"),
+      escopo,
     ];
-    const pool = camadas.find(c => c.length);
+    const noEscopo = valida.filter(q => (!temas || temas.has(q.tema)) && (!subcats || subcats.has(q.categoria)));
+    const soTemas = valida.filter(q => !temas || temas.has(q.tema));
+    const pool = [...camadas(noEscopo), ...camadas(soTemas), ...camadas(valida)].find(c => c.length);
     if (!pool) return null;
     const q = embaralhar(pool, rnd)[0];
     return { categoria: q.categoria, ...paraPista(q) };
@@ -159,7 +168,10 @@
     const painel = { titulo: def.titulo || "Painel pronto", rodadas, final: null, avisos, origem: "pronto" };
     if (op.final !== false) {
       const qf = def.final && porId.get(def.final);
-      painel.final = op.finalDoPainel && qf ? { categoria: qf.categoria, ...paraPista(qf) } : sortearFinal(banco, painel, op);
+      // escopo da final = grupos e subcategorias das pistas que estão neste painel
+      const doPainel = idsDoJogo(painel).map(id => porId.get(id)).filter(Boolean);
+      const escopo = { temas: [...new Set(doPainel.map(q => q.tema))], categorias: [...new Set(doPainel.map(q => q.categoria))] };
+      painel.final = op.finalDoPainel && qf ? { categoria: qf.categoria, ...paraPista(qf) } : sortearFinal(banco, painel, { ...op, ...escopo });
     }
     return painel;
   }
