@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#060f4d">
+<title>Buzina · Jeopardy</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; height: 100%; background: #060f4d; color: #fff;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overscroll-behavior: none; }
+  body { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .tela { display: none; height: 100%; flex-direction: column; padding: 16px; }
+  .tela.ativa { display: flex; }
+
+  #entrada { justify-content: center; gap: 14px; max-width: 420px; margin: 0 auto; }
+  #entrada h1 { color: #f4c542; margin: 0 0 8px; font-size: 26px; }
+  #entrada label { font-size: 14px; opacity: .85; }
+  #entrada input, #entrada select { font-size: 20px; padding: 12px; border-radius: 10px; border: 0; width: 100%; }
+  #entrada button { font-size: 22px; padding: 14px; border-radius: 10px; border: 0; background: #f4c542; font-weight: 700; }
+  #erro { color: #ff9b9b; min-height: 1.2em; }
+
+  #jogo { padding: 0; }
+  #topo { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 14px; background: rgba(0,0,0,.3); }
+  #sinal { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #888; margin-right: 6px; }
+  #botao { flex: 1; margin: 14px; border-radius: 28px; border: 0; color: #fff; font-size: 34px; font-weight: 800;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
+    background: #2a336b; transition: background .05s; touch-action: none; }
+  #botao small { font-size: 17px; font-weight: 500; opacity: .9; }
+  #botao.leitura { background: #2a336b; }
+  #botao.liberado { background: #1fa463; }
+  #botao.bloqueado { background: #d93a3a; }
+  #botao.enviado { background: #0b1f8f; }
+  #botao.primeiro { background: #f4c542; color: #000; }
+</style>
+</head>
+<body>
+<div class="tela" id="carregando" style="justify-content:center;align-items:center">Conectando…</div>
+
+<div class="tela" id="entrada">
+  <h1>Jeopardy · Sala <span id="codigoSala"></span></h1>
+  <label for="nome">Seu nome</label>
+  <input id="nome" maxlength="20" autocomplete="nickname">
+  <label for="equipe">Equipe</label>
+  <select id="equipe"></select>
+  <button id="entrar">Entrar</button>
+  <div id="erro"></div>
+</div>
+
+<div class="tela" id="jogo">
+  <div id="topo"><span><span id="sinal"></span><span id="quem"></span></span><span id="ping"></span></div>
+  <button id="botao" class="leitura"><span id="botaoTexto">Aguarde a pista</span><small id="botaoSub"></small></button>
+</div>
+
+<script type="module">
+import { db, ref, set, update, get, onValue, serverTimestamp, onDisconnect, agora, medirRelogio, CFG_PADRAO } from "./rede.js";
+
+const $ = s => document.querySelector(s);
+const mostrar = id => document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === id));
+const params = new URLSearchParams(location.search);
+const codigo = (params.get("sala") || "").toUpperCase().replace(/[^A-Z]/g, "");
+const CHAVE = "jeopardy-jogador-v1";
+
+let eu = null; try { eu = JSON.parse(localStorage.getItem(CHAVE)); } catch (_) {}
+if (!eu || !eu.id) eu = { id: "j" + Math.random().toString(36).slice(2, 10), nome: "", equipe: 0 };
+const salvarEu = () => { try { localStorage.setItem(CHAVE, JSON.stringify(eu)); } catch (_) {} };
+
+let cfg = { ...CFG_PADRAO }, offset = 0, estado = {}, rodada = -1;
+let liberarLocal = null, pendentes = [], bloqueadoAte = 0, enviado = false, timerVerde = null, timerBloq = null;
+
+async function iniciar() {
+  if (!codigo) { mostrar("entrada"); $("#entrar").disabled = true; $("#erro").textContent = "Link sem código de sala. Leia o QR code do telão."; return; }
+  $("#codigoSala").textContent = codigo;
+  const sala = (await get(ref(db, `salas/${codigo}`))).val();
+  if (!sala) { mostrar("entrada"); $("#entrar").disabled = true; $("#erro").textContent = `A sala ${codigo} não existe ou foi encerrada.`; return; }
+  cfg = { ...cfg, ...(sala.cfg || {}) };
+  onValue(ref(db, `salas/${codigo}/equipes`), s => {
+    const eqs = s.val() || ["Equipe 1"];
+    $("#equipe").innerHTML = eqs.map((n, i) => `<option value="${i}">${n.replace(/</g, "&lt;")}</option>`).join("");
+    $("#equipe").value = String(Math.min(eu.equipe, eqs.length - 1));
+    if (eu.entrou) $("#quem").textContent = `${eu.nome} · ${eqs[eu.equipe] || ""}`;
+  });
+  $("#nome").value = eu.nome;
+  if (eu.entrou === codigo) entrar(); else mostrar("entrada");
+}
+
+async function entrar() {
+  const nome = $("#nome").value.trim();
+  if (!nome) { $("#erro").textContent = "Digite seu nome."; return; }
+  eu.nome = nome; eu.equipe = +$("#equipe").value || 0; eu.entrou = codigo; salvarEu();
+  const minha = ref(db, `salas/${codigo}/jogadores/${eu.id}`);
+  onValue(ref(db, ".info/connected"), async s => {
+    $("#sinal").style.background = s.val() ? "#1fa463" : "#d93a3a";
+    if (!s.val()) return;
+    await onDisconnect(minha).update({ online: false });
+    await update(minha, { nome: eu.nome, equipe: eu.equipe, online: true, entrouEm: serverTimestamp() });
+  });
+  mostrar("jogo");
+  sincronizar();
+  onValue(ref(db, `salas/${codigo}/estado`), s => aoMudarEstado(s.val() || {}));
+}
+
+let sincronizando = null;
+function sincronizar() { return sincronizando ||= medir().finally(() => { sincronizando = null; }); }
+async function medir() {
+  try {
+    const m = await medirRelogio(`salas/${codigo}/relogio/${eu.id}`, 5);
+    offset = m.offset;
+    $("#ping").textContent = `ping ${Math.round(m.rtt)} ms`;
+    $("#sinal").style.background = m.rtt < 150 ? "#1fa463" : m.rtt < 400 ? "#f4c542" : "#d93a3a";
+    if (estado.liberarEm && rodada === estado.rodada) programarLiberacao(estado.liberarEm);
+  } catch (e) { $("#ping").textContent = "sem sincronia"; }
+}
+
+// ---------- Estado vindo do telão ----------
+function aoMudarEstado(e) {
+  estado = e;
+  if (e.rodada !== rodada) {           // pista nova: zera tudo
+    rodada = e.rodada; liberarLocal = null; pendentes = []; bloqueadoAte = 0; enviado = false;
+    clearTimeout(timerVerde); clearTimeout(timerBloq);
+    if (e.fase === "leitura") sincronizar();
+  }
+  if (e.fase === "aguardando") { pintar("leitura", "Aguarde a pista", ""); return; }
+  if (e.fase === "leitura" && !enviado && !emBloqueio()) pintar("leitura", "Leitura da pista", "Espere o telão ficar verde");
+  if (e.liberarEm && liberarLocal === null) programarLiberacao(e.liberarEm);
+  if (e.fase === "resultado") mostrarResultado(e.resultado || []);
+}
+
+function programarLiberacao(liberarEm) {
+  liberarLocal = liberarEm - offset;
+  clearTimeout(timerVerde);
+  timerVerde = setTimeout(() => { if (!enviado && !emBloqueio()) pintar("liberado", "BUZINA!", ""); }, Math.max(0, liberarLocal - agora()));
+  avaliar();
+}
+
+function mostrarResultado(lista) {
+  const meu = lista.find(t => t.id === eu.id);
+  if (!meu) { if (enviado) pintar("enviado", "Toque enviado", "Aguardando o telão"); else pintar("leitura", "Não buzinou", ""); return; }
+  const dif = meu.pos === 1 ? `${Math.round(meu.reacao)} ms de reação` : `+${Math.round(meu.reacao - lista[0].reacao)} ms do 1º`;
+  pintar(meu.pos === 1 ? "primeiro" : "enviado", `${meu.pos}º lugar`, dif + (meu.empate ? " · empate técnico" : ""));
+  if (meu.pos === 1) vibrar([80, 60, 80]);
+}
+
+// ---------- Toque ----------
+const emBloqueio = () => agora() < bloqueadoAte;
+$("#botao").addEventListener("pointerdown", ev => {
+  ev.preventDefault();
+  pedirTelaAcesa();
+  if (enviado || !["leitura", "liberado"].includes(estado.fase)) return;
+  pendentes.push(performance.timeOrigin + ev.timeStamp);
+  avaliar();
+  if (!enviado && liberarLocal === null) {  // o telão ainda não liberou: quase certamente antecipado
+    bloqueadoAte = agora() + cfg.bloqueio; mostrarBloqueio();
+  }
+}, { passive: false });
+
+function avaliar() {
+  if (liberarLocal === null) return;
+  // reavalia os toques em ordem: antes da liberação = bloqueio; depois = vale o primeiro fora do bloqueio
+  let bloq = 0;
+  for (const t of pendentes) {
+    if (t < bloq) continue;
+    if (t < liberarLocal) { bloq = t + cfg.bloqueio; continue; }
+    enviar(t - liberarLocal); return;
+  }
+  bloqueadoAte = Math.max(bloqueadoAte, bloq);
+  pendentes = pendentes.filter(t => t >= liberarLocal);
+  if (bloq > agora()) mostrarBloqueio();
+}
+
+function enviar(reacao) {
+  enviado = true; pendentes = [];
+  set(ref(db, `salas/${codigo}/toques/${rodada}/${eu.id}`), { reacao: Math.round(reacao * 10) / 10, em: serverTimestamp() });
+  pintar("enviado", "Toque enviado!", `${Math.round(reacao)} ms`);
+  vibrar(40);
+}
+
+function mostrarBloqueio() {
+  pintar("bloqueado", "Cedo demais!", "Bloqueado por meio segundo");
+  vibrar(200);
+  clearTimeout(timerBloq);
+  timerBloq = setTimeout(() => {
+    if (enviado) return;
+    if (liberarLocal !== null && agora() >= liberarLocal) pintar("liberado", "BUZINA!", "");
+    else pintar("leitura", "Leitura da pista", "Espere o telão ficar verde");
+  }, Math.max(0, bloqueadoAte - agora()));
+}
+
+// ---------- Utilidades ----------
+function pintar(classe, texto, sub) { $("#botao").className = classe; $("#botaoTexto").textContent = texto; $("#botaoSub").textContent = sub; }
+function vibrar(p) { try { navigator.vibrate?.(p); } catch (_) {} }
+let trava = null;
+async function pedirTelaAcesa() { try { if (!trava && navigator.wakeLock) { trava = await navigator.wakeLock.request("screen"); trava.onrelease = () => trava = null; } } catch (_) {} }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { trava = null; pedirTelaAcesa(); sincronizar(); } });
+
+window.__buzina = () => ({ offset, liberarLocal, rodada, enviado, pendentes, bloqueadoAte, agora: agora() }); // diagnóstico
+$("#entrar").onclick = entrar;
+$("#nome").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+iniciar().catch(e => { mostrar("entrada"); $("#erro").textContent = "Sem conexão com o servidor: " + e.message; });
+</script>
+</body>
+</html>
