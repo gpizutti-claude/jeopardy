@@ -14,4 +14,4 @@ Imagens: `imagens/manual1-*` vieram do painel manual 1 do Gustavo (origem a conf
 
 ## Pistas das provas de título da SBR
 
-Desde 28/11/2026, o banco inclui 226 pistas elaboradas a partir das provas de título de especialista da SBR (2012, 2017 e 2021 a 2025). Cada uma tem a tag `prova-titulo` e a tag `sbr-<ano>`, e a `fonte` traz "Prova de título SBR <ano>, questão <n>". A explicação termina citando a prova e a questão. Todas estão em `rascunho` até a revisão médica. Questões anuladas ou com gabarito desatualizado não foram usadas.
+Desde 28/11/2026, o banco inclui 322 pistas elaboradas a partir das provas de título de especialista da SBR (2012, 2017 e 2019 a 2026). Cada uma tem a tag `prova-titulo` e a tag `sbr-<ano>`, e a `fonte` traz "Prova de título SBR <ano>, questão <n>". A explicação termina citando a prova e a questão. Todas estão em `rascunho` até a revisão médica. Questões anuladas ou com gabarito desatualizado não foram usadas. A prova de 2019 não tem gabarito oficial disponível: as 19 pistas dela usam resposta deduzida e levam também a tag `gabarito-deduzido`.
