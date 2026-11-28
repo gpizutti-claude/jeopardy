@@ -6,15 +6,15 @@
 <title>Jeopardy da Reumatologia</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root {
     --azul: #060ce9; --azul2: #0814b8; --azul-escuro: #02044a; --noite: #01021c;
     --ouro: #ffcc00; --ouro2: #e8a800; --texto: #ffffff; --verde: #17a35a; --vermelho: #d6303a; --cinza: #283070;
-    --f-valor: "Oswald", "Arial Narrow", Impact, sans-serif;
-    --f-pista: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    --f-valor: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    --f-pista: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
     --f-ui: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
     --ruido: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
@@ -27,34 +27,48 @@
   .tela.ativa { display: flex; flex-direction: column; }
 
   /* ---------- Menu ---------- */
-  #menu { align-items: center; overflow: auto; padding: 3vh 3vw 4vh; }
-  .logo { font-family: var(--f-valor); font-weight: 700; font-size: clamp(54px, 9vw, 140px); line-height: .95; margin: 1vh 0 2vh;
-    color: #fff; letter-spacing: 3px; text-align: center; text-shadow: 0 0 2px #000, 4px 5px 0 #000, 0 0 40px rgba(80,120,255,.6); }
-  .logo small { display: block; font-size: .3em; letter-spacing: 10px; color: var(--ouro); text-shadow: 3px 3px 0 #000; margin-top: .4em; }
-  .cartoes { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.4fr); gap: 20px; width: min(1100px, 100%); }
-  .cartao { background: var(--ruido), linear-gradient(180deg, #0a14c9, #050b8a); border: 3px solid #000; border-radius: 10px;
-    box-shadow: inset 0 0 0 2px rgba(255,255,255,.12), 0 10px 30px rgba(0,0,0,.5); padding: 18px 20px; }
-  .cartao h2 { font-family: var(--f-valor); color: var(--ouro); margin: 0 0 12px; letter-spacing: 1px; font-size: 26px; text-shadow: 2px 2px 0 #000; }
-  .cartao label { display: block; margin: 6px 0; }
-  .cartao input[type=text], .cartao select { font: inherit; padding: 7px 10px; border-radius: 6px; border: 0; width: 100%; }
+  #menu { align-items: center; overflow: auto; padding: 2.5vh 3vw 4vh; }
+  .logo { font-weight: 900; font-size: clamp(40px, 6vw, 100px); line-height: .95; margin: 0 0 2vh; letter-spacing: 2px;
+    color: #fff; text-align: center; text-shadow: 0 0 2px #000, 4px 5px 0 #000, 0 0 40px rgba(80,120,255,.6); }
+  .logo small { display: block; font-size: .28em; letter-spacing: 9px; color: var(--ouro); text-shadow: 3px 3px 0 #000; margin-top: .35em; font-weight: 800; }
+  .menu-grade { display: grid; grid-template-columns: 1.55fr 1fr; grid-template-areas: "painel formato" "painel equipes"; gap: 18px; width: min(1180px, 100%); }
+  .c-painel { grid-area: painel; } .c-formato { grid-area: formato; } .c-equipes { grid-area: equipes; }
+  .cartao { background: rgba(4, 8, 120, .72); border: 2px solid rgba(255,255,255,.14); border-radius: 16px;
+    box-shadow: 0 12px 34px rgba(0,0,0,.45); padding: 18px 20px; backdrop-filter: blur(2px); }
+  .cartao h2 { color: #fff; margin: 0 0 14px; font-size: 21px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+  .passo { background: var(--ouro); color: #000; border-radius: 50%; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; }
+  .cartao label { display: block; margin: 7px 0; font-size: 15px; }
+  .cartao input[type=text] { font: inherit; padding: 9px 12px; border-radius: 10px; border: 0; width: 100%; font-size: 16px; }
+  .nota { opacity: .8; font-size: 13.5px; margin: 8px 0; }
+  .nota.destaque { opacity: 1; color: #ffe27a; }
+  .modos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+  .modo, .seg button { text-align: left; border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff;
+    border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; transition: background .15s, border-color .15s; }
+  .modo b, .seg b { font-size: 17px; } .modo small, .seg small { font-size: 12.5px; opacity: .8; }
+  .modo:hover, .seg button:hover { background: rgba(255,255,255,.12); }
+  .modo.ativo, .seg button.ativo { border-color: var(--ouro); background: rgba(255,204,0,.16); box-shadow: inset 0 0 0 1px var(--ouro); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .pilulas { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+  .pilula { border: 2px solid rgba(255,255,255,.25); background: transparent; color: #fff; border-radius: 999px; padding: 7px 14px; font-size: 14.5px; }
+  .pilula small { opacity: .7; margin-left: 4px; }
+  .pilula.ativo { background: var(--ouro); color: #000; border-color: var(--ouro); font-weight: 700; }
+  .pilula.todos { border-style: dashed; }
+  .prontos { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; max-height: 46vh; overflow: auto; padding-right: 4px; }
+  .pronto { text-align: left; border: 2px solid rgba(255,255,255,.18); background: rgba(255,255,255,.06); color: #fff; border-radius: 12px; padding: 12px 14px; }
+  .pronto b { display: block; font-size: 16px; margin-bottom: 4px; } .pronto small { display: block; font-size: 12.5px; opacity: .8; line-height: 1.35; }
+  .pronto.ativo { border-color: var(--ouro); background: rgba(255,204,0,.16); }
+  .mais summary { cursor: pointer; font-size: 14px; opacity: .85; margin-top: 4px; }
   .equipe-linha { display: flex; gap: 8px; margin-bottom: 8px; }
-  .equipe-linha button { background: var(--cinza); color: #fff; border: 0; border-radius: 6px; width: 38px; }
-  .temas { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 2px 14px; margin: 8px 0; font-size: 14px; }
-  .temas label { margin: 2px 0; }
-  .temas small, .nota { opacity: .75; font-size: 13px; }
-  .op { border-top: 1px solid rgba(255,255,255,.15); padding-top: 10px; margin-top: 10px; }
-  .op > label { font-weight: 600; }
-  .sub { margin-left: 26px; }
-  .linha-ops { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
-  .linha-ops label { display: inline-flex; gap: 6px; align-items: center; }
-  .linha-ops select { width: auto; }
-  .botoes-menu { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
-  .btn { border: 3px solid #000; border-radius: 10px; padding: 12px 22px; font-weight: 800; letter-spacing: .5px;
+  .equipe-linha button { background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 10px; width: 40px; font-size: 18px; }
+  .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .botoes-menu { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .btn { border: 3px solid #000; border-radius: 12px; padding: 12px 22px; font-weight: 800; letter-spacing: .3px;
     background: var(--cinza); color: #fff; box-shadow: 0 4px 0 #000; }
   .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
-  .btn.ouro { background: linear-gradient(180deg, #ffe066, var(--ouro) 50%, var(--ouro2)); color: #000; font-family: var(--f-valor); font-size: 26px; padding: 10px 40px; }
-  .btn.mini { padding: 6px 12px; font-size: 14px; border-width: 2px; box-shadow: 0 2px 0 #000; }
-  .link { background: none; border: 0; color: #9fb4ff; text-decoration: underline; padding: 0; font-size: 13px; }
+  .btn.ouro { background: linear-gradient(180deg, #ffe066, var(--ouro) 50%, var(--ouro2)); color: #000; font-size: 26px; padding: 12px 54px; font-weight: 900; }
+  .btn.mini { padding: 8px 14px; font-size: 14px; border-width: 2px; box-shadow: 0 2px 0 #000; }
+  .link { background: none; border: 0; color: #a9bcff; text-decoration: underline; padding: 0; font-size: inherit; }
+  @media (max-width: 900px) { .menu-grade { grid-template-columns: 1fr; grid-template-areas: "painel" "formato" "equipes"; } .modos { grid-template-columns: 1fr; } }
 
   /* ---------- Jogo ---------- */
   #topo { display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(0,0,0,.45); flex-wrap: wrap; }
@@ -66,9 +80,9 @@
   .cat, .casa { background: var(--ruido), radial-gradient(ellipse at 50% 40%, #1520f5 0%, var(--azul) 45%, #0409a8 100%);
     display: flex; align-items: center; justify-content: center; text-align: center; padding: 6px; min-height: 0;
     box-shadow: inset 0 0 0 1px rgba(255,255,255,.08), inset 0 -6px 16px rgba(0,0,0,.35); border: 0; }
-  .cat { font-family: var(--f-valor); font-weight: 700; text-transform: uppercase; font-size: clamp(12px, 1.55vw, 26px);
+  .cat { font-family: var(--f-valor); font-weight: 800; text-transform: uppercase; font-size: clamp(12px, 1.55vw, 26px);
     line-height: 1.1; text-shadow: 2px 2px 0 #000; border-bottom: 4px solid #000; letter-spacing: .5px; }
-  .casa { color: var(--ouro); font-family: var(--f-valor); font-weight: 700; font-size: clamp(26px, 4.6vw, 76px);
+  .casa { color: var(--ouro); font-family: var(--f-valor); font-weight: 900; font-size: clamp(26px, 4.6vw, 76px);
     text-shadow: 3px 3px 0 #000, 0 0 18px rgba(255,204,0,.25); cursor: pointer; transition: filter .12s, transform .12s; }
   .casa:hover { filter: brightness(1.25); transform: scale(1.02); }
   .casa.usada { background: #030766; color: transparent; text-shadow: none; cursor: default; filter: none; transform: none; }
@@ -76,7 +90,7 @@
   .equipe { flex: 1; min-width: 0; position: relative; border-radius: 6px; border: 3px solid #000;
     background: var(--ruido), linear-gradient(180deg, #0a14c9, #050b8a); display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .equipe.controle { box-shadow: 0 0 0 3px var(--ouro); }
-  .equipe .nome { font-family: var(--f-pista); font-style: italic; font-size: 17px; border: 0; background: transparent; color: #fff; text-align: center; width: 92%; }
+  .equipe .nome { font-weight: 600; font-size: 17px; border: 0; background: transparent; color: #fff; text-align: center; width: 92%; }
   .equipe .pontos { font-family: var(--f-valor); font-size: 38px; font-weight: 700; color: #fff; text-shadow: 2px 2px 0 #000; cursor: pointer; }
   .equipe .pontos.neg { color: #ff8a8a; }
   .equipe .jog { font-size: 11px; opacity: .7; height: 14px; overflow: hidden; }
@@ -89,16 +103,16 @@
   #pista.aberta { animation: zoom .35s ease-out; transform-origin: var(--ox, 50%) var(--oy, 50%); }
   @keyframes zoom { from { transform: scale(.15); opacity: .4; } to { transform: scale(1); opacity: 1; } }
   .rotulo { font-family: var(--f-valor); font-size: clamp(16px, 2.1vw, 30px); color: var(--ouro); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2.5vh; text-shadow: 2px 2px 0 #000; text-align: center; }
-  .texto { font-family: var(--f-pista); font-weight: 700; text-transform: uppercase; font-size: clamp(26px, 3.9vw, 66px);
-    text-align: center; line-height: 1.25; text-shadow: 3px 3px 0 #000; max-width: 1500px; }
+  .texto { font-family: var(--f-pista); font-weight: 700; font-size: clamp(28px, 4.1vw, 70px);
+    text-align: center; line-height: 1.22; letter-spacing: -.3px; text-shadow: 3px 3px 0 #000; max-width: 1500px; }
   .com-imagem .texto { font-size: clamp(20px, 2.6vw, 42px); }
   .com-imagem.revelada .imagem { max-height: 24vh; margin-bottom: 1vh; }
   .com-imagem.revelada .texto { font-size: clamp(16px, 1.8vw, 30px); }
   .com-imagem.revelada .resposta { margin-top: 2vh; }
   .imagem { max-height: 46vh; max-width: 80vw; border: 4px solid #000; box-shadow: 0 8px 24px rgba(0,0,0,.6); margin-bottom: 2.5vh; background: #fff; display: none; }
   .com-imagem .imagem { display: block; }
-  .resposta { margin-top: 4vh; font-family: var(--f-valor); font-size: clamp(26px, 3.6vw, 58px); color: var(--ouro); font-weight: 700;
-    text-align: center; text-shadow: 3px 3px 0 #000; display: none; text-transform: uppercase; }
+  .resposta { margin-top: 4vh; font-family: var(--f-valor); font-size: clamp(28px, 3.8vw, 62px); color: var(--ouro); font-weight: 800;
+    text-align: center; text-shadow: 3px 3px 0 #000; display: none; }
   .explicacao { margin-top: 1.6vh; font-size: clamp(16px, 1.7vw, 27px); text-align: center; max-width: 1200px; display: none;
     background: rgba(0,0,0,.3); border-left: 5px solid var(--ouro); padding: 12px 18px; border-radius: 4px; line-height: 1.4; }
   .revelada .resposta, .revelada .explicacao.tem { display: block; }
@@ -130,7 +144,7 @@
 
   /* ---------- Daily Double ---------- */
   #dd { z-index: 12; }
-  .dd-titulo { font-family: var(--f-valor); font-weight: 700; font-size: clamp(60px, 12vw, 200px); line-height: .9; text-align: center;
+  .dd-titulo { font-family: var(--f-valor); font-weight: 900; font-size: clamp(60px, 12vw, 200px); line-height: .9; text-align: center;
     background: linear-gradient(180deg, #fff6c4 0%, var(--ouro) 45%, #c98400 55%, #ffe066 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
     filter: drop-shadow(5px 6px 0 #000) drop-shadow(0 0 30px rgba(255,204,0,.5)); }
   #dd.animando .dd-titulo { animation: ddGiro 2.2s cubic-bezier(.2,.8,.2,1) both; }
@@ -148,8 +162,8 @@
 
   /* ---------- Pergunta final ---------- */
   #final { z-index: 11; }
-  .final-titulo { font-family: var(--f-valor); font-size: clamp(36px, 5.5vw, 90px); color: #fff; text-shadow: 4px 4px 0 #000; text-align: center; letter-spacing: 2px; }
-  .final-cat { font-family: var(--f-pista); font-weight: 700; text-transform: uppercase; color: var(--ouro); font-size: clamp(24px, 3.4vw, 54px); text-shadow: 3px 3px 0 #000; margin: 2vh 0; text-align: center; }
+  .final-titulo { font-family: var(--f-valor); font-weight: 900; font-size: clamp(36px, 5.5vw, 90px); color: #fff; text-shadow: 4px 4px 0 #000; text-align: center; letter-spacing: 2px; }
+  .final-cat { font-family: var(--f-pista); font-weight: 800; color: var(--ouro); font-size: clamp(24px, 3.4vw, 54px); text-shadow: 3px 3px 0 #000; margin: 2vh 0; text-align: center; }
   .final-equipes { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 3vh; }
   .chip { background: rgba(0,0,0,.4); border: 2px solid #000; border-radius: 10px; padding: 10px 16px; min-width: 170px; text-align: center; cursor: pointer; }
   .chip b { display: block; font-size: 18px; } .chip small { opacity: .8; }
@@ -158,8 +172,8 @@
   .carta { background: var(--ruido), linear-gradient(180deg, #0a14c9, #050b8a); border: 3px solid #000; border-radius: 10px; padding: 14px; text-align: center; }
   .carta.anim { animation: vira .5s ease-out both; }
   @keyframes vira { from { transform: rotateY(90deg); } to { transform: none; } }
-  .carta h3 { margin: 0 0 6px; font-family: var(--f-pista); font-style: italic; }
-  .carta .resp { font-family: var(--f-pista); font-weight: 700; font-size: 22px; min-height: 2.4em; text-transform: uppercase; }
+  .carta h3 { margin: 0 0 6px; font-weight: 600; opacity: .85; }
+  .carta .resp { font-family: var(--f-pista); font-weight: 700; font-size: 24px; min-height: 2.4em; }
   .carta .ap { font-family: var(--f-valor); color: var(--ouro); font-size: 24px; margin: 6px 0; }
   .carta .ap.oculta { color: #fff; opacity: .5; }
   .carta button { border: 2px solid #000; border-radius: 6px; padding: 6px 12px; color: #fff; margin: 0 3px; }
@@ -182,7 +196,6 @@
   #modal .botoes button.primario { background: var(--azul); color: #fff; border-color: var(--azul); }
   #modal input, #modal textarea { font: inherit; padding: 6px; }
   input[type=file] { display: none; }
-  @media (max-width: 820px) { .cartoes { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -190,41 +203,51 @@
 <!-- ================= MENU ================= -->
 <div class="tela" id="menu">
   <div class="logo">JEOPARDY<small>DA REUMATOLOGIA</small></div>
-  <div class="cartoes">
-    <div class="cartao">
-      <h2>Equipes</h2>
+  <div class="menu-grade">
+    <section class="cartao c-painel">
+      <h2><span class="passo">1</span> Escolha o painel</h2>
+      <div class="modos">
+        <button class="modo ativo" data-modo="sortear"><b>Sortear</b><small>Painel novo, montado na hora a partir do banco de questões</small></button>
+        <button class="modo" data-modo="pronto"><b>Painel pronto</b><small>Painéis já montados e equilibrados</small></button>
+        <button class="modo" data-modo="excel"><b>Meu Excel</b><small>Planilha no modelo atual</small></button>
+      </div>
+      <div class="area" id="areaSortear">
+        <p class="nota" id="bancoStatus">Carregando o banco de questões…</p>
+        <div class="pilulas" id="temas"></div>
+        <p class="nota destaque" id="viabilidade"></p>
+      </div>
+      <div class="area" id="areaPronto" hidden>
+        <div class="prontos" id="prontos"><p class="nota">Carregando os painéis prontos…</p></div>
+      </div>
+      <div class="area" id="areaExcel" hidden>
+        <button class="btn mini" id="menuImportar">Escolher arquivo .xlsx</button>
+        <p class="nota" id="excelStatus">Nenhum arquivo escolhido.</p>
+      </div>
+      <p class="nota">Sem internet? <button class="link" id="usarExemplo">Jogue o painel de exemplo</button>.</p>
+    </section>
+    <section class="cartao c-formato">
+      <h2><span class="passo">2</span> Formato</h2>
+      <div class="seg" id="segFormato">
+        <button data-v="unico" class="ativo"><b>Painel único</b><small>valores de 100 a 500</small></button>
+        <button data-v="duplo"><b>Painel duplo</b><small>o 2º painel vale o dobro</small></button>
+      </div>
+      <div class="seg" id="segFinal">
+        <button data-v="sim" class="ativo"><b>Com pergunta final</b><small>sorteada do banco</small></button>
+        <button data-v="nao"><b>Sem pergunta final</b><small>o jogo acaba no painel</small></button>
+      </div>
+      <details class="mais">
+        <summary>Mais opções</summary>
+        <label><input type="checkbox" id="opEvitar" checked> Evitar pistas usadas em jogos anteriores</label>
+        <label><input type="checkbox" id="opRevisadas"> Usar só pistas já revisadas</label>
+        <label><input type="checkbox" id="opImagens" checked> Incluir pistas com imagem</label>
+        <p class="nota"><span id="historico"></span> <button class="link" id="limparHistorico">Limpar histórico</button> · <button class="link" id="carregarBanco">Carregar outro banco (.json)</button></p>
+      </details>
+    </section>
+    <section class="cartao c-equipes">
+      <h2><span class="passo">3</span> Equipes</h2>
       <div id="menuEquipes"></div>
-      <button class="btn mini" id="menuAddEquipe">+ Equipe</button>
-      <div class="op">
-        <h2 style="margin-top:6px">Celulares</h2>
-        <p class="nota" style="margin-top:0">Abra a sala para os jogadores entrarem pelo QR code e usarem o celular como buzina. Também dá para abrir depois, durante o jogo.</p>
-        <button class="btn mini" id="menuSala">Abrir sala</button>
-      </div>
-    </div>
-    <div class="cartao">
-      <h2>Painel</h2>
-      <div class="op" style="border:0;margin:0;padding:0">
-        <label><input type="radio" name="origem" value="banco" checked> Sortear do banco de questões</label>
-        <div class="sub" id="opBanco">
-          <div class="nota" id="bancoStatus">Carregando o banco…</div>
-          <div class="temas" id="temas"></div>
-          <div class="linha-ops">
-            <label>Rodadas <select id="opRodadas"><option value="2">2 (100–500 e 200–1000)</option><option value="1">1 (100–500)</option></select></label>
-            <label><input type="checkbox" id="opFinal" checked> Pergunta final</label>
-            <label><input type="checkbox" id="opImagens" checked> Pistas com imagem</label>
-            <label><input type="checkbox" id="opEvitar" checked> Evitar pistas já usadas</label>
-          </div>
-          <div class="nota"><span id="historico"></span> <button class="link" id="limparHistorico">limpar histórico</button> · <button class="link" id="carregarBanco">carregar outro banco (.json)</button></div>
-        </div>
-      </div>
-      <div class="op">
-        <label><input type="radio" name="origem" value="excel"> Importar painel do Excel (modelo atual)</label>
-        <div class="sub nota" id="excelStatus">Nenhum arquivo escolhido. <button class="link" id="menuImportar">escolher arquivo</button></div>
-      </div>
-      <div class="op">
-        <label><input type="radio" name="origem" value="exemplo"> Painel de exemplo</label>
-      </div>
-    </div>
+      <div class="linha-botoes"><button class="btn mini" id="menuAddEquipe">+ Equipe</button><button class="btn mini" id="menuSala">Abrir sala para celulares</button></div>
+    </section>
   </div>
   <div class="botoes-menu">
     <button class="btn" id="menuContinuar">Continuar jogo salvo</button>

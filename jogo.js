@@ -77,7 +77,8 @@ function mostrarTela(id) { document.querySelectorAll(".tela").forEach(t => t.cla
 // =====================================================================
 // MENU
 // =====================================================================
-let banco = [], painelExcel = null, equipesMenu = null;
+let banco = [], prontos = [], painelExcel = null, equipesMenu = null;
+const menu = { modo: "sortear", formato: "unico", final: true, temas: null, pronto: null };
 
 function abrirMenu() {
   mostrarTela("menu");
@@ -92,7 +93,7 @@ function desenharEquipesMenu() {
   const d = $("#menuEquipes"); d.innerHTML = "";
   equipesMenu.forEach((n, i) => {
     const l = document.createElement("div"); l.className = "equipe-linha";
-    l.innerHTML = `<input type="text" maxlength="24" value="${esc(n)}"><button title="Remover">×</button>`;
+    l.innerHTML = `<input type="text" maxlength="24" value="${esc(n)}" aria-label="Nome da equipe ${i + 1}"><button title="Remover equipe">×</button>`;
     l.querySelector("input").oninput = ev => { equipesMenu[i] = ev.target.value; };
     l.querySelector("button").onclick = () => { if (equipesMenu.length > 1) { equipesMenu.splice(i, 1); desenharEquipesMenu(); } };
     d.appendChild(l);
@@ -101,32 +102,86 @@ function desenharEquipesMenu() {
 }
 $("#menuAddEquipe").onclick = () => { equipesMenu.push(`Equipe ${equipesMenu.length + 1}`); desenharEquipesMenu(); };
 
+// ---- modo, formato e pergunta final ----
+document.querySelectorAll(".modo").forEach(b => b.onclick = () => escolherModo(b.dataset.modo));
+function escolherModo(m) {
+  menu.modo = m;
+  document.querySelectorAll(".modo").forEach(b => b.classList.toggle("ativo", b.dataset.modo === m));
+  $("#areaSortear").hidden = m !== "sortear"; $("#areaPronto").hidden = m !== "pronto"; $("#areaExcel").hidden = m !== "excel";
+  atualizarViabilidade();
+}
+function segmentado(id, aoMudar) {
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => {
+    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("ativo", x === b)); aoMudar(b.dataset.v);
+  });
+}
+segmentado("#segFormato", v => { menu.formato = v; atualizarViabilidade(); });
+segmentado("#segFinal", v => { menu.final = v === "sim"; });
+$("#usarExemplo").onclick = () => comecar("exemplo");
+
+// ---- banco de questões ----
 async function carregarBancoPadrao() {
   try {
     const r = await fetch("banco/questoes.json", { cache: "no-store" });
-    if (!r.ok) throw new Error(r.status === 404 ? "ainda não há banco publicado" : "erro " + r.status);
-    usarBanco(await r.json(), "banco/questoes.json");
+    if (!r.ok) throw new Error(r.status === 404 ? "o banco ainda não foi publicado no site" : "erro " + r.status);
+    usarBanco(await r.json(), "banco do site");
   } catch (e) {
     banco = [];
-    $("#bancoStatus").innerHTML = `Banco indisponível (${esc(e.message)}). Use o painel de exemplo, importe um Excel ou carregue um banco .json.`;
-    $("#temas").innerHTML = "";
-    if (document.querySelector("input[name=origem]:checked").value === "banco") document.querySelector("input[value=exemplo]").checked = true;
+    $("#bancoStatus").textContent = `Banco indisponível: ${e.message}. Use um Excel ou o painel de exemplo.`;
+    $("#temas").innerHTML = ""; atualizarViabilidade();
   }
+  try {
+    const r = await fetch("banco/paineis.json", { cache: "no-store" });
+    if (!r.ok) throw new Error();
+    prontos = (await r.json()).paineis || [];
+  } catch (_) { prontos = []; }
+  desenharProntos();
 }
 function usarBanco(json, nome) {
   banco = Banco.prepararBanco(json);
   const r = Banco.resumo(banco), temas = Object.keys(r).sort((a, b) => a.localeCompare(b, "pt"));
-  const tot = banco.length, dif = { facil: 0, media: 0, dificil: 0 }, img = banco.filter(q => q.imagem).length;
-  banco.forEach(q => dif[q.dificuldade]++);
-  $("#bancoStatus").textContent = `${tot} pistas em ${temas.length} temas (${dif.facil} fáceis, ${dif.media} médias, ${dif.dificil} difíceis${img ? `, ${img} com imagem` : ""}) · ${nome}`;
-  $("#temas").innerHTML = temas.map(t => `<label><input type="checkbox" value="${esc(t)}" checked> ${esc(t)} <small>(${r[t].total})</small></label>`).join("")
-    + (temas.length > 1 ? `<label><button class="link" id="temasTodos">marcar/desmarcar todos</button></label>` : "");
-  $("#temasTodos")?.addEventListener("click", () => {
-    const cs = [...document.querySelectorAll("#temas input")], todos = cs.every(c => c.checked);
-    cs.forEach(c => c.checked = !todos);
+  const img = banco.filter(q => q.imagem).length;
+  $("#bancoStatus").textContent = `${banco.length} pistas em ${temas.length} temas${img ? `, ${img} com imagem` : ""} (${nome}). Escolha os temas:`;
+  menu.temas = new Set(temas.filter(t => /reumato|sj[oö]gren/i.test(t)));
+  if (!menu.temas.size) menu.temas = new Set(temas);
+  const d = $("#temas"); d.innerHTML = "";
+  const todos = document.createElement("button"); todos.className = "pilula todos"; todos.textContent = "Todos";
+  todos.onclick = () => { const tudo = menu.temas.size === temas.length; menu.temas = new Set(tudo ? [] : temas); marcar(); };
+  temas.forEach(t => {
+    const b = document.createElement("button"); b.className = "pilula"; b.dataset.tema = t;
+    b.innerHTML = `${esc(t)}<small>${r[t].total}</small>`;
+    b.onclick = () => { menu.temas.has(t) ? menu.temas.delete(t) : menu.temas.add(t); marcar(); };
+    d.appendChild(b);
   });
-  document.querySelector("input[value=banco]").checked = true;
+  d.appendChild(todos);
+  function marcar() { d.querySelectorAll("[data-tema]").forEach(b => b.classList.toggle("ativo", menu.temas.has(b.dataset.tema))); atualizarViabilidade(); }
+  marcar();
 }
+function atualizarViabilidade() {
+  const v = $("#viabilidade"); if (!v) return;
+  if (menu.modo !== "sortear" || !banco.length) { v.textContent = ""; return; }
+  const sel = banco.filter(q => menu.temas.has(q.tema) && (!$("#opRevisadas").checked || q.status === "revisada"));
+  const cont = {}; sel.forEach(q => cont[q.categoria] = (cont[q.categoria] || 0) + 1);
+  const n = Object.values(cont).filter(x => x >= 5).length, precisa = menu.formato === "duplo" ? 12 : 6;
+  v.textContent = !menu.temas.size ? "Escolha pelo menos um tema."
+    : n >= precisa ? `${n} categorias disponíveis: dá para sortear ${menu.formato === "duplo" ? "o painel duplo" : "o painel"} sem repetir nenhuma.`
+    : `Só ${n} categorias nesses temas; ${menu.formato === "duplo" ? "o painel duplo" : "o painel"} precisa de ${precisa}. Junte mais temas.`;
+}
+$("#opRevisadas").onchange = atualizarViabilidade;
+
+function desenharProntos() {
+  const d = $("#prontos");
+  if (!prontos.length) { d.innerHTML = `<p class="nota">Ainda não há painéis prontos publicados no site.</p>`; return; }
+  d.innerHTML = "";
+  prontos.forEach((p, i) => {
+    const b = document.createElement("button"); b.className = "pronto" + (menu.pronto === i ? " ativo" : "");
+    const n = Array.isArray(p.rodadas) ? p.rodadas.filter(Boolean).length : Object.keys(p.rodadas || {}).length;
+    b.innerHTML = `<b>${esc(p.titulo)}</b><small>${esc(p.descricao || "")}</small><small>${esc((p.temas || []).join(", "))} · ${n === 2 ? "único ou duplo" : "painel único"}</small>`;
+    b.onclick = () => { menu.pronto = i; desenharProntos(); };
+    d.appendChild(b);
+  });
+}
+
 function atualizarHistorico() {
   const n = historico().length;
   $("#historico").textContent = n ? `${n} pistas já usadas em jogos anteriores.` : "Nenhuma pista usada ainda.";
@@ -139,28 +194,44 @@ $("#arquivoBanco").onchange = async ev => {
 };
 $("#menuImportar").onclick = () => $("#arquivo").click();
 
+// ---- começar ----
 $("#menuContinuar").onclick = () => { estado = carregar(); if (estado?.painel) { estado.tela = "jogo"; salvar(); entrarNoJogo(); } };
-$("#menuComecar").onclick = () => {
+$("#menuComecar").onclick = () => comecar(menu.modo);
+function comecar(modo) {
   const nomes = equipesMenu.map((n, i) => n.trim() || `Equipe ${i + 1}`);
-  const origem = document.querySelector("input[name=origem]:checked").value;
+  const duplo = menu.formato === "duplo";
+  const op = { duplo, final: menu.final, imagens: $("#opImagens").checked, somenteRevisadas: $("#opRevisadas").checked,
+    evitarIds: $("#opEvitar").checked ? historico() : [] };
   let painel;
-  if (origem === "exemplo") painel = structuredClone(EXEMPLO);
-  else if (origem === "excel") { if (!painelExcel) return aviso("Escolha primeiro um arquivo Excel."); painel = structuredClone(painelExcel); }
-  else {
-    if (!banco.length) return aviso("O banco de questões não está disponível.");
-    const temas = [...document.querySelectorAll("#temas input:checked")].map(c => c.value);
-    if (!temas.length) return aviso("Marque pelo menos um tema.");
-    try {
-      painel = Banco.gerarJogo(banco, { temas, rodadas: +$("#opRodadas").value, final: $("#opFinal").checked,
-        imagens: $("#opImagens").checked, evitarIds: $("#opEvitar").checked ? historico() : [], titulo: temas.length === 1 ? temas[0] : "Painel sorteado" });
-    } catch (e) { return aviso(e.message); }
+  try {
+    if (modo === "exemplo") painel = structuredClone(EXEMPLO);
+    else if (modo === "excel") {
+      if (!painelExcel) return aviso("Escolha primeiro um arquivo Excel.");
+      painel = structuredClone(painelExcel);
+      if (!duplo) painel.rodadas[2] = null;
+    } else if (modo === "pronto") {
+      if (!banco.length) return aviso("O banco de questões não está disponível.");
+      if (menu.pronto == null) return aviso("Escolha um dos painéis prontos.");
+      painel = Banco.montarPronto(banco, prontos[menu.pronto], op);
+    } else {
+      if (!banco.length) return aviso("O banco de questões não está disponível. Use um Excel ou o painel de exemplo.");
+      if (!menu.temas.size) return aviso("Escolha pelo menos um tema.");
+      const temas = [...menu.temas];
+      painel = Banco.gerarJogo(banco, { ...op, temas, titulo: temas.length === 1 ? temas[0] : "Painel sorteado" });
+    }
+  } catch (e) { return aviso(e.message); }
+  // pergunta final: sorteada do banco (ou a do arquivo, se não houver banco); removida se desligada
+  if (!menu.final) painel.final = null;
+  else if (modo !== "sortear" && modo !== "pronto" && banco.length) painel.final = Banco.sortearFinal(banco, painel, op) || painel.final;
+  if (!duplo) painel.rodadas[2] = null;
+  if (modo === "sortear" || modo === "pronto") {
     const ids = Banco.idsDoJogo(painel);
     try { localStorage.setItem(CHAVE_HIST, JSON.stringify([...new Set([...historico(), ...ids])])); } catch (_) {}
-    if (painel.avisos?.length) setTimeout(() => aviso(painel.avisos.join(" ")), 300);
   }
   estado = novoJogo(painel, nomes);
   salvar(); entrarNoJogo();
-};
+  if (painel.avisos?.length) setTimeout(() => aviso(painel.avisos.join(" ")), 300);
+}
 
 function entrarNoJogo() { mostrarTela("jogo"); desenharTudo(); window.salaEventos?.equipesMudaram(); }
 $("#btnMenu").onclick = () => { salvar(); equipesMenu = estado.equipes.map(q => q.nome); abrirMenu(); };
@@ -540,10 +611,8 @@ function previa({ painel, avisos }) {
     ${painel.final ? `<h3>Pergunta final</h3><p><b>${esc(painel.final.categoria)}</b>: ${esc(painel.final.pista)}<br><i>${esc(painel.final.resposta)}</i></p>` : ""}
     <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="usarPainel">Usar este painel</button></div>`);
   $("#usarPainel").onclick = () => {
-    painelExcel = painel; fecharModal();
-    document.querySelector("input[value=excel]").checked = true;
-    $("#excelStatus").innerHTML = `<b>${esc(painel.titulo)}</b> pronto para jogar. <button class="link" id="menuImportar2">trocar arquivo</button>`;
-    $("#menuImportar2").onclick = () => $("#arquivo").click();
+    painelExcel = painel; fecharModal(); escolherModo("excel");
+    $("#excelStatus").innerHTML = `<b>${esc(painel.titulo)}</b> pronto para jogar${painel.rodadas[2] ? " (tem 2 rodadas)" : " (1 rodada)"}.`;
   };
 }
 

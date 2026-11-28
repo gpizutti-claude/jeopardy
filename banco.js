@@ -66,10 +66,10 @@
     const rnd = op.aleatorio || Math.random;
     const temas = op.temas && op.temas.length ? new Set(op.temas) : null;
     const usados = new Set(op.evitarIds || []);
-    let base = banco.filter(q => (!temas || temas.has(q.tema)) && (op.imagens !== false || !q.imagem));
+    let base = banco.filter(q => (!temas || temas.has(q.tema)) && (op.imagens !== false || !q.imagem) && (!op.somenteRevisadas || q.status === "revisada"));
     const semUsados = base.filter(q => !usados.has(q.id));
     const avisos = [];
-    const nRodadas = op.rodadas === 1 ? 1 : 2;
+    const nRodadas = op.rodadas === 1 || op.duplo === false ? 1 : 2;
     // Só evita repetidas se ainda sobrar material suficiente.
     if (contarCategoriasViaveis(semUsados) >= 6 * nRodadas + (op.final === false ? 0 : 1)) base = semUsados;
     else if (usados.size) avisos.push("Poucas pistas inéditas: algumas já usadas em jogos anteriores voltaram ao sorteio.");
@@ -107,17 +107,59 @@
       rodadas[r] = embaralhar(escolhidas, rnd).map(c => ({ nome: c.cat, tema: c.tema, pistas: c.pistas.map(paraPista) }));
     }
 
-    let final = null;
+    const painel = { titulo: op.titulo || "Painel sorteado", rodadas, final: null, avisos, origem: "banco" };
     if (op.final !== false) {
-      const resto = banco.filter(q => (!temas || temas.has(q.tema)) && !categoriasUsadas.has(q.categoria)
-        && !usada(respostasUsadas, q) && (op.imagens !== false || !q.imagem));
-      const preferidas = resto.filter(q => q.final && !usados.has(q.id));
-      const pool = preferidas.length ? preferidas : resto.filter(q => q.dificuldade !== "facil" && !q.imagem);
-      const q = embaralhar(pool.length ? pool : resto, rnd)[0];
-      if (q) final = { categoria: q.categoria, ...paraPista(q) };
-      else avisos.push("Não sobrou pista para a pergunta final.");
+      painel.final = sortearFinal(banco, painel, { ...op, aleatorio: rnd });
+      if (!painel.final) avisos.push("Não sobrou pista para a pergunta final.");
     }
-    return { titulo: op.titulo || "Painel aleatório", rodadas, final, avisos, origem: "banco" };
+    return painel;
+  }
+
+  // Sorteia a pergunta final do banco, fora das categorias e respostas já usadas no painel.
+  function sortearFinal(banco, painel, op = {}) {
+    const rnd = op.aleatorio || Math.random;
+    const temas = op.temas && op.temas.length ? new Set(op.temas) : null;
+    const usados = new Set(op.evitarIds || []);
+    const cats = new Set(), resp = new Set();
+    for (const r of [1, 2]) for (const c of painel?.rodadas?.[r] || []) {
+      cats.add(c.nome);
+      for (const p of c.pistas) marcar(resp, { resposta: p.resposta ?? p[1], id: p.id, origemId: p.origemId });
+    }
+    const base = banco.filter(q => !cats.has(q.categoria) && !usada(resp, q) && !q.imagem && (!op.somenteRevisadas || q.status === "revisada"));
+    const noTema = temas ? base.filter(q => temas.has(q.tema)) : base;
+    const camadas = [
+      noTema.filter(q => q.final && !usados.has(q.id)),
+      noTema.filter(q => q.dificuldade !== "facil" && !usados.has(q.id)),
+      noTema.filter(q => q.dificuldade !== "facil"),
+      base.filter(q => q.dificuldade !== "facil"),
+      base,
+    ];
+    const pool = camadas.find(c => c.length);
+    if (!pool) return null;
+    const q = embaralhar(pool, rnd)[0];
+    return { categoria: q.categoria, ...paraPista(q) };
+  }
+
+  // Monta um painel pronto (banco/paineis.json) a partir dos ids do banco.
+  function montarPronto(banco, def, op = {}) {
+    const porId = new Map(banco.map(q => [q.id, q]));
+    const lista = Array.isArray(def.rodadas) ? def.rodadas : [def.rodadas?.["1"] || def.rodadas?.[1], def.rodadas?.["2"] || def.rodadas?.[2]];
+    const faltando = [], rodadas = { 1: null, 2: null };
+    lista.slice(0, op.duplo ? 2 : 1).forEach((cols, i) => {
+      if (!cols) return;
+      rodadas[i + 1] = cols.map(c => ({ nome: c.nome, pistas: (c.pistas || c.ids || []).map(id => {
+        const q = porId.get(id); if (!q) { faltando.push(id); return { pista: "(pista não encontrada: " + id + ")", resposta: "", explicacao: "" }; }
+        return paraPista(q);
+      }) }));
+    });
+    const avisos = faltando.length ? [`${faltando.length} pistas do painel pronto não estão no banco.`] : [];
+    if (op.duplo && !rodadas[2]) avisos.push("Este painel pronto tem só uma rodada.");
+    const painel = { titulo: def.titulo || "Painel pronto", rodadas, final: null, avisos, origem: "pronto" };
+    if (op.final !== false) {
+      const qf = def.final && porId.get(def.final);
+      painel.final = op.finalDoPainel && qf ? { categoria: qf.categoria, ...paraPista(qf) } : sortearFinal(banco, painel, op);
+    }
+    return painel;
   }
 
   function contarCategoriasViaveis(qs) {
@@ -137,6 +179,6 @@
     return ids;
   }
 
-  const api = { prepararBanco, resumo, gerarJogo, idsDoJogo, normDif, embaralhar };
+  const api = { prepararBanco, resumo, gerarJogo, sortearFinal, montarPronto, idsDoJogo, normDif, embaralhar };
   if (typeof module !== "undefined") module.exports = api; else global.Banco = api;
 })(typeof window !== "undefined" ? window : globalThis);
