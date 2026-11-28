@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#060f4d">
-<title>Buzina · Jeopardy</title>
+<title>Buzina · Quiz Show</title>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; height: 100%; background: #060f4d; color: #fff;
@@ -41,17 +41,66 @@
   #form button { font-size: 22px; padding: 14px; border-radius: 12px; border: 0; background: #f4c542; font-weight: 800; }
   #form .ok { color: #7dffb0; font-weight: 700; }
   #form .tempo { font-size: 40px; font-weight: 800; color: #f4c542; }
+  .papeis { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .papeis button { font-size: 17px !important; padding: 12px 8px !important; background: rgba(255,255,255,.08) !important; color: #fff;
+    border: 2px solid rgba(255,255,255,.25) !important; font-weight: 700; }
+  .papeis button.ativo { background: rgba(244,197,66,.2) !important; border-color: #f4c542 !important; }
+  .papeis button:disabled { opacity: .45; }
+  #entrada .nota { font-size: 13.5px; opacity: .8; margin: 0; }
+
+  /* Apresentador */
+  #host { padding: 0; overflow: auto; user-select: text; -webkit-user-select: text; }
+  #host #topo button { font-size: 14px; padding: 6px 12px; border-radius: 8px; border: 0; background: #2a336b; color: #fff; }
+  #hCorpo { padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .h-rotulo { color: #f4c542; font-weight: 700; font-size: 15px; letter-spacing: .3px; }
+  .h-pista { font-size: 16px; line-height: 1.35; opacity: .9; }
+  .segredo { background: #0b1f8f; border-left: 5px solid #f4c542; border-radius: 12px; padding: 12px 14px; transition: filter .2s; }
+  .segredo .resp { font-size: 24px; font-weight: 800; color: #ffe27a; }
+  .segredo .expl { font-size: 14px; opacity: .85; margin-top: 6px; line-height: 1.35; }
+  body.oculto .segredo { filter: blur(10px); }
+  .h-equipe { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; background: rgba(255,255,255,.06); border-radius: 12px; padding: 8px 10px; }
+  .h-equipe.vencedor { outline: 3px solid #f4c542; }
+  .h-equipe .n { font-weight: 700; font-size: 16px; } .h-equipe .n small { display: block; font-weight: 400; opacity: .8; font-size: 13px; }
+  .h-equipe button, .h-acoes button { border: 0; border-radius: 10px; font-size: 18px; font-weight: 800; padding: 12px 14px; color: #fff; }
+  .h-equipe .certo { background: #1fa463; } .h-equipe .errado { background: #d93a3a; }
+  .h-equipe .marca { grid-column: 2 / 4; font-weight: 700; }
+  .h-acoes { display: grid; gap: 8px; } .h-acoes button { background: #2a336b; font-size: 17px; }
+  .h-acoes button.prim { background: #f4c542; color: #000; }
+  .h-nota { font-size: 14px; opacity: .8; margin: 0; }
+  .h-aviso { background: #fff3c4; color: #222; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+  .h-aviso span { flex: 1; } .h-aviso button { border: 0; border-radius: 8px; padding: 8px 10px; background: #222; color: #fff; font-weight: 700; }
+  .h-topo2 { display: flex; flex-direction: column; gap: 6px; }
+  .h-seg { display: flex; gap: 6px; } .h-seg button { flex: 1; border: 2px solid rgba(255,255,255,.25); background: transparent; color: #fff; border-radius: 10px; padding: 10px 6px; font-size: 15px; font-weight: 700; }
+  .h-seg button.ativo { background: #f4c542; color: #000; border-color: #f4c542; }
+  .h-grade { display: grid; gap: 4px; }
+  .h-cat { font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.15; padding: 4px 2px; background: #0b1f8f; border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; min-height: 52px; overflow-wrap: anywhere; hyphens: auto; -webkit-hyphens: auto; }
+  .h-casa { border: 0; border-radius: 8px; background: #1a2bd0; color: #f4c542; font-size: 17px; font-weight: 900; padding: 14px 0; }
+  .h-casa:disabled { background: rgba(255,255,255,.06); }
+  .h-dd { font-size: 34px; color: #f4c542; text-align: center; margin: 8px 0; }
+  .h-campo { display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+  .h-campo select, .h-campo input { font-size: 20px; padding: 10px; border-radius: 10px; border: 0; }
+  .h-ajuste { background: rgba(255,255,255,.05); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+  .h-ajuste summary { cursor: pointer; line-height: 1.5; }
+  .h-pt { display: grid; grid-template-columns: 1fr 110px auto; gap: 8px; align-items: center; margin-top: 8px; }
+  .h-pt input { font-size: 17px; padding: 8px; border-radius: 8px; border: 0; width: 100%; }
+  .h-pt button { border: 0; border-radius: 8px; padding: 9px 12px; background: #2a336b; color: #fff; font-weight: 700; }
 </style>
 </head>
 <body>
 <div class="tela" id="carregando" style="justify-content:center;align-items:center">Conectando…</div>
 
 <div class="tela" id="entrada">
-  <h1>Jeopardy · Sala <span id="codigoSala"></span></h1>
+  <h1>Quiz Show · Sala <span id="codigoSala"></span></h1>
   <label for="nome">Seu nome</label>
   <input id="nome" maxlength="20" autocomplete="nickname">
-  <label for="equipe">Equipe</label>
-  <select id="equipe"></select>
+  <div class="papeis"><button id="papelJogador" class="ativo">Competidor</button><button id="papelHost">Apresentador</button></div>
+  <div id="blocoEquipe" style="display:flex;flex-direction:column;gap:10px">
+    <label for="equipe">Equipe</label>
+    <select id="equipe"></select>
+    <input id="novaEquipe" maxlength="24" placeholder="Nome da nova equipe">
+  </div>
+  <p class="nota" id="notaHost" hidden>Só um celular pode ser o apresentador. Ele vê a resposta de cada pista e marca acertos e erros; não usa a buzina.</p>
   <button id="entrar">Entrar</button>
   <div id="erro"></div>
 </div>
@@ -62,8 +111,13 @@
   <button id="botao" class="leitura"><span id="botaoTexto">Aguarde a pista</span><small id="botaoSub"></small></button>
 </div>
 
+<div class="tela" id="host">
+  <div id="topo"><span><span id="hSinal" style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#888;margin-right:6px"></span>Apresentador · <span id="hNome"></span></span><button id="hOcultar">Ocultar respostas</button></div>
+  <div id="hCorpo"><p>Conectando…</p></div>
+</div>
+
 <script type="module">
-import { db, ref, set, update, get, onValue, serverTimestamp, onDisconnect, agora, medirRelogio, CFG_PADRAO } from "./rede.js";
+import { db, ref, set, update, remove, get, onValue, serverTimestamp, onDisconnect, agora, medirRelogio, CFG_PADRAO } from "./rede.js";
 
 const $ = s => document.querySelector(s);
 const mostrar = id => document.querySelectorAll(".tela").forEach(t => t.classList.toggle("ativa", t.id === id));
@@ -72,7 +126,8 @@ const codigo = (params.get("sala") || "").toUpperCase().replace(/[^A-Z]/g, "");
 const CHAVE = "jeopardy-jogador-v1";
 
 let eu = null; try { eu = JSON.parse(localStorage.getItem(CHAVE)); } catch (_) {}
-if (!eu || !eu.id) eu = { id: "j" + Math.random().toString(36).slice(2, 10), nome: "", equipe: 0 };
+if (!eu || !eu.id) eu = { id: "j" + Math.random().toString(36).slice(2, 10), nome: "", equipe: null };
+let papel = eu.papel === "apresentador" ? "apresentador" : "jogador", apresentadorAtual = null;
 const salvarEu = () => { try { localStorage.setItem(CHAVE, JSON.stringify(eu)); } catch (_) {} };
 
 let cfg = { ...CFG_PADRAO }, offset = 0, estado = {}, rodada = -1;
@@ -85,31 +140,200 @@ async function iniciar() {
   if (!sala) { mostrar("entrada"); $("#entrar").disabled = true; $("#erro").textContent = `A sala ${codigo} não existe ou foi encerrada.`; return; }
   cfg = { ...cfg, ...(sala.cfg || {}) };
   onValue(ref(db, `salas/${codigo}/equipes`), s => {
-    const eqs = s.val() || ["Equipe 1"];
-    $("#equipe").innerHTML = eqs.map((n, i) => `<option value="${i}">${n.replace(/</g, "&lt;")}</option>`).join("");
-    $("#equipe").value = String(Math.min(eu.equipe, eqs.length - 1));
+    const eqs = s.val() || [];
+    const antes = $("#equipe").value;
+    $("#equipe").innerHTML = eqs.map((n, i) => `<option value="${i}">${n.replace(/</g, "&lt;")}</option>`).join("")
+      + `<option value="nova">+ Criar uma equipe nova</option>`;
+    $("#equipe").value = antes && antes !== "nova" && +antes < eqs.length ? antes : typeof eu.equipe === "number" && eu.equipe < eqs.length ? String(eu.equipe) : "nova";
+    mostrarCampoNova();
     nomesEq = eqs;
-    if (eu.entrou) $("#quem").textContent = `${eu.nome} · ${eqs[eu.equipe] || ""}`;
+    atualizarQuem();
+  });
+  onValue(ref(db, `salas/${codigo}/apresentador`), s => {
+    apresentadorAtual = s.val();
+    const outro = apresentadorAtual?.online && apresentadorAtual.id !== eu.id;
+    $("#papelHost").disabled = !!outro;
+    $("#papelHost").textContent = outro ? `Apresentador: ${apresentadorAtual.nome}` : "Apresentador";
+    if (outro && papel === "apresentador") escolherPapel("jogador");
   });
   $("#nome").value = eu.nome;
-  if (eu.entrou === codigo) entrar(); else mostrar("entrada");
+  escolherPapel(papel);
+  if (eu.entrou === codigo) entrar(true); else mostrar("entrada");
 }
+function escolherPapel(p) {
+  papel = p;
+  $("#papelJogador").classList.toggle("ativo", p === "jogador"); $("#papelHost").classList.toggle("ativo", p === "apresentador");
+  $("#blocoEquipe").style.display = p === "jogador" ? "flex" : "none"; $("#notaHost").hidden = p !== "apresentador";
+}
+function mostrarCampoNova() { $("#novaEquipe").style.display = $("#equipe").value === "nova" ? "" : "none"; }
+function atualizarQuem() { if (eu.entrou) $("#quem").textContent = `${eu.nome} · ${typeof eu.equipe === "number" ? nomesEq[eu.equipe] || "" : "criando equipe…"}`; }
+$("#papelJogador").onclick = () => escolherPapel("jogador");
+$("#papelHost").onclick = () => escolherPapel("apresentador");
+$("#equipe").onchange = mostrarCampoNova;
 
-async function entrar() {
-  const nome = $("#nome").value.trim();
-  if (!nome) { $("#erro").textContent = "Digite seu nome."; return; }
-  eu.nome = nome; eu.equipe = +$("#equipe").value || 0; eu.entrou = codigo; salvarEu();
+let conectado = false, ouvindoEstado = false, novaPedida = null;
+async function entrar(auto) {
+  $("#erro").textContent = "";
+  const nome = auto ? eu.nome : $("#nome").value.trim();
+  if (!nome) { mostrar("entrada"); $("#erro").textContent = "Digite seu nome."; return; }
+  eu.nome = nome;
+  if (auto) papel = eu.papel || "jogador";
+  if (papel === "apresentador") return entrarApresentador(auto);
+  if (!auto) {
+    if ($("#equipe").value === "nova") { eu.equipe = null; novaPedida = $("#novaEquipe").value.trim() || nome; }
+    else { eu.equipe = +$("#equipe").value; novaPedida = null; }
+  }
+  if (eu.equipe == null && !novaPedida) { mostrar("entrada"); escolherPapel("jogador"); $("#erro").textContent = "Escolha sua equipe."; return; }
+  eu.papel = "jogador"; eu.entrou = codigo; salvarEu();
   const minha = ref(db, `salas/${codigo}/jogadores/${eu.id}`);
-  onValue(ref(db, ".info/connected"), async s => {
-    $("#sinal").style.background = s.val() ? "#1fa463" : "#d93a3a";
-    if (!s.val()) return;
-    await onDisconnect(minha).update({ online: false });
-    await update(minha, { nome: eu.nome, equipe: eu.equipe, online: true, entrouEm: serverTimestamp() });
-  });
+  const registrar = () => update(minha, { nome: eu.nome, equipe: eu.equipe ?? null, novaEquipe: eu.equipe == null ? novaPedida : null, erro: null, online: true, entrouEm: serverTimestamp() });
+  if (conectado) registrar();
+  else {
+    conectado = true;
+    onValue(ref(db, ".info/connected"), async s => {
+      $("#sinal").style.background = s.val() ? "#1fa463" : "#d93a3a";
+      if (!s.val()) return;
+      await onDisconnect(minha).update({ online: false });
+      await registrar();
+    });
+    // o telão confirma a equipe (inclusive a criada agora) ou avisa que ela foi removida
+    onValue(minha, s => {
+      const j = s.val(); if (!j || eu.papel !== "jogador") return;
+      if (typeof j.equipe === "number") { if (eu.equipe !== j.equipe) { eu.equipe = j.equipe; salvarEu(); } novaPedida = null; atualizarQuem(); return; }
+      if (j.erro || (!j.novaEquipe && eu.equipe != null && j.online)) {
+        eu.equipe = null; salvarEu(); novaPedida = null;
+        mostrar("entrada"); escolherPapel("jogador");
+        $("#erro").textContent = j.erro || "Sua equipe foi removida no telão. Escolha outra.";
+      }
+    });
+  }
+  atualizarQuem();
   mostrar("jogo");
   sincronizar();
-  onValue(ref(db, `salas/${codigo}/estado`), s => aoMudarEstado(s.val() || {}));
+  if (!ouvindoEstado) { ouvindoEstado = true; onValue(ref(db, `salas/${codigo}/estado`), s => aoMudarEstado(s.val() || {})); }
 }
+
+// ---------- Apresentador ----------
+let hostAtivo = false, ultimoHost = null;
+async function entrarApresentador(auto) {
+  const atualAp = (await get(ref(db, `salas/${codigo}/apresentador`))).val();
+  if (atualAp?.online && atualAp.id !== eu.id) {
+    eu.papel = "jogador"; salvarEu(); escolherPapel("jogador"); mostrar("entrada");
+    $("#erro").textContent = `${atualAp.nome} já é o apresentador desta sala.`; return;
+  }
+  eu.papel = "apresentador"; eu.entrou = codigo; salvarEu();
+  remove(ref(db, `salas/${codigo}/jogadores/${eu.id}`)); // o apresentador não compete
+  const ap = ref(db, `salas/${codigo}/apresentador`);
+  $("#hNome").textContent = eu.nome;
+  mostrar("host");
+  if (hostAtivo) return;
+  hostAtivo = true;
+  onValue(ref(db, ".info/connected"), async s => {
+    $("#hSinal").style.background = s.val() ? "#1fa463" : "#d93a3a";
+    if (!s.val()) return;
+    await onDisconnect(ap).update({ online: false });
+    await set(ap, { id: eu.id, nome: eu.nome, online: true, em: serverTimestamp() });
+  });
+  onValue(ap, s => {   // outro celular assumiu (por exemplo, depois de este cair)
+    const a = s.val();
+    if (a?.online && a.id !== eu.id) $("#hCorpo").innerHTML = `<p>${esc(a.nome)} assumiu como apresentador.</p><button class="prim" onclick="location.reload()">Voltar</button>`;
+  });
+  onValue(ref(db, `salas/${codigo}/host`), s => { ultimoHost = s.val() || { tipo: "nenhuma" }; desenharHost(ultimoHost); });
+}
+const esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const din = v => (v < 0 ? "−$" + Math.abs(v) : "$" + v);
+function comando(acao, extra = {}) {
+  set(ref(db, `salas/${codigo}/comando`), { id: Math.random().toString(36).slice(2, 10), acao, ...extra, em: serverTimestamp() });
+  vibrar(30);
+}
+// O que o apresentador está digitando não pode sumir quando o telão manda uma atualização.
+let hostContexto = null; const digitados = {};
+function desenharHost(h) {
+  const c = $("#hCorpo"), eqs = h.equipes || [];
+  const ctx = [h.tipo, h.cat, h.etapa, h.rodada].join("|");
+  if (ctx !== hostContexto) { hostContexto = ctx; for (const k in digitados) delete digitados[k]; }
+  const foco = document.activeElement?.id;
+  const segredo = `<div class="segredo"><div class="resp">${esc(h.resposta)}</div>${h.explicacao ? `<div class="expl">${esc(h.explicacao)}</div>` : ""}</div>`;
+  const aviso = h.modal ? `<div class="h-aviso"><span>${esc(h.modal)}</span><button data-a="fecharAviso">Fechar no telão</button></div>` : "";
+  let html = "";
+  if (h.tipo === "menu") {
+    const origem = h.modo === "pronto" ? `painel pronto${h.pronto ? `: ${esc(h.pronto)}` : " (nenhum escolhido)"}`
+      : h.modo === "excel" ? `Excel${h.excel ? `: ${esc(h.excel)}` : " (nenhum arquivo)"}` : `sorteio do banco${h.temas?.length ? ` (${esc(h.temas.join(", "))})` : ""}`;
+    html = `<div class="h-rotulo">Menu do telão</div>
+      <p class="h-pista">Painel: ${origem}<br>Formato: ${h.formato === "duplo" ? "painel duplo" : "painel único"}, ${h.final ? "com" : "sem"} pergunta final<br>Equipes: ${esc((h.equipesMenu || []).join(", "))}</p>
+      <p class="h-nota">As opções são escolhidas no telão. Daqui você começa o jogo com elas.</p>
+      <div class="h-acoes"><button class="prim" data-a="comecar">Começar o jogo</button>${h.continuar ? `<button data-a="continuar">Continuar jogo salvo</button>` : ""}</div>`;
+  } else if (h.tipo === "painel") {
+    const n = h.cats.length;
+    html = `<div class="h-topo2">
+        <div class="h-seg">${[1, 2].map(r => r === 1 || h.temR2 ? `<button data-a="rodada" data-n="${r}" class="${h.rodada === r ? "ativo" : ""}">Rodada ${r}</button>` : "").join("")}
+        ${h.temFinal ? `<button data-a="abrirFinal">Final</button>` : ""}</div>
+        ${h.controle != null && eqs[h.controle] ? `<div class="h-nota">Escolhe agora: <b>${esc(eqs[h.controle].nome)}</b></div>` : ""}</div>
+      <div class="h-grade" style="grid-template-columns:repeat(${n},1fr)">
+        ${h.cats.map(c => `<div class="h-cat">${esc(c.nome)}</div>`).join("")}
+        ${[0, 1, 2, 3, 4].map(l => h.cats.map((c, ci) => `<button class="h-casa" data-ci="${ci}" data-l="${l}" ${c.usadas[l] ? "disabled" : ""}>${c.usadas[l] ? "" : h.valores[l]}</button>`).join("")).join("")}
+      </div>
+      <p class="h-nota">Toque na casa que a equipe escolheu.</p>`;
+  } else if (h.tipo === "pista" && h.dd && h.ddEquipe == null) {
+    if (h.ddFase !== "aposta") html = `<div class="h-rotulo">${esc(h.cat)}</div><h2 class="h-dd">Daily Double!</h2>${segredo}`;
+    else {
+      const sel = h.ddSel ?? 0, max = h.ddMax?.[sel] ?? 0;
+      html = `<div class="h-rotulo">${esc(h.cat)} · Daily Double</div>${segredo}
+        <label class="h-campo">Equipe <select id="hDdEquipe">${eqs.map((q, i) => `<option value="${i}" ${i === sel ? "selected" : ""}>${esc(q.nome)}</option>`).join("")}</select></label>
+        <label class="h-campo">Aposta (de $5 até $${max}) <input id="hDdValor" type="number" inputmode="numeric" min="5" max="${max}" value="${esc(h.ddValor)}"></label>
+        ${h.ddNota ? `<p class="h-nota">${esc(h.ddNota)}</p>` : ""}
+        <div class="h-acoes"><button class="prim" id="hDdOk">Mostrar a pista</button></div>`;
+    }
+  } else if (h.tipo === "pista") {
+    const jul = h.julgadas || {}, valor = h.valor;
+    let ordem = eqs.map((_, i) => i);
+    if (h.dd) ordem = [h.ddEquipe];
+    else if (h.vencedor != null) ordem = [h.vencedor, ...ordem.filter(i => i !== h.vencedor)];
+    const linhas = ordem.map(i => {
+      const j = jul[i];
+      return `<div class="h-equipe ${h.vencedor === i ? "vencedor" : ""}"><div class="n">${esc(eqs[i]?.nome)}<small>${h.vencedor === i ? "buzinou primeiro · " : ""}${din(eqs[i]?.pontos ?? 0)}</small></div>
+        ${j ? `<div class="marca">${j > 0 ? "✓ acertou" : "✗ errou"}</div>` : `<button class="certo" data-i="${i}" data-s="1">✓ +${valor}</button><button class="errado" data-i="${i}" data-s="-1">✗ −${valor}</button>`}</div>`;
+    }).join("");
+    html = `<div class="h-rotulo">${esc(h.cat)} · ${h.dd ? `Daily Double · aposta $${valor}` : "$" + valor}</div>
+      <div class="h-pista">${esc(h.pista)}${h.imagem ? " <i>(pista com imagem)</i>" : ""}</div>${segredo}${linhas}
+      <div class="h-acoes">${!h.dd && !h.liberada ? `<button class="prim" data-a="liberar">Liberar buzina e cronômetro</button>` : ""}
+        ${h.revelada ? "" : `<button data-a="revelar">Mostrar resposta no telão</button>`}
+        <button data-a="fechar">Voltar ao painel</button></div>`;
+  } else if (h.tipo === "final") {
+    const ap = h.apostas || {}, rs = h.respostas || {}, jul = h.julgadas || {}, n = eqs.length;
+    const conta = o => eqs.filter((_, i) => o[i] != null && o[i] !== "").length;
+    let meio = "";
+    if (h.etapa === "apostas") meio = `<p>Apostas registradas: <b>${conta(ap)} de ${n}</b>.</p>
+      <div class="h-acoes"><button class="prim" data-a="finalPista">Mostrar a pista (30 s)</button><button data-a="finalSair">Cancelar e voltar ao painel</button></div>`;
+    else if (h.etapa === "pista") meio = `<p>Respostas recebidas: <b>${conta(rs)} de ${n}</b>.</p>
+      <div class="h-acoes"><button class="prim" data-a="finalRevelar">Encerrar e revelar respostas</button></div>`;
+    else if (h.etapa === "revelar" || h.etapa === "correta") meio = eqs.map((q, i) => {
+      const j = jul[i];
+      return `<div class="h-equipe"><div class="n">${esc(q.nome)}<small>“${esc(rs[i] || "sem resposta")}” · aposta $${ap[i] ?? 0}</small></div>
+        ${j ? `<div class="marca">${j > 0 ? "✓ acertou" : "✗ errou"}</div>` : `<button class="certo" data-f="${i}" data-s="1">✓</button><button class="errado" data-f="${i}" data-s="-1">✗</button>`}</div>`;
+    }).join("") + `<div class="h-acoes">${h.etapa === "revelar" ? `<button data-a="finalCorreta">Mostrar resposta correta no telão</button>` : ""}<button class="prim" data-a="finalPlacar">Placar final</button></div>`;
+    else if (h.etapa === "placar") meio = `<div class="h-acoes"><button data-a="finalSair">Voltar ao painel</button><button class="prim" data-a="finalNovoJogo">Novo jogo (menu)</button></div>`;
+    html = `<div class="h-rotulo">Pergunta final · ${esc(h.cat)}</div>${h.etapa === "apostas" ? "" : `<div class="h-pista">${esc(h.pista)}</div>`}${segredo}${meio}`;
+  } else {
+    html = `<p>Aguardando o telão.</p>`;
+  }
+  const placar = eqs.length ? `<details class="h-ajuste"><summary>Placar${eqs.map(q => ` · ${esc(q.nome)} <b>${din(q.pontos)}</b>`).join("")}</summary>
+    ${eqs.map((q, i) => `<div class="h-pt"><span>${esc(q.nome)}</span><input id="hPt${i}" type="number" inputmode="numeric" value="${q.pontos}"><button data-pt="${i}">Salvar</button></div>`).join("")}</details>` : "";
+  const aberto = c.querySelector(".h-ajuste")?.open;
+  c.innerHTML = aviso + html + placar;
+  if (aberto) c.querySelector(".h-ajuste").open = true;
+  for (const [id, v] of Object.entries(digitados)) { const el = document.getElementById(id); if (el) el.value = v; }
+  if (foco && document.getElementById(foco)) document.getElementById(foco).focus();
+  c.querySelectorAll("input, select").forEach(el => el.addEventListener("input", () => { digitados[el.id] = el.value; }));
+  c.querySelectorAll("[data-i]").forEach(b => b.onclick = () => comando("julgar", { equipe: +b.dataset.i, sinal: +b.dataset.s }));
+  c.querySelectorAll("[data-f]").forEach(b => b.onclick = () => comando("julgarFinal", { equipe: +b.dataset.f, sinal: +b.dataset.s }));
+  c.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => comando("abrirCasa", { ci: +b.dataset.ci, l: +b.dataset.l }));
+  c.querySelectorAll("[data-a]").forEach(b => b.onclick = () => comando(b.dataset.a, b.dataset.n ? { n: +b.dataset.n } : {}));
+  c.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { const i = +b.dataset.pt; comando("pontos", { equipe: i, valor: +$("#hPt" + i).value || 0 }); delete digitados["hPt" + i]; });
+  $("#hDdEquipe") && ($("#hDdEquipe").onchange = () => { delete digitados.hDdEquipe; comando("ddEquipe", { equipe: +$("#hDdEquipe").value }); });
+  $("#hDdOk") && ($("#hDdOk").onclick = () => { comando("ddConfirmar", { equipe: +$("#hDdEquipe").value, valor: +$("#hDdValor").value || 0 }); delete digitados.hDdValor; });
+}
+$("#hOcultar").onclick = () => { const o = document.body.classList.toggle("oculto"); $("#hOcultar").textContent = o ? "Mostrar respostas" : "Ocultar respostas"; };
 
 let sincronizando = null;
 function sincronizar() { return sincronizando ||= medir().finally(() => { sincronizando = null; }); }
@@ -263,8 +487,8 @@ async function pedirTelaAcesa() { try { if (!trava && navigator.wakeLock) { trav
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { trava = null; pedirTelaAcesa(); sincronizar(); } });
 
 window.__buzina = () => ({ offset, liberarLocal, rodada, enviado, pendentes, bloqueadoAte, agora: agora() }); // diagnóstico
-$("#entrar").onclick = entrar;
-$("#nome").addEventListener("keydown", e => { if (e.key === "Enter") entrar(); });
+$("#entrar").onclick = () => entrar(false);
+$("#nome").addEventListener("keydown", e => { if (e.key === "Enter") entrar(false); });
 iniciar().catch(e => { mostrar("entrada"); $("#erro").textContent = "Sem conexão com o servidor: " + e.message; });
 </script>
 </body>
