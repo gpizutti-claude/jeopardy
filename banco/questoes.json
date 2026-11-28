@@ -22352,6 +22352,3406 @@
     "gabarito-deduzido"
    ],
    "origemId": null
+  },
+  {
+   "id": "GER-0061",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA personagem de \"Dom Casmurro\", de olhos \"de ressaca\", é suspeita de trair Bentinho.",
+   "resposta": "Capitu.",
+   "explicacao": "O romance de Machado de Assis nunca confirma a traição; tudo é contado pelo ciumento Bentinho.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0062",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE romance de Graciliano Ramos acompanha Fabiano, sinha Vitória e a cachorra Baleia fugindo da seca.",
+   "resposta": "Vidas Secas.",
+   "explicacao": "Publicado em 1938, é um marco do regionalismo nordestino.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0063",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE poeta modernista escreveu \"No meio do caminho tinha uma pedra\".",
+   "resposta": "Carlos Drummond de Andrade.",
+   "explicacao": "O poema saiu em 1928 e causou escândalo pela repetição.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0064",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "\"Minha terra tem palmeiras onde canta o sabiá\" abre ESTE poema de Gonçalves Dias.",
+   "resposta": "Canção do Exílio.",
+   "explicacao": "Escrito em Portugal, em 1843, é símbolo do Romantismo brasileiro.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0065",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Em São Paulo, em 1922, ESTE evento lançou o Modernismo no Brasil.",
+   "resposta": "Semana de Arte Moderna.",
+   "explicacao": "Reuniu Mário e Oswald de Andrade, Anita Malfatti e Villa-Lobos no Theatro Municipal.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0066",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE \"herói sem nenhum caráter\" dá nome à rapsódia de Mário de Andrade.",
+   "resposta": "Macunaíma.",
+   "explicacao": "Publicado em 1928, mistura lendas indígenas, folclore e humor.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0067",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Macabéa, nordestina pobre no Rio de Janeiro, é a protagonista DESTE romance de Clarice Lispector.",
+   "resposta": "A Hora da Estrela.",
+   "explicacao": "Foi o último livro publicado em vida pela autora, em 1977.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0068",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O título deste romance indianista de José de Alencar é anagrama de \"América\".",
+   "resposta": "Iracema.",
+   "explicacao": "A \"virgem dos lábios de mel\" se une ao português Martim; o filho deles é Moacir.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0069",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Riobaldo e Diadorim são personagens DESTE romance de Guimarães Rosa.",
+   "resposta": "Grande Sertão: Veredas.",
+   "explicacao": "Publicado em 1956, é narrado como um longo monólogo de um ex-jagunço.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0070",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura brasileira",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE livro de Euclides da Cunha narra a guerra contra o arraial de Antônio Conselheiro.",
+   "resposta": "Os Sertões.",
+   "explicacao": "Trata da Guerra de Canudos, na Bahia (1896–1897).",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0071",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "\"Ser ou não ser, eis a questão\" é a fala mais famosa DESTA peça de Shakespeare.",
+   "resposta": "Hamlet.",
+   "explicacao": "O príncipe da Dinamarca busca vingar a morte do pai.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0072",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE cavaleiro de Miguel de Cervantes luta contra moinhos de vento pensando que são gigantes.",
+   "resposta": "Dom Quixote.",
+   "explicacao": "Seu fiel escudeiro é Sancho Pança.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0073",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "\"Só se vê bem com o coração; o essencial é invisível aos olhos\" está NESTE livro.",
+   "resposta": "O Pequeno Príncipe.",
+   "explicacao": "Escrito pelo aviador francês Antoine de Saint-Exupéry em 1943.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0074",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "O \"Grande Irmão\" que tudo vigia aparece NESTE romance de George Orwell.",
+   "resposta": "1984.",
+   "explicacao": "Inspirou o nome do reality show \"Big Brother\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0075",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Gregor Samsa acorda transformado em inseto NESTA novela de Franz Kafka.",
+   "resposta": "A Metamorfose.",
+   "explicacao": "Publicada em 1915, virou sinônimo de situação absurda (\"kafkiana\").",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0076",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Ulisses leva dez anos para voltar a Ítaca NESTE poema épico atribuído a Homero.",
+   "resposta": "Odisseia.",
+   "explicacao": "A \"Ilíada\", do mesmo autor, narra a Guerra de Troia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0077",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE romance de F. Scott Fitzgerald retrata as festas de um milionário misterioso na Nova York dos anos 1920.",
+   "resposta": "O Grande Gatsby.",
+   "explicacao": "Publicado em 1925, é um retrato do \"sonho americano\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0078",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O estudante Raskólnikov comete um assassinato em \"Crime e Castigo\", romance DESTE autor russo.",
+   "resposta": "Fiódor Dostoiévski.",
+   "explicacao": "Também escreveu \"Os Irmãos Karamázov\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0079",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Jean Valjean, condenado por roubar um pão, é o herói DESTE romance de Victor Hugo.",
+   "resposta": "Os Miseráveis.",
+   "explicacao": "Virou musical de enorme sucesso e filme em 2012.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0080",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Literatura mundial",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Inferno, Purgatório e Paraíso são as três partes DESTA obra de Dante Alighieri.",
+   "resposta": "A Divina Comédia.",
+   "explicacao": "O poeta romano Virgílio guia Dante pelo Inferno.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0081",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Em 22 de abril de 1500, a frota DESTE navegador português chegou ao Brasil.",
+   "resposta": "Pedro Álvares Cabral.",
+   "explicacao": "O primeiro relato é a carta de Pero Vaz de Caminha ao rei D. Manuel.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0082",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Em 13 de maio de 1888, ESTA lei aboliu a escravidão no Brasil.",
+   "resposta": "Lei Áurea.",
+   "explicacao": "Foi assinada pela Princesa Isabel; o Brasil foi o último país das Américas a abolir a escravidão.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0083",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE presidente inaugurou Brasília em 1960.",
+   "resposta": "Juscelino Kubitschek (JK).",
+   "explicacao": "Seu lema era \"50 anos em 5\"; o projeto é de Lúcio Costa e Oscar Niemeyer.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0084",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Enforcado em 1792, ESTE alferes é o mártir da Inconfidência Mineira.",
+   "resposta": "Tiradentes.",
+   "explicacao": "Joaquim José da Silva Xavier; o dia 21 de abril é feriado nacional.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0085",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Em 1889, ESTE marechal proclamou a República no Brasil.",
+   "resposta": "Deodoro da Fonseca.",
+   "explicacao": "Tornou-se o primeiro presidente do país.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0086",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE presidente criou a CLT e deixou a \"Carta-Testamento\" ao morrer em 1954.",
+   "resposta": "Getúlio Vargas.",
+   "explicacao": "Escreveu: \"Saio da vida para entrar na História\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0087",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Chamada de \"Constituição Cidadã\", ESTA é a Constituição atual do Brasil.",
+   "resposta": "Constituição de 1988.",
+   "explicacao": "Foi promulgada após o fim da ditadura militar, sob Ulysses Guimarães.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0088",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Em 1984, ESTE movimento levou milhões às ruas pedindo eleição direta para presidente.",
+   "resposta": "Diretas Já.",
+   "explicacao": "A emenda Dante de Oliveira foi rejeitada, mas o movimento acelerou o fim da ditadura.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0089",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Em 1904, a obrigatoriedade da vacina contra a varíola no Rio provocou ESTA revolta.",
+   "resposta": "Revolta da Vacina.",
+   "explicacao": "A campanha era liderada pelo sanitarista Oswaldo Cruz.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0090",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História do Brasil",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Brasil, Argentina e Uruguai formaram a Tríplice Aliança NESTA guerra, a maior da América do Sul.",
+   "resposta": "Guerra do Paraguai.",
+   "explicacao": "Durou de 1864 a 1870 e devastou o Paraguai de Solano López.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0091",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "A queda DESTE muro, em 1989, simbolizou o fim da Guerra Fria.",
+   "resposta": "Muro de Berlim.",
+   "explicacao": "A Alemanha foi reunificada no ano seguinte.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0092",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "A tomada da Bastilha, em 14 de julho de 1789, marcou o início DESTA revolução.",
+   "resposta": "Revolução Francesa.",
+   "explicacao": "Seu lema era \"Liberdade, Igualdade, Fraternidade\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0093",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE imperador francês foi derrotado definitivamente na Batalha de Waterloo, em 1815.",
+   "resposta": "Napoleão Bonaparte.",
+   "explicacao": "Morreu exilado na ilha de Santa Helena.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0094",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "A Segunda Guerra Mundial terminou NESTE ano.",
+   "resposta": "1945.",
+   "explicacao": "Após as bombas de Hiroshima e Nagasaki, o Japão se rendeu em setembro.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0095",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "O assassinato do arquiduque Francisco Ferdinando, em 1914, foi o estopim DESTA guerra.",
+   "resposta": "Primeira Guerra Mundial.",
+   "explicacao": "Ocorreu em Sarajevo; a guerra durou até 1918.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0096",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Em 1517, ESTE monge alemão publicou as 95 teses e iniciou a Reforma Protestante.",
+   "resposta": "Martinho Lutero.",
+   "explicacao": "Ele criticava a venda de indulgências pela Igreja.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0097",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "A Revolução Industrial começou NESTE país, no século XVIII.",
+   "resposta": "Inglaterra.",
+   "explicacao": "A máquina a vapor, aperfeiçoada por James Watt, foi seu símbolo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0098",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Em 1917, ESTA revolução levou os bolcheviques de Lênin ao poder.",
+   "resposta": "Revolução Russa.",
+   "explicacao": "Deu origem, em 1922, à União Soviética.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0099",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Assinada em 1215, ESTA carta inglesa limitou o poder do rei João Sem Terra.",
+   "resposta": "Magna Carta.",
+   "explicacao": "É considerada um marco do constitucionalismo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0100",
+   "tema": "Conhecimentos gerais",
+   "categoria": "História geral",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O regime de segregação racial chamado apartheid vigorou NESTE país até o início dos anos 1990.",
+   "resposta": "África do Sul.",
+   "explicacao": "Mandela ficou 27 anos preso e foi eleito presidente em 1994.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0101",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o ponto mais alto do Brasil, no Amazonas.",
+   "resposta": "Pico da Neblina.",
+   "explicacao": "Tem cerca de 2.995 metros, na fronteira com a Venezuela.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0102",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "O Brasil tem 26 estados e ESTA unidade federativa onde fica a capital.",
+   "resposta": "Distrito Federal.",
+   "explicacao": "Brasília é a capital desde 1960.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0103",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA é a maior planície alagável do mundo, em Mato Grosso e Mato Grosso do Sul.",
+   "resposta": "Pantanal.",
+   "explicacao": "É Patrimônio Natural da Humanidade pela Unesco.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0104",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE rio, o mais volumoso do mundo, deságua no Atlântico pelo norte do Brasil.",
+   "resposta": "Rio Amazonas.",
+   "explicacao": "Despeja cerca de 20% da água doce que chega aos oceanos.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0105",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "O Brasil faz fronteira com todos os países da América do Sul, exceto ESTES dois.",
+   "resposta": "Chile e Equador.",
+   "explicacao": "São dez países vizinhos ao todo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0106",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE bioma, uma savana no Planalto Central, é o segundo maior do Brasil.",
+   "resposta": "Cerrado.",
+   "explicacao": "É chamado de \"berço das águas\" por abrigar nascentes de grandes bacias.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0107",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE trópico corta a cidade de São Paulo.",
+   "resposta": "Trópico de Capricórnio.",
+   "explicacao": "O do Câncer fica no hemisfério norte.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0108",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE é o maior estado brasileiro em área.",
+   "resposta": "Amazonas.",
+   "explicacao": "Tem mais de 1,5 milhão de km², quase 20% do território nacional.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0109",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "\"Do Oiapoque ao Chuí\" cita os extremos norte e sul do Brasil; o Chuí fica NESTE estado.",
+   "resposta": "Rio Grande do Sul.",
+   "explicacao": "O Oiapoque fica no Amapá; tecnicamente, o extremo norte é o Monte Caburaí, em Roraima.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0110",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia do Brasil",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA é a maior ilha fluvial do mundo, no Tocantins.",
+   "resposta": "Ilha do Bananal.",
+   "explicacao": "É formada pelo Rio Araguaia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0111",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA é a montanha mais alta do mundo.",
+   "resposta": "Monte Everest.",
+   "explicacao": "Tem cerca de 8.849 metros, na fronteira entre Nepal e China.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0112",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o maior país do mundo em área.",
+   "resposta": "Rússia.",
+   "explicacao": "Ocupa partes da Europa e da Ásia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0113",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o maior oceano do planeta.",
+   "resposta": "Oceano Pacífico.",
+   "explicacao": "Sozinho, é maior que todas as terras emersas juntas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0114",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o menor país do mundo, encravado em Roma.",
+   "resposta": "Vaticano.",
+   "explicacao": "Tem menos de meio quilômetro quadrado.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0115",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA cidade, e não Sydney, é a capital da Austrália.",
+   "resposta": "Camberra.",
+   "explicacao": "Foi planejada como meio-termo entre Sydney e Melbourne.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0116",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA cidade, e não Toronto, é a capital do Canadá.",
+   "resposta": "Ottawa.",
+   "explicacao": "Fica na província de Ontário.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0117",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE é o maior deserto quente do mundo.",
+   "resposta": "Saara.",
+   "explicacao": "O maior deserto de todos, considerando os frios, é a Antártida.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0118",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE lago, entre Peru e Bolívia, é o lago navegável mais alto do mundo.",
+   "resposta": "Lago Titicaca.",
+   "explicacao": "Fica a cerca de 3.800 metros de altitude.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0119",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA linha imaginária passa por Greenwich e define o meridiano zero.",
+   "resposta": "Meridiano de Greenwich.",
+   "explicacao": "Fica em Londres e é a referência dos fusos horários.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0120",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Geografia mundial",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE país tem a maior população do mundo desde 2023.",
+   "resposta": "Índia.",
+   "explicacao": "Ultrapassou a China segundo estimativas da ONU.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0121",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA organela é chamada de \"usina de energia\" da célula.",
+   "resposta": "Mitocôndria.",
+   "explicacao": "Produz ATP pela respiração celular e tem DNA próprio, herdado da mãe.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0122",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE pigmento verde capta a luz na fotossíntese.",
+   "resposta": "Clorofila.",
+   "explicacao": "Fica nos cloroplastos das células vegetais.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0123",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o maior órgão do corpo humano.",
+   "resposta": "A pele.",
+   "explicacao": "Em um adulto, pesa alguns quilos e tem cerca de 2 m².",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0124",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE naturalista inglês propôs a teoria da evolução por seleção natural.",
+   "resposta": "Charles Darwin.",
+   "explicacao": "Publicou \"A Origem das Espécies\" em 1859, após a viagem no Beagle.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0125",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Com experimentos em ervilhas, ESTE monge é considerado o pai da genética.",
+   "resposta": "Gregor Mendel.",
+   "explicacao": "Suas leis só foram redescobertas em 1900.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0126",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "O ser humano tem ESTE número de cromossomos em cada célula do corpo.",
+   "resposta": "46 (23 pares).",
+   "explicacao": "Os gametas têm metade: 23.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0127",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE tipo sanguíneo é o doador universal de hemácias.",
+   "resposta": "O negativo.",
+   "explicacao": "O receptor universal é AB positivo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0128",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE cientista descobriu a penicilina em 1928, ao notar um fungo contaminando sua placa.",
+   "resposta": "Alexander Fleming.",
+   "explicacao": "O fungo era do gênero Penicillium.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0129",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA divisão celular forma os gametas, reduzindo o número de cromossomos pela metade.",
+   "resposta": "Meiose.",
+   "explicacao": "A mitose, ao contrário, mantém o número de cromossomos.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0130",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Biologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Watson e Crick descreveram em 1953 ESTA forma da molécula de DNA.",
+   "resposta": "Dupla hélice.",
+   "explicacao": "A imagem de difração de Rosalind Franklin foi decisiva.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0131",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Ag é o símbolo químico DESTE metal precioso.",
+   "resposta": "Prata.",
+   "explicacao": "Vem do latim \"argentum\", que também deu nome à Argentina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0132",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "H₂O é a fórmula DESTA substância.",
+   "resposta": "Água.",
+   "explicacao": "Dois átomos de hidrogênio e um de oxigênio.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0133",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "NaCl é a fórmula DESTE produto da cozinha.",
+   "resposta": "Sal de cozinha (cloreto de sódio).",
+   "explicacao": "Na é o símbolo do sódio, do latim \"natrium\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0134",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o valor de pH de uma solução neutra a 25 °C.",
+   "resposta": "7.",
+   "explicacao": "Abaixo de 7 é ácido; acima, básico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0135",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE cientista russo organizou a tabela periódica em 1869.",
+   "resposta": "Dmitri Mendeleev.",
+   "explicacao": "Deixou lacunas para elementos ainda não descobertos.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0136",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"Na natureza nada se cria, nada se perde, tudo se transforma\" é a lei DESTE químico francês.",
+   "resposta": "Antoine Lavoisier.",
+   "explicacao": "É a lei da conservação das massas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0137",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Hélio, neônio e argônio pertencem a ESTE grupo de elementos pouco reativos.",
+   "resposta": "Gases nobres.",
+   "explicacao": "Ficam na última coluna da tabela periódica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0138",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE é o elemento mais abundante do universo.",
+   "resposta": "Hidrogênio.",
+   "explicacao": "É o combustível das estrelas, como o Sol.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0139",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA cientista ganhou dois prêmios Nobel e descobriu o rádio e o polônio.",
+   "resposta": "Marie Curie.",
+   "explicacao": "Venceu em Física (1903) e Química (1911).",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0140",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Química",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O₃, que filtra a radiação ultravioleta na estratosfera, é ESTE gás.",
+   "resposta": "Ozônio.",
+   "explicacao": "Os CFCs foram banidos pelo Protocolo de Montreal para proteger a camada de ozônio.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0141",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Segundo a lenda, uma maçã inspirou ESTE cientista a formular a lei da gravitação universal.",
+   "resposta": "Isaac Newton.",
+   "explicacao": "Publicou os \"Principia\" em 1687.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0142",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "E = mc² é a equação mais famosa DESTE físico.",
+   "resposta": "Albert Einstein.",
+   "explicacao": "Mostra que massa e energia são equivalentes.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0143",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "O som não se propaga NESTE meio, onde não há matéria.",
+   "resposta": "Vácuo.",
+   "explicacao": "Por isso não há som no espaço.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0144",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "A unidade de força no Sistema Internacional leva o nome DESTE cientista.",
+   "resposta": "Newton.",
+   "explicacao": "1 N acelera 1 kg a 1 m/s².",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0145",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"Eureka!\" teria gritado ESTE grego ao descobrir o empuxo na banheira.",
+   "resposta": "Arquimedes.",
+   "explicacao": "Todo corpo mergulhado em um fluido recebe empuxo igual ao peso do fluido deslocado.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0146",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "A luz viaja a cerca de ESTA velocidade no vácuo.",
+   "resposta": "300 mil km/s.",
+   "explicacao": "A luz do Sol leva cerca de 8 minutos para chegar à Terra.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0147",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"A toda ação corresponde uma reação de mesma intensidade e sentido oposto\" é ESTA lei de Newton.",
+   "resposta": "Terceira lei (ação e reação).",
+   "explicacao": "A primeira é a da inércia e a segunda, F = m·a.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0148",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O zero desta escala de temperatura é o zero absoluto.",
+   "resposta": "Escala Kelvin.",
+   "explicacao": "O zero absoluto equivale a −273,15 °C.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0149",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O arco-íris resulta DESTE fenômeno, a separação da luz branca em cores.",
+   "resposta": "Dispersão (refração) da luz.",
+   "explicacao": "Newton demonstrou o efeito com um prisma.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "GER-0150",
+   "tema": "Conhecimentos gerais",
+   "categoria": "Física",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "V = R × I é a lei DESTE físico alemão.",
+   "resposta": "Georg Ohm.",
+   "explicacao": "Relaciona tensão, resistência e corrente elétrica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "conhecimentos-gerais"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0001",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "\"Asa Branca\", hino do sertão nordestino, é DESTE \"Rei do Baião\".",
+   "resposta": "Luiz Gonzaga.",
+   "explicacao": "Composta com Humberto Teixeira em 1947.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0002",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE cantor capixaba é chamado de \"Rei\" da música brasileira.",
+   "resposta": "Roberto Carlos.",
+   "explicacao": "Líder da Jovem Guarda nos anos 1960.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0003",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Com \"Envolver\", ESTA cantora carioca chegou ao topo global do Spotify em 2022.",
+   "resposta": "Anitta.",
+   "explicacao": "Foi a primeira artista brasileira solo a liderar o ranking global.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0004",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA \"rainha da sofrência\" morreu em um acidente aéreo em 2021.",
+   "resposta": "Marília Mendonça.",
+   "explicacao": "Esteve entre as cantoras mais ouvidas do Brasil nas plataformas digitais.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0005",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Caetano Veloso e Gilberto Gil lideraram ESTE movimento musical de 1968.",
+   "resposta": "Tropicália.",
+   "explicacao": "Misturou guitarra elétrica, rock e ritmos brasileiros.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0006",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA cantora, chamada de \"rainha do rock brasileiro\", morreu em 2023.",
+   "resposta": "Rita Lee.",
+   "explicacao": "Começou nos Mutantes e gravou \"Ovelha Negra\" e \"Lança Perfume\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0007",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Renato Russo foi o vocalista DESTA banda de Brasília.",
+   "resposta": "Legião Urbana.",
+   "explicacao": "Sucessos: \"Faroeste Caboclo\", \"Tempo Perdido\" e \"Pais e Filhos\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0008",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Em 1996, todos os integrantes DESTA banda humorística morreram em um acidente aéreo.",
+   "resposta": "Mamonas Assassinas.",
+   "explicacao": "O único disco vendeu milhões de cópias em poucos meses.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0009",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE cantor e compositor de \"A Banda\" e \"Construção\" recebeu o Prêmio Camões em 2019.",
+   "resposta": "Chico Buarque.",
+   "explicacao": "É o principal prêmio literário da língua portuguesa.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0010",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Música brasileira",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Com voz e violão, ESTE baiano gravou \"Chega de Saudade\" e é considerado o pai da bossa nova.",
+   "resposta": "João Gilberto.",
+   "explicacao": "O disco de 1959 consagrou a batida da bossa nova.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0011",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "\"Thriller\", o álbum mais vendido da história, é DESTE \"Rei do Pop\".",
+   "resposta": "Michael Jackson.",
+   "explicacao": "Lançado em 1982, vendeu dezenas de milhões de cópias.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0012",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "John, Paul, George e Ringo formavam ESTA banda.",
+   "resposta": "The Beatles.",
+   "explicacao": "Vieram de Liverpool, na Inglaterra.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0013",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE cantor americano é chamado de \"Rei do Rock\".",
+   "resposta": "Elvis Presley.",
+   "explicacao": "Morou em Graceland, em Memphis.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0014",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Freddie Mercury era o vocalista DESTA banda de \"Bohemian Rhapsody\".",
+   "resposta": "Queen.",
+   "explicacao": "O filme sobre a banda rendeu o Oscar de melhor ator a Rami Malek.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0015",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA cantora, de \"Like a Virgin\" e \"Vogue\", é chamada de \"Rainha do Pop\".",
+   "resposta": "Madonna.",
+   "explicacao": "Fez um show gratuito para 1,6 milhão de pessoas em Copacabana, em 2024.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0016",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"Shape of You\" e \"Perfect\" são sucessos DESTE cantor britânico.",
+   "resposta": "Ed Sheeran.",
+   "explicacao": "\"Shape of You\" foi por anos a música mais tocada do Spotify.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0017",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE cantor porto-riquenho fez o show do intervalo do Super Bowl de 2026.",
+   "resposta": "Bad Bunny.",
+   "explicacao": "O show foi apresentado em grande parte em espanhol.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0018",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA banda irlandesa, liderada por Bono, gravou \"With or Without You\".",
+   "resposta": "U2.",
+   "explicacao": "Formada em Dublin em 1976.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0019",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE rapper ganhou o Pulitzer de Música em 2018, o primeiro fora do jazz e da música erudita.",
+   "resposta": "Kendrick Lamar.",
+   "explicacao": "O prêmio foi pelo álbum \"DAMN.\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0020",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Pop e rock internacional",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "\"Smells Like Teen Spirit\" é o hino grunge DESTA banda de Kurt Cobain.",
+   "resposta": "Nirvana.",
+   "explicacao": "O álbum é \"Nevermind\", de 1991.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0021",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA turnê de Taylor Swift, de 2023 e 2024, é a de maior arrecadação da história.",
+   "resposta": "The Eras Tour.",
+   "explicacao": "Passou de 2 bilhões de dólares em 149 shows.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0022",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA cantora reuniu cerca de 2,1 milhões de pessoas em Copacabana em maio de 2025.",
+   "resposta": "Lady Gaga.",
+   "explicacao": "Foi o maior show da carreira dela, gratuito.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0023",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE festival estreou no Rio de Janeiro em 1985, com Queen e um coro de \"Love of My Life\".",
+   "resposta": "Rock in Rio.",
+   "explicacao": "Hoje também é realizado em Lisboa.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0024",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Chris Martin lidera ESTA banda britânica, cuja turnê \"Music of the Spheres\" foi recordista de público.",
+   "resposta": "Coldplay.",
+   "explicacao": "A turnê usou pulseiras de LED e pisos que geram energia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0025",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Em 1985, ESTE megashow beneficente aconteceu ao mesmo tempo em Londres e na Filadélfia.",
+   "resposta": "Live Aid.",
+   "explicacao": "Arrecadou fundos contra a fome na Etiópia; o Queen fez a apresentação mais lembrada.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0026",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE festival de 1969, em uma fazenda de Nova York, virou símbolo da contracultura.",
+   "resposta": "Woodstock.",
+   "explicacao": "Teve Jimi Hendrix, Janis Joplin e The Who.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0027",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Em 2024, Madonna encerrou ESTA turnê com um show gratuito em Copacabana.",
+   "resposta": "The Celebration Tour.",
+   "explicacao": "O público estimado foi de 1,6 milhão de pessoas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0028",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE é o principal evento esportivo dos EUA, famoso pelo show do intervalo.",
+   "resposta": "Super Bowl.",
+   "explicacao": "É a final da liga de futebol americano (NFL).",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0029",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE festival da Califórnia, no deserto, reúne famosos em abril.",
+   "resposta": "Coachella.",
+   "explicacao": "Em 2018, o show de Beyoncé ganhou o apelido de \"Beychella\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0030",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grandes turnês e shows",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Liderada por Mick Jagger, ESTA banda fez um show gratuito para mais de 1 milhão de pessoas em Copacabana, em 2006.",
+   "resposta": "The Rolling Stones.",
+   "explicacao": "O show fez parte da turnê \"A Bigger Bang\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0031",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE cineasta dirigiu \"Ainda Estou Aqui\", que deu ao Brasil seu primeiro Oscar, de melhor filme internacional, em 2025.",
+   "resposta": "Walter Salles.",
+   "explicacao": "Também dirigiu \"Central do Brasil\", indicado ao Oscar em 1999.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0032",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA atriz brasileira foi indicada ao Oscar de melhor atriz por \"Ainda Estou Aqui\".",
+   "resposta": "Fernanda Torres.",
+   "explicacao": "Antes, ganhou o Globo de Ouro de melhor atriz em filme de drama.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0033",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE filme de Christopher Nolan, sobre o pai da bomba atômica, ganhou o Oscar de melhor filme em 2024.",
+   "resposta": "Oppenheimer.",
+   "explicacao": "Levou 7 estatuetas, incluindo melhor ator para Cillian Murphy.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0034",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Em 2026, \"O Agente Secreto\", com ESTE ator brasileiro, teve 4 indicações ao Oscar.",
+   "resposta": "Wagner Moura.",
+   "explicacao": "Ele concorreu a melhor ator; o filme não venceu em nenhuma categoria.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0035",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE filme de Sean Baker, sobre uma dançarina de Nova York, foi o melhor filme do Oscar de 2025.",
+   "resposta": "Anora.",
+   "explicacao": "Mikey Madison ganhou o prêmio de melhor atriz.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0036",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE astro de \"Titanic\" estrela \"Uma Batalha Após a Outra\", melhor filme do Oscar de 2026.",
+   "resposta": "Leonardo DiCaprio.",
+   "explicacao": "Seu único Oscar de ator veio por \"O Regresso\", em 2016.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0037",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE ator ganhou o Oscar de 2026 por \"Pecadores\", superando Wagner Moura.",
+   "resposta": "Michael B. Jordan.",
+   "explicacao": "No filme de Ryan Coogler, interpreta dois irmãos gêmeos.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0038",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Com \"Pobres Criaturas\", ESTA atriz ganhou seu segundo Oscar de melhor atriz, em 2024.",
+   "resposta": "Emma Stone.",
+   "explicacao": "O primeiro tinha sido por \"La La Land\", em 2017.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0039",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA atriz irlandesa ganhou o Oscar de melhor atriz em 2026 por \"Hamnet\".",
+   "resposta": "Jessie Buckley.",
+   "explicacao": "O filme imagina a família de Shakespeare após a morte do filho.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0040",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Oscar",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Adrien Brody ganhou seu segundo Oscar de melhor ator em 2025 por ESTE filme.",
+   "resposta": "O Brutalista.",
+   "explicacao": "O primeiro foi por \"O Pianista\", em 2003.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0041",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE álbum de Bad Bunny foi o primeiro em espanhol a ganhar o Grammy de álbum do ano, em 2026.",
+   "resposta": "Debí Tirar Más Fotos.",
+   "explicacao": "O cantor porto-riquenho também fez o show do intervalo do Super Bowl naquele ano.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0042",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Com \"Midnights\", em 2024, ESTA cantora se tornou a primeira a ganhar 4 vezes o Grammy de álbum do ano.",
+   "resposta": "Taylor Swift.",
+   "explicacao": "Os anteriores foram \"Fearless\", \"1989\" e \"Folklore\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0043",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Em 2025, \"Cowboy Carter\" deu a ESTA cantora seu primeiro Grammy de álbum do ano.",
+   "resposta": "Beyoncé.",
+   "explicacao": "É a artista com mais Grammys da história.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0044",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA faixa de Kendrick Lamar, da rixa com Drake, ganhou gravação e canção do ano no Grammy de 2025.",
+   "resposta": "Not Like Us.",
+   "explicacao": "Também fechou o show do intervalo do Super Bowl de 2025.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0045",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA cantora de \"Good Luck, Babe!\" foi eleita artista revelação no Grammy de 2025.",
+   "resposta": "Chappell Roan.",
+   "explicacao": "No discurso, cobrou das gravadoras plano de saúde para artistas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0046",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"Flowers\", de ESTA cantora, foi a gravação do ano no Grammy de 2024.",
+   "resposta": "Miley Cyrus.",
+   "explicacao": "Foi o primeiro Grammy da carreira dela.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0047",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"What Was I Made For?\", da trilha de \"Barbie\", deu a ESTA cantora o Grammy de canção do ano de 2024.",
+   "resposta": "Billie Eilish.",
+   "explicacao": "A música também ganhou o Oscar de canção original.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0048",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE é o equivalente latino do Grammy, onde brasileiros também concorrem.",
+   "resposta": "Grammy Latino.",
+   "explicacao": "Tem categorias próprias para música em português.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0049",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE é o nome do troféu do Grammy, em forma de antigo toca-discos.",
+   "resposta": "Gramofone.",
+   "explicacao": "O nome \"Grammy\" vem justamente de \"gramophone\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0050",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Grammy",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Em 1965, o disco \"Getz/Gilberto\", com João Gilberto, ganhou ESTE Grammy principal, feito inédito para um disco de jazz.",
+   "resposta": "Álbum do ano.",
+   "explicacao": "O disco trazia \"The Girl from Ipanema\", versão de \"Garota de Ipanema\" cantada por Astrud Gilberto.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0051",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Ross, Rachel, Monica, Chandler, Joey e Phoebe são os amigos DESTA série americana.",
+   "resposta": "Friends.",
+   "explicacao": "Exibida de 1994 a 2004, se passa em Nova York.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0052",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE filme de 2023, de Greta Gerwig, foi a maior bilheteria do ano, com Margot Robbie.",
+   "resposta": "Barbie.",
+   "explicacao": "Ryan Gosling viveu o Ken.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0053",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA novela brasileira de 2012 tinha a vilã Carminha e o bordão \"Oi, oi, oi\".",
+   "resposta": "Avenida Brasil.",
+   "explicacao": "Foi vendida para mais de 100 países.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0054",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "\"Que a Força esteja com você\" é a frase-símbolo DESTA saga.",
+   "resposta": "Star Wars.",
+   "explicacao": "Criada por George Lucas em 1977.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0055",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Walter White, professor de química que vira traficante, é o protagonista DESTA série.",
+   "resposta": "Breaking Bad.",
+   "explicacao": "Ganhou o derivado \"Better Call Saul\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0056",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE filme brasileiro de 2002, de Fernando Meirelles, retrata o crime em uma favela do Rio.",
+   "resposta": "Cidade de Deus.",
+   "explicacao": "Recebeu 4 indicações ao Oscar, inclusive de direção.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0057",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA série sul-coreana da Netflix, de 2021, mostra jogos infantis mortais por dinheiro.",
+   "resposta": "Round 6 (Squid Game).",
+   "explicacao": "Está entre as séries mais vistas da história da Netflix.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0058",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "\"Vingadores: Ultimato\" foi o clímax DESTA saga do universo cinematográfico da Marvel, em torno das joias de Thanos.",
+   "resposta": "Saga do Infinito.",
+   "explicacao": "Foi, por um tempo, a maior bilheteria da história.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0059",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE filme sul-coreano foi o primeiro em língua não inglesa a ganhar o Oscar de melhor filme, em 2020.",
+   "resposta": "Parasita.",
+   "explicacao": "Dirigido por Bong Joon-ho.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0060",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Cinema e séries",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE filme de James Cameron é a maior bilheteria da história do cinema.",
+   "resposta": "Avatar.",
+   "explicacao": "Lançado em 2009, superou \"Titanic\", do mesmo diretor.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0061",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE jogador é o único tricampeão mundial como atleta, em 1958, 1962 e 1970.",
+   "resposta": "Pelé.",
+   "explicacao": "Edson Arantes do Nascimento morreu em 2022.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0062",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Em 2023, ESTE jogador superou Pelé e virou o maior artilheiro da seleção brasileira.",
+   "resposta": "Neymar.",
+   "explicacao": "Passou dos 77 gols de Pelé em jogos oficiais.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0063",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "A seleção brasileira tem ESTE número de títulos mundiais.",
+   "resposta": "Cinco.",
+   "explicacao": "1958, 1962, 1970, 1994 e 2002.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0064",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA jogadora foi eleita seis vezes a melhor do mundo pela FIFA.",
+   "resposta": "Marta.",
+   "explicacao": "É a maior artilheira da história das Copas do Mundo, somando homens e mulheres.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0065",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Chamado de \"a alegria do povo\", ESTE ponta de pernas tortas brilhou nas Copas de 1958 e 1962.",
+   "resposta": "Garrincha.",
+   "explicacao": "Jogou a maior parte da carreira no Botafogo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0066",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE técnico italiano assumiu a seleção brasileira em 2025.",
+   "resposta": "Carlo Ancelotti.",
+   "explicacao": "Antes, venceu a Liga dos Campeões várias vezes pelo Real Madrid e pelo Milan.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0067",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE atacante do Real Madrid foi eleito o melhor do mundo pela FIFA em 2024.",
+   "resposta": "Vinícius Júnior.",
+   "explicacao": "Revelado pelo Flamengo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0068",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE \"Galinho de Quintino\" foi o maior ídolo do Flamengo campeão mundial de 1981.",
+   "resposta": "Zico.",
+   "explicacao": "Na final, o Flamengo venceu o Liverpool por 3 a 0.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0069",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE meia do Milan, eleito em 2007, é o último brasileiro a ganhar a Bola de Ouro.",
+   "resposta": "Kaká.",
+   "explicacao": "Revelado pelo São Paulo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0070",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Futebol brasileiro",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE estádio do Rio foi construído para a Copa de 1950.",
+   "resposta": "Maracanã.",
+   "explicacao": "Seu nome oficial é Estádio Jornalista Mário Filho.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0071",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Na semifinal da Copa de 2014, o Brasil perdeu para ESTE país por 7 a 1.",
+   "resposta": "Alemanha.",
+   "explicacao": "A Alemanha foi campeã daquela Copa.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0072",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Messi ergueu a taça pela Argentina NESTA Copa, em 2022.",
+   "resposta": "Copa do Catar.",
+   "explicacao": "A final contra a França terminou 3 a 3 e foi decidida nos pênaltis.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0073",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE \"Fenômeno\" foi artilheiro do penta, em 2002, com 8 gols.",
+   "resposta": "Ronaldo.",
+   "explicacao": "Marcou os dois gols da final contra a Alemanha.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0074",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "A Copa de 2026 é sediada por ESTES três países.",
+   "resposta": "Estados Unidos, Canadá e México.",
+   "explicacao": "É a primeira Copa com 48 seleções.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0075",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Na final da Copa de 1950, no Maracanã, o Brasil perdeu para ESTE país.",
+   "resposta": "Uruguai.",
+   "explicacao": "A derrota ficou conhecida como \"Maracanazo\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0076",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Em 1986, Maradona marcou contra a Inglaterra o gol que ficou conhecido com ESTE nome.",
+   "resposta": "Mão de Deus.",
+   "explicacao": "No mesmo jogo, fez o \"gol do século\", driblando meio time.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0077",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Na final da Copa de 2006, ESTE craque francês foi expulso por uma cabeçada em Materazzi.",
+   "resposta": "Zinedine Zidane.",
+   "explicacao": "A Itália venceu nos pênaltis.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0078",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Na Copa de 1994, ESTE atacante brasileiro foi eleito o melhor jogador do torneio.",
+   "resposta": "Romário.",
+   "explicacao": "O Brasil venceu a Itália nos pênaltis, após 0 a 0.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0079",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE atacante francês fez três gols na final da Copa de 2022 e ainda assim perdeu.",
+   "resposta": "Kylian Mbappé.",
+   "explicacao": "Foi o segundo hat-trick da história em finais de Copa.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "POP-0080",
+   "tema": "Cultura pop e esporte",
+   "categoria": "Copas do Mundo",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE alemão é o maior artilheiro da história das Copas, com 16 gols.",
+   "resposta": "Miroslav Klose.",
+   "explicacao": "Superou Ronaldo justamente no 7 a 1, em 2014.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (conhecimentos gerais); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "cultura-pop"
+   ],
+   "origemId": null
   }
  ]
 }
