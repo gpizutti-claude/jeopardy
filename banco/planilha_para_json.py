@@ -8,7 +8,19 @@ CORRIGIR -> mantém "rascunho" (aplique a correção nas próprias células ante
 import json, sys, datetime
 from openpyxl import load_workbook
 
-ws = load_workbook(sys.argv[1], data_only=True)["BANCO"]
+wb = load_workbook(sys.argv[1], data_only=True)
+ws = wb["BANCO"]
+# as abas PROVAS_SBR e GERAIS_NOVAS também têm REVISÃO; nelas, a pista, a resposta
+# e a explicação podem ser corrigidas direto, e valem sobre a aba BANCO
+EXTRA = {}
+for nome in ("PROVAS_SBR", "GERAIS_NOVAS"):
+    if nome not in wb.sheetnames:
+        continue
+    linhas = list(wb[nome].iter_rows(values_only=True))
+    c = {n: i for i, n in enumerate(linhas[0])}
+    for l in linhas[1:]:
+        if l[c["ID"]]:
+            EXTRA[l[c["ID"]]] = {k: l[c[k]] for k in ("REVISÃO", "PISTA", "RESPOSTA", "EXPLICAÇÃO") if k in c}
 # a planilha não tem coluna de tags: preserva as tags do JSON atual, pelo ID
 try:
     TAGS = {q["id"]: q.get("tags") or [] for q in json.load(open("banco/questoes.json", encoding="utf-8"))["questoes"]}
@@ -18,11 +30,12 @@ cab = [c.value for c in ws[1]]
 col = {n: i for i, n in enumerate(cab)}
 qs = []
 for linha in ws.iter_rows(min_row=2, values_only=True):
-    g = lambda n: linha[col[n]]
+    ex = EXTRA.get(linha[col["ID"]], {})
+    g = lambda n: ex[n] if n in ex and n != "REVISÃO" and ex[n] else linha[col[n]]
     if not g("ID") or not g("PISTA"):
         continue
     status = (g("STATUS") or "rascunho").strip()
-    rev = (g("REVISÃO") or "").strip().upper()
+    rev = (linha[col["REVISÃO"]] or ex.get("REVISÃO") or "").strip().upper()
     if rev == "OK": status = "revisada"
     elif rev == "DESCARTAR": status = "descartada"
     qs.append({
