@@ -15553,6 +15553,24 @@
    "final": false,
    "tags": [],
    "origemId": null
+  },
+  {
+   "id": "SJO-0078",
+   "tema": "Síndrome de Sjögren",
+   "categoria": "Critérios classificatórios",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Nos critérios ACR/EULAR 2016, o Ocular Staining Score pontua quando é maior ou igual a ESTE valor.",
+   "resposta": "5.",
+   "explicacao": "Vale 1 ponto, assim como o escore de van Bijsterveld maior ou igual a 4.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Nova pista elaborada por Claude; revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [],
+   "origemId": null
   }
  ]
 }

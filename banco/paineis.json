@@ -1,0 +1,1488 @@
+{
+ "versao": 1,
+ "atualizadoEm": "2026-11-28",
+ "paineis": [
+  {
+   "id": "PRONTO-01",
+   "titulo": "Reumatologia geral I",
+   "descricao": "Grandes doenças e laboratório, no estilo do painel Rheumatology Secrets.",
+   "temas": [
+    "Reumatologia"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Exame físico e síndromes regionais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0260",
+       "REU-0412",
+       "REU-0416",
+       "REU-0080",
+       "REU-0167"
+      ]
+     },
+     {
+      "nome": "Laboratório e líquido sinovial",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0031",
+       "REU-0496",
+       "REU-0498",
+       "REU-0248",
+       "REU-0172"
+      ]
+     },
+     {
+      "nome": "Lúpus e SAF",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0034",
+       "REU-0170",
+       "REU-0334",
+       "REU-0124",
+       "REU-0330"
+      ]
+     },
+     {
+      "nome": "Infecções e articulações",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0425",
+       "REU-0418",
+       "REU-0281",
+       "REU-0282",
+       "REU-0183"
+      ]
+     },
+     {
+      "nome": "Gota e cristais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0185",
+       "REU-0112",
+       "REU-0186",
+       "REU-0393",
+       "REU-0187"
+      ]
+     },
+     {
+      "nome": "Farmacologia e segurança",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0426",
+       "REU-0437",
+       "REU-0432",
+       "REU-0104",
+       "REU-0193"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Imunologia e genética",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0059",
+       "REU-0147",
+       "REU-0444",
+       "REU-0441",
+       "REU-0447"
+      ]
+     },
+     {
+      "nome": "Neurologia na reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0199",
+       "REU-0137",
+       "REU-0484",
+       "REU-0252",
+       "REU-0486"
+      ]
+     },
+     {
+      "nome": "Esclerose sistêmica e IgG4",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0225",
+       "REU-0249",
+       "REU-0226",
+       "REU-0010",
+       "REU-0207"
+      ]
+     },
+     {
+      "nome": "Vasculites",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0360",
+       "REU-0367",
+       "REU-0368",
+       "REU-0375",
+       "REU-0119"
+      ]
+     },
+     {
+      "nome": "Espondiloartrites",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0053",
+       "REU-0052",
+       "REU-0387",
+       "REU-0019",
+       "REU-0025"
+      ]
+     },
+     {
+      "nome": "Osso e metabolismo",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0401",
+       "REU-0036",
+       "REU-0403",
+       "REU-0222",
+       "REU-0407"
+      ]
+     }
+    ]
+   ],
+   "final": "REU-0298"
+  },
+  {
+   "id": "PRONTO-02",
+   "titulo": "Reumatologia geral II",
+   "descricao": "Outra combinação de categorias da reumatologia, com sinais clínicos e imagem.",
+   "temas": [
+    "Reumatologia"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Autoanticorpos",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0002",
+       "REU-0244",
+       "REU-0308",
+       "REU-0005",
+       "REU-0173"
+      ]
+     },
+     {
+      "nome": "Artrite reumatoide",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0315",
+       "REU-0126",
+       "REU-0322",
+       "REU-0094",
+       "REU-0273"
+      ]
+     },
+     {
+      "nome": "Pele e mucosas",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0049",
+       "REU-0165",
+       "REU-0459",
+       "REU-0460",
+       "REU-0457"
+      ]
+     },
+     {
+      "nome": "Olhos e reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0464",
+       "REU-0011",
+       "REU-0462",
+       "REU-0151",
+       "REU-0015"
+      ]
+     },
+     {
+      "nome": "Siglas e números",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0270",
+       "REU-0471",
+       "REU-0271",
+       "REU-0029",
+       "REU-0272"
+      ]
+     },
+     {
+      "nome": "Miopatias inflamatórias",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0354",
+       "REU-0352",
+       "REU-0138",
+       "REU-0139",
+       "REU-0084"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Qual é o diagnóstico? (imagem)",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0501",
+       "REU-0503",
+       "REU-0299",
+       "REU-0508",
+       "REU-0297"
+      ]
+     },
+     {
+      "nome": "Dor, osteoartrite e fibromialgia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0290",
+       "REU-0481",
+       "REU-0155",
+       "REU-0479",
+       "REU-0293"
+      ]
+     },
+     {
+      "nome": "Doenças sistêmicas e de depósito",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0494",
+       "REU-0493",
+       "REU-0491",
+       "REU-0203",
+       "REU-0105"
+      ]
+     },
+     {
+      "nome": "Gestação e reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0042",
+       "REU-0043",
+       "REU-0428",
+       "REU-0469",
+       "REU-0163"
+      ]
+     },
+     {
+      "nome": "Reumatologia pediátrica",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0452",
+       "REU-0448",
+       "REU-0073",
+       "REU-0258",
+       "REU-0182"
+      ]
+     },
+     {
+      "nome": "Lúpus e SAF",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0335",
+       "REU-0174",
+       "REU-0128",
+       "REU-0089",
+       "REU-0177"
+      ]
+     }
+    ]
+   ],
+   "final": "REU-0373"
+  },
+  {
+   "id": "PRONTO-03",
+   "titulo": "Reumatologia geral III",
+   "descricao": "Mistura das categorias mais clínicas, sem repetir pistas dos painéis I e II sempre que possível.",
+   "temas": [
+    "Reumatologia"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Vasculites",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0362",
+       "REU-0363",
+       "REU-0118",
+       "REU-0120",
+       "REU-0211"
+      ]
+     },
+     {
+      "nome": "Espondiloartrites",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0275",
+       "REU-0382",
+       "REU-0166",
+       "REU-0144",
+       "REU-0384"
+      ]
+     },
+     {
+      "nome": "Gota e cristais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0038",
+       "REU-0389",
+       "REU-0392",
+       "REU-0397",
+       "REU-0188"
+      ]
+     },
+     {
+      "nome": "Autoanticorpos",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0300",
+       "REU-0304",
+       "REU-0003",
+       "REU-0004",
+       "REU-0312"
+      ]
+     },
+     {
+      "nome": "Exame físico e síndromes regionais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0409",
+       "REU-0411",
+       "REU-0078",
+       "REU-0168",
+       "REU-0415"
+      ]
+     },
+     {
+      "nome": "Farmacologia e segurança",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0438",
+       "REU-0434",
+       "REU-0430",
+       "REU-0103",
+       "REU-0268"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Artrite reumatoide",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0321",
+       "REU-0317",
+       "REU-0319",
+       "REU-0129",
+       "REU-0273"
+      ]
+     },
+     {
+      "nome": "Esclerose sistêmica e IgG4",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0224",
+       "REU-0136",
+       "REU-0276",
+       "REU-0350",
+       "REU-0345"
+      ]
+     },
+     {
+      "nome": "Miopatias inflamatórias",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0353",
+       "REU-0357",
+       "REU-0359",
+       "REU-0085",
+       "REU-0313"
+      ]
+     },
+     {
+      "nome": "Osso e metabolismo",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0219",
+       "REU-0132",
+       "REU-0220",
+       "REU-0221",
+       "REU-0134"
+      ]
+     },
+     {
+      "nome": "Infecções e articulações",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0179",
+       "REU-0421",
+       "REU-0420",
+       "REU-0277",
+       "REU-0130"
+      ]
+     },
+     {
+      "nome": "Imunologia e genética",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0445",
+       "REU-0060",
+       "REU-0236",
+       "REU-0237",
+       "REU-0242"
+      ]
+     }
+    ]
+   ],
+   "final": "REU-0488"
+  },
+  {
+   "id": "PRONTO-04",
+   "titulo": "Síndrome de Sjögren",
+   "descricao": "Painel temático de Sjögren, com categorias embaralhadas e as pistas novas do banco.",
+   "temas": [
+    "Síndrome de Sjögren"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Exame físico e sintomas",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0005",
+       "SJO-0006",
+       "SJO-0007",
+       "SJO-0008",
+       "SJO-0009"
+      ]
+     },
+     {
+      "nome": "Testes e corantes",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0010",
+       "SJO-0011",
+       "SJO-0012",
+       "SJO-0014",
+       "SJO-0013"
+      ]
+     },
+     {
+      "nome": "Autoanticorpos e laboratório",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0067",
+       "SJO-0015",
+       "SJO-0017",
+       "SJO-0018",
+       "SJO-0070"
+      ]
+     },
+     {
+      "nome": "Critérios classificatórios",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0003",
+       "SJO-0020",
+       "SJO-0078",
+       "SJO-0065",
+       "SJO-0024"
+      ]
+     },
+     {
+      "nome": "Diagnósticos diferenciais",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0025",
+       "SJO-0026",
+       "SJO-0027",
+       "SJO-0029",
+       "SJO-0028"
+      ]
+     },
+     {
+      "nome": "Anatomia e histopatologia",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0030",
+       "SJO-0031",
+       "SJO-0032",
+       "SJO-0034",
+       "SJO-0033"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Fisiopatologia",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0035",
+       "SJO-0036",
+       "SJO-0037",
+       "SJO-0039",
+       "SJO-0038"
+      ]
+     },
+     {
+      "nome": "Manifestações extraglandulares",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0075",
+       "SJO-0041",
+       "SJO-0042",
+       "SJO-0043",
+       "SJO-0044"
+      ]
+     },
+     {
+      "nome": "Risco de linfoma",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0046",
+       "SJO-0045",
+       "SJO-0047",
+       "SJO-0001",
+       "SJO-0048"
+      ]
+     },
+     {
+      "nome": "Tratamento (EULAR e ACR)",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0051",
+       "SJO-0002",
+       "SJO-0004",
+       "SJO-0053",
+       "SJO-0076"
+      ]
+     },
+     {
+      "nome": "Ensaios clínicos",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0055",
+       "SJO-0056",
+       "SJO-0057",
+       "SJO-0058",
+       "SJO-0059"
+      ]
+     },
+     {
+      "nome": "Índices de atividade",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0060",
+       "SJO-0061",
+       "SJO-0074",
+       "SJO-0064",
+       "SJO-0063"
+      ]
+     }
+    ]
+   ],
+   "final": "SJO-0049"
+  },
+  {
+   "id": "PRONTO-05",
+   "titulo": "Pediatria e provas de título",
+   "descricao": "Painel 1 de pediatria e reumatologia pediátrica; painel 2 de reumatologia das provas.",
+   "temas": [
+    "Pediatria",
+    "Reumatologia"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Anatomia e crescimento infantil",
+      "tema": "Pediatria",
+      "pistas": [
+       "PED-0002",
+       "PED-0001",
+       "PED-0003",
+       "PED-0004",
+       "PED-0005"
+      ]
+     },
+     {
+      "nome": "Clínica pediátrica",
+      "tema": "Pediatria",
+      "pistas": [
+       "PED-0016",
+       "PED-0007",
+       "PED-0017",
+       "PED-0009",
+       "PED-0010"
+      ]
+     },
+     {
+      "nome": "Ortopedia pediátrica",
+      "tema": "Pediatria",
+      "pistas": [
+       "PED-0020",
+       "PED-0018",
+       "PED-0013",
+       "PED-0014",
+       "PED-0015"
+      ]
+     },
+     {
+      "nome": "Reumatologia pediátrica",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0061",
+       "REU-0071",
+       "REU-0063",
+       "REU-0070",
+       "REU-0075"
+      ]
+     },
+     {
+      "nome": "Exame físico e síndromes regionais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0413",
+       "REU-0106",
+       "REU-0417",
+       "REU-0110",
+       "REU-0109"
+      ]
+     },
+     {
+      "nome": "Pele e mucosas",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0048",
+       "REU-0461",
+       "REU-0456",
+       "REU-0457",
+       "REU-0460"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Lúpus e SAF",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0285",
+       "REU-0328",
+       "REU-0336",
+       "REU-0233",
+       "REU-0178"
+      ]
+     },
+     {
+      "nome": "Artrite reumatoide",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0318",
+       "REU-0316",
+       "REU-0092",
+       "REU-0094",
+       "REU-0298"
+      ]
+     },
+     {
+      "nome": "Espondiloartrites",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0379",
+       "REU-0274",
+       "REU-0388",
+       "REU-0099",
+       "REU-0217"
+      ]
+     },
+     {
+      "nome": "Miopatias inflamatórias",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0033",
+       "REU-0358",
+       "REU-0310",
+       "REU-0309",
+       "REU-0356"
+      ]
+     },
+     {
+      "nome": "Gota e cristais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0398",
+       "REU-0396",
+       "REU-0390",
+       "REU-0020",
+       "REU-0115"
+      ]
+     },
+     {
+      "nome": "Vasculites",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0055",
+       "REU-0209",
+       "REU-0366",
+       "REU-0376",
+       "REU-0212"
+      ]
+     }
+    ]
+   ],
+   "final": "REU-0223"
+  },
+  {
+   "id": "PRONTO-06",
+   "titulo": "Reumatologia com Sjögren",
+   "descricao": "Reumatologia geral com duas colunas de Sjögren em cada painel.",
+   "temas": [
+    "Reumatologia",
+    "Síndrome de Sjögren"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Autoanticorpos",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0305",
+       "REU-0301",
+       "REU-0302",
+       "REU-0173",
+       "REU-0312"
+      ]
+     },
+     {
+      "nome": "Siglas e números",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0021",
+       "REU-0269",
+       "REU-0028",
+       "REU-0475",
+       "REU-0030"
+      ]
+     },
+     {
+      "nome": "Olhos e reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0012",
+       "REU-0011",
+       "REU-0466",
+       "REU-0014",
+       "REU-0463"
+      ]
+     },
+     {
+      "nome": "Gestação e reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0045",
+       "REU-0467",
+       "REU-0339",
+       "REU-0469",
+       "REU-0163"
+      ]
+     },
+     {
+      "nome": "Testes e corantes",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0072",
+       "SJO-0068",
+       "SJO-0012",
+       "SJO-0013",
+       "SJO-0014"
+      ]
+     },
+     {
+      "nome": "Exame físico e sintomas",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0006",
+       "SJO-0005",
+       "SJO-0007",
+       "SJO-0008",
+       "SJO-0009"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Neurologia na reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0485",
+       "REU-0200",
+       "REU-0201",
+       "REU-0202",
+       "REU-0093"
+      ]
+     },
+     {
+      "nome": "Doenças sistêmicas e de depósito",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0492",
+       "REU-0494",
+       "REU-0196",
+       "REU-0161",
+       "REU-0198"
+      ]
+     },
+     {
+      "nome": "Dor, osteoartrite e fibromialgia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0477",
+       "REU-0289",
+       "REU-0023",
+       "REU-0483",
+       "REU-0292"
+      ]
+     },
+     {
+      "nome": "Laboratório e líquido sinovial",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0035",
+       "REU-0032",
+       "REU-0171",
+       "REU-0248",
+       "REU-0172"
+      ]
+     },
+     {
+      "nome": "Risco de linfoma",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0073",
+       "SJO-0045",
+       "SJO-0047",
+       "SJO-0049",
+       "SJO-0001"
+      ]
+     },
+     {
+      "nome": "Manifestações extraglandulares",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0040",
+       "SJO-0041",
+       "SJO-0042",
+       "SJO-0044",
+       "SJO-0043"
+      ]
+     }
+    ]
+   ],
+   "final": "REU-0393"
+  },
+  {
+   "id": "PRONTO-07",
+   "titulo": "Básico e divertido",
+   "descricao": "Pistas mais fáceis de reumatologia e medicina, boas para residentes do primeiro ano e para o aquecimento.",
+   "temas": [
+    "Medicina geral",
+    "Pediatria",
+    "Reumatologia"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Siglas e números",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0027",
+       "REU-0470",
+       "REU-0472",
+       "REU-0476",
+       "REU-0029"
+      ]
+     },
+     {
+      "nome": "Pele e mucosas",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0458",
+       "REU-0046",
+       "REU-0459",
+       "REU-0460",
+       "REU-0457"
+      ]
+     },
+     {
+      "nome": "Olhos e reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0012",
+       "REU-0464",
+       "REU-0465",
+       "REU-0015",
+       "REU-0014"
+      ]
+     },
+     {
+      "nome": "Gestação e reumatologia",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0468",
+       "REU-0044",
+       "REU-0428",
+       "REU-0163",
+       "REU-0469"
+      ]
+     },
+     {
+      "nome": "Laboratório e líquido sinovial",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0245",
+       "REU-0169",
+       "REU-0495",
+       "REU-0248",
+       "REU-0172"
+      ]
+     },
+     {
+      "nome": "Clínica pediátrica",
+      "tema": "Pediatria",
+      "pistas": [
+       "PED-0025",
+       "PED-0006",
+       "PED-0021",
+       "PED-0022",
+       "PED-0010"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Qual é o diagnóstico? (imagem)",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0502",
+       "REU-0499",
+       "REU-0507",
+       "REU-0509",
+       "REU-0511"
+      ]
+     },
+     {
+      "nome": "Exame físico e síndromes regionais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0410",
+       "REU-0107",
+       "REU-0108",
+       "REU-0079",
+       "REU-0009"
+      ]
+     },
+     {
+      "nome": "Gota e cristais",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0017",
+       "REU-0040",
+       "REU-0113",
+       "REU-0162",
+       "REU-0391"
+      ]
+     },
+     {
+      "nome": "Sinal de quem?",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0051",
+       "MED-0052",
+       "MED-0053",
+       "MED-0055",
+       "MED-0054"
+      ]
+     },
+     {
+      "nome": "Olho clínico",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0006",
+       "MED-0007",
+       "MED-0008",
+       "MED-0010",
+       "MED-0009"
+      ]
+     },
+     {
+      "nome": "Cardápio clínico",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0046",
+       "MED-0047",
+       "MED-0048",
+       "MED-0050",
+       "MED-0049"
+      ]
+     }
+    ]
+   ],
+   "final": "REU-0241"
+  },
+  {
+   "id": "PRONTO-08",
+   "titulo": "História e cultura",
+   "descricao": "História da medicina e da reumatologia misturada com conhecimentos gerais.",
+   "temas": [
+    "Conhecimentos gerais",
+    "História da medicina"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Nos anais da medicina",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0001",
+       "HIS-0002",
+       "HIS-0003",
+       "HIS-0005",
+       "HIS-0004"
+      ]
+     },
+     {
+      "nome": "De onde veio esse nome",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0011",
+       "HIS-0012",
+       "HIS-0013",
+       "HIS-0015",
+       "HIS-0014"
+      ]
+     },
+     {
+      "nome": "Pinceladas de dor",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0016",
+       "HIS-0017",
+       "HIS-0018",
+       "HIS-0019",
+       "HIS-0020"
+      ]
+     },
+     {
+      "nome": "Terra à vista",
+      "tema": "Conhecimentos gerais",
+      "pistas": [
+       "GER-0002",
+       "GER-0001",
+       "GER-0003",
+       "GER-0005",
+       "GER-0004"
+      ]
+     },
+     {
+      "nome": "Passado a limpo",
+      "tema": "Conhecimentos gerais",
+      "pistas": [
+       "GER-0007",
+       "GER-0006",
+       "GER-0008",
+       "GER-0010",
+       "GER-0009"
+      ]
+     },
+     {
+      "nome": "Na tela grande",
+      "tema": "Conhecimentos gerais",
+      "pistas": [
+       "GER-0012",
+       "GER-0011",
+       "GER-0013",
+       "GER-0015",
+       "GER-0014"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Obra do acaso",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0037",
+       "HIS-0036",
+       "HIS-0038",
+       "HIS-0039",
+       "HIS-0040"
+      ]
+     },
+     {
+      "nome": "Fala, Nobel",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0041",
+       "HIS-0042",
+       "HIS-0043",
+       "HIS-0045",
+       "HIS-0044"
+      ]
+     },
+     {
+      "nome": "Doença dos reis",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0052",
+       "HIS-0051",
+       "HIS-0053",
+       "HIS-0055",
+       "HIS-0054"
+      ]
+     },
+     {
+      "nome": "Quem conta um conto",
+      "tema": "Conhecimentos gerais",
+      "pistas": [
+       "GER-0036",
+       "GER-0037",
+       "GER-0038",
+       "GER-0039",
+       "GER-0040"
+      ]
+     },
+     {
+      "nome": "Arte maior",
+      "tema": "Conhecimentos gerais",
+      "pistas": [
+       "GER-0051",
+       "GER-0052",
+       "GER-0053",
+       "GER-0055",
+       "GER-0054"
+      ]
+     },
+     {
+      "nome": "Falando grego",
+      "tema": "Conhecimentos gerais",
+      "pistas": [
+       "GER-0041",
+       "GER-0042",
+       "GER-0043",
+       "GER-0045",
+       "GER-0044"
+      ]
+     }
+    ]
+   ],
+   "final": "HIS-0010"
+  },
+  {
+   "id": "PRONTO-09",
+   "titulo": "Criativo e clínica",
+   "descricao": "Categorias criativas de medicina geral com metodologia e clínica.",
+   "temas": [
+    "Clínica e metodologia",
+    "Medicina geral"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Pulga atrás da orelha",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0001",
+       "MED-0002",
+       "MED-0003",
+       "MED-0004",
+       "MED-0005"
+      ]
+     },
+     {
+      "nome": "Malhação",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0012",
+       "MED-0011",
+       "MED-0013",
+       "MED-0015",
+       "MED-0014"
+      ]
+     },
+     {
+      "nome": "Tabela periódica",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0021",
+       "MED-0022",
+       "MED-0023",
+       "MED-0024",
+       "MED-0025"
+      ]
+     },
+     {
+      "nome": "Epidemiologia",
+      "tema": "Clínica e metodologia",
+      "pistas": [
+       "CLI-0002",
+       "CLI-0001",
+       "CLI-0003",
+       "CLI-0004",
+       "CLI-0005"
+      ]
+     },
+     {
+      "nome": "Doenças infecciosas",
+      "tema": "Clínica e metodologia",
+      "pistas": [
+       "CLI-0011",
+       "CLI-0012",
+       "CLI-0013",
+       "CLI-0014",
+       "CLI-0015"
+      ]
+     },
+     {
+      "nome": "Síndromes",
+      "tema": "Clínica e metodologia",
+      "pistas": [
+       "CLI-0026",
+       "CLI-0027",
+       "CLI-0028",
+       "CLI-0030",
+       "CLI-0029"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Sobrenome de remédio",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0032",
+       "MED-0031",
+       "MED-0033",
+       "MED-0035",
+       "MED-0034"
+      ]
+     },
+     {
+      "nome": "Pipoca e diagnóstico",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0037",
+       "MED-0036",
+       "MED-0038",
+       "MED-0040",
+       "MED-0039"
+      ]
+     },
+     {
+      "nome": "Aperto no nervo",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0057",
+       "MED-0056",
+       "MED-0058",
+       "MED-0059",
+       "MED-0060"
+      ]
+     },
+     {
+      "nome": "Estatística",
+      "tema": "Clínica e metodologia",
+      "pistas": [
+       "CLI-0006",
+       "CLI-0007",
+       "CLI-0008",
+       "CLI-0009",
+       "CLI-0010"
+      ]
+     },
+     {
+      "nome": "Metodologia científica",
+      "tema": "Clínica e metodologia",
+      "pistas": [
+       "CLI-0036",
+       "CLI-0037",
+       "CLI-0038",
+       "CLI-0039",
+       "CLI-0040"
+      ]
+     },
+     {
+      "nome": "Medidas de desfecho",
+      "tema": "Clínica e metodologia",
+      "pistas": [
+       "CLI-0032",
+       "CLI-0031",
+       "CLI-0033",
+       "CLI-0034",
+       "CLI-0035"
+      ]
+     }
+    ]
+   ],
+   "final": "MED-0061"
+  },
+  {
+   "id": "PRONTO-10",
+   "titulo": "Grande mistura",
+   "descricao": "Uma coluna de cada mundo: reumatologia, Sjögren, pediatria, história, cultura geral e medicina geral.",
+   "temas": [
+    "Clínica e metodologia",
+    "Conhecimentos gerais",
+    "História da medicina",
+    "Medicina geral",
+    "Pediatria",
+    "Reumatologia",
+    "Síndrome de Sjögren"
+   ],
+   "rodadas": [
+    [
+     {
+      "nome": "Artrite reumatoide",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0090",
+       "REU-0006",
+       "REU-0320",
+       "REU-0129",
+       "REU-0273"
+      ]
+     },
+     {
+      "nome": "Vasculites",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0365",
+       "REU-0116",
+       "REU-0364",
+       "REU-0152",
+       "REU-0212"
+      ]
+     },
+     {
+      "nome": "Fisiopatologia",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0036",
+       "SJO-0035",
+       "SJO-0077",
+       "SJO-0039",
+       "SJO-0038"
+      ]
+     },
+     {
+      "nome": "Ortopedia pediátrica",
+      "tema": "Pediatria",
+      "pistas": [
+       "PED-0011",
+       "PED-0012",
+       "PED-0019",
+       "PED-0015",
+       "PED-0014"
+      ]
+     },
+     {
+      "nome": "Era uma vez um remédio",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0021",
+       "HIS-0022",
+       "HIS-0023",
+       "HIS-0025",
+       "HIS-0024"
+      ]
+     },
+     {
+      "nome": "Ciência sem ficção",
+      "tema": "Conhecimentos gerais",
+      "pistas": [
+       "GER-0022",
+       "GER-0021",
+       "GER-0023",
+       "GER-0025",
+       "GER-0024"
+      ]
+     }
+    ],
+    [
+     {
+      "nome": "Lúpus e SAF",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0175",
+       "REU-0057",
+       "REU-0337",
+       "REU-0232",
+       "REU-0253"
+      ]
+     },
+     {
+      "nome": "Qual é o diagnóstico? (imagem)",
+      "tema": "Reumatologia",
+      "pistas": [
+       "REU-0295",
+       "REU-0500",
+       "REU-0505",
+       "REU-0296",
+       "REU-0512"
+      ]
+     },
+     {
+      "nome": "Tratamento (EULAR e ACR)",
+      "tema": "Síndrome de Sjögren",
+      "pistas": [
+       "SJO-0050",
+       "SJO-0002",
+       "SJO-0069",
+       "SJO-0071",
+       "SJO-0054"
+      ]
+     },
+     {
+      "nome": "Quem descobriu a pólvora",
+      "tema": "História da medicina",
+      "pistas": [
+       "HIS-0007",
+       "HIS-0006",
+       "HIS-0008",
+       "HIS-0009",
+       "HIS-0010"
+      ]
+     },
+     {
+      "nome": "Letra por letra",
+      "tema": "Medicina geral",
+      "pistas": [
+       "MED-0041",
+       "MED-0042",
+       "MED-0043",
+       "MED-0045",
+       "MED-0044"
+      ]
+     },
+     {
+      "nome": "Anatomia e histologia",
+      "tema": "Clínica e metodologia",
+      "pistas": [
+       "CLI-0017",
+       "CLI-0016",
+       "CLI-0018",
+       "CLI-0019",
+       "CLI-0020"
+      ]
+     }
+    ]
+   ],
+   "final": "CLI-0041"
+  }
+ ]
+}
