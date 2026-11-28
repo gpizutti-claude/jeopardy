@@ -65,8 +65,9 @@
   function gerarJogo(banco, op = {}) {
     const rnd = op.aleatorio || Math.random;
     const temas = op.temas && op.temas.length ? new Set(op.temas) : null;
+    const subcats = op.categorias && op.categorias.length ? new Set(op.categorias) : null;
     const usados = new Set(op.evitarIds || []);
-    let base = banco.filter(q => (!temas || temas.has(q.tema)) && (op.imagens !== false || !q.imagem) && (!op.somenteRevisadas || q.status === "revisada"));
+    let base = banco.filter(q => (!temas || temas.has(q.tema)) && (!subcats || subcats.has(q.categoria)) && (op.imagens !== false || !q.imagem) && (!op.somenteRevisadas || q.status === "revisada"));
     const semUsados = base.filter(q => !usados.has(q.id));
     const avisos = [];
     const nRodadas = op.rodadas === 1 || op.duplo === false ? 1 : 2;
@@ -98,7 +99,7 @@
         }
       }
       if (escolhidas.length < 6) {
-        if (r === 1) throw new Error(`O banco filtrado tem só ${escolhidas.length} categorias com 5 pistas; são necessárias 6. Inclua mais temas.`);
+        if (r === 1) throw new Error(`O banco filtrado tem só ${escolhidas.length} categorias com 5 pistas; são necessárias 6. Marque mais grupos ou subcategorias.`);
         avisos.push("Não há categorias suficientes para a rodada 2; o jogo terá só uma rodada.");
         break;
       }
@@ -126,7 +127,8 @@
       for (const p of c.pistas) marcar(resp, { resposta: p.resposta ?? p[1], id: p.id, origemId: p.origemId });
     }
     const base = banco.filter(q => !cats.has(q.categoria) && !usada(resp, q) && !q.imagem && (!op.somenteRevisadas || q.status === "revisada"));
-    const noTema = temas ? base.filter(q => temas.has(q.tema)) : base;
+    const subcats = op.categorias && op.categorias.length ? new Set(op.categorias) : null;
+    const noTema = base.filter(q => (!temas || temas.has(q.tema)) && (!subcats || subcats.has(q.categoria)));
     const camadas = [
       noTema.filter(q => q.final && !usados.has(q.id)),
       noTema.filter(q => q.dificuldade !== "facil" && !usados.has(q.id)),
