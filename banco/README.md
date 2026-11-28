@@ -2,7 +2,7 @@
 
 `questoes.json` é o banco lido pelo menu inicial do jogo. Cada questão tem `id`, `tema`, `categoria`, `dificuldade` (`facil`, `media`, `dificil`), `valor` (do painel original, opcional), `pista`, `resposta`, `explicacao`, `imagem`, `creditoImagem`, `fonte`, `tipo` (`original`, `invertida`, `variacao`), `status` (`revisada`, `rascunho`, `descartada`), `final`, `tags` e `origemId` (questão da qual a variação ou inversão derivou).
 
-Temas: Reumatologia, Síndrome de Sjögren, Pediatria, História da medicina, Conhecimentos gerais, Cultura pop e esporte, Medicina geral e Clínica e metodologia.
+Grandes grupos (campo `tema`): Reumatologia, Medicina geral e Conhecimentos gerais. As categorias são as subcategorias de cada grupo, e o menu do painel sorteado permite ligar e desligar cada uma (opção `categorias` de `gerarJogo`). Os nomes de categoria não se repetem entre grupos.
 
 A revisão médica é feita na planilha `Banco_Completo_Jeopardy_REVISAO.xlsx` (pasta do projeto). Depois de revisada, `planilha_para_json.py` regenera este arquivo.
 
@@ -21,3 +21,14 @@ Desde 28/11/2026, o banco inclui 322 pistas elaboradas a partir das provas de t�
 Desde 28/11/2026, há 170 pistas novas de conhecimentos gerais, em rascunho até a revisão. São 90 no tema Conhecimentos gerais (Literatura brasileira, Literatura mundial, História do Brasil, História geral, Geografia do Brasil, Geografia mundial, Biologia, Química e Física), com a tag `conhecimentos-gerais`, e 80 no tema novo Cultura pop e esporte (Música brasileira, Pop e rock internacional, Grandes turnês e shows, Oscar, Grammy, Cinema e séries, Futebol brasileiro e Copas do Mundo), com a tag `cultura-pop` e IDs `POP-`. Cada categoria tem 10 pistas (4 fáceis, 3 médias e 3 difíceis).
 
 Na planilha de revisão, as abas PROVAS_SBR e GERAIS_NOVAS também aceitam a coluna REVISÃO e correções na pista, na resposta e na explicação; `planilha_para_json.py` aplica essas abas sobre a aba BANCO.
+
+## Medicina geral e recategorização (28/11/2026)
+
+Entraram 159 pistas de medicina geral, com a tag `medicina-geral`, por disciplina da faculdade: Fisiologia, Farmacologia geral, Cardiologia, Pneumologia, Gastroenterologia e fígado, Nefrologia, Endocrinologia, Neurologia, Hematologia, Ginecologia e obstetrícia, Cirurgia e trauma, Emergência e UTI, Psiquiatria, Dermatologia, Semiologia e Saúde pública e SUS, além de reforços em Anatomia e histologia e Doenças infecciosas.
+
+O banco foi reorganizado em 3 grupos, sem mudar nenhum ID:
+- Reumatologia: a antiga Reumatologia; Sjögren, com subcategorias "Sjögren: ..."; as categorias criativas de conteúdo reumatológico (Olho clínico, Malhação, Sobrenome de remédio, Letra por letra, Cardápio clínico, Na ponta do lápis, Sinal de quem?, Aperto no nervo); Síndromes e Medidas de desfecho.
+- Medicina geral: as disciplinas novas; o restante da antiga Medicina geral; Clínica e metodologia; História da medicina; Pediatria.
+- Conhecimentos gerais: a antiga Conhecimentos gerais e Cultura pop e esporte.
+
+Por isso os prefixos dos IDs (REU, SJO, MED, CLI, HIS, PED, GER, POP) indicam a origem da pista, não o grupo atual.

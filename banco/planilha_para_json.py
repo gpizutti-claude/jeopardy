@@ -13,7 +13,7 @@ ws = wb["BANCO"]
 # as abas PROVAS_SBR e GERAIS_NOVAS também têm REVISÃO; nelas, a pista, a resposta
 # e a explicação podem ser corrigidas direto, e valem sobre a aba BANCO
 EXTRA = {}
-for nome in ("PROVAS_SBR", "GERAIS_NOVAS"):
+for nome in ("PROVAS_SBR", "GERAIS_NOVAS", "MEDICINA_NOVAS"):
     if nome not in wb.sheetnames:
         continue
     linhas = list(wb[nome].iter_rows(values_only=True))

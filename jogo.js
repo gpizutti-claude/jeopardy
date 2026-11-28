@@ -78,7 +78,9 @@ function mostrarTela(id) { document.querySelectorAll(".tela").forEach(t => t.cla
 // MENU
 // =====================================================================
 let banco = [], prontos = [], painelExcel = null, equipesMenu = null;
-const menu = { modo: "sortear", formato: "unico", final: true, temas: null, pronto: null };
+const menu = { modo: "sortear", formato: "unico", final: true, temas: null, fora: new Set(), pronto: null };
+// Subcategorias escolhidas: todas as dos grandes grupos marcados, menos as desmarcadas (menu.fora).
+const categoriasEscolhidas = () => [...new Set(banco.filter(q => menu.temas?.has(q.tema) && !menu.fora.has(q.categoria)).map(q => q.categoria))];
 
 function abrirMenu() {
   mostrarTela("menu");
@@ -157,7 +159,7 @@ function usarBanco(json, nome) {
   banco = Banco.prepararBanco(json);
   const r = Banco.resumo(banco), temas = Object.keys(r).sort((a, b) => a.localeCompare(b, "pt"));
   const img = banco.filter(q => q.imagem).length;
-  $("#bancoStatus").textContent = `${banco.length} pistas em ${temas.length} temas${img ? `, ${img} com imagem` : ""} (${nome}). Escolha os temas:`;
+  $("#bancoStatus").textContent = `${banco.length} pistas em ${temas.length} grupos${img ? `, ${img} com imagem` : ""} (${nome}). Escolha os grupos e, se quiser, as subcategorias:`;
   menu.temas = new Set(temas.filter(t => /reumato|sj[oö]gren/i.test(t)));
   if (!menu.temas.size) menu.temas = new Set(temas);
   const d = $("#temas"); d.innerHTML = "";
@@ -170,18 +172,45 @@ function usarBanco(json, nome) {
     d.appendChild(b);
   });
   d.appendChild(todos);
-  function marcar() { d.querySelectorAll("[data-tema]").forEach(b => b.classList.toggle("ativo", menu.temas.has(b.dataset.tema))); atualizarViabilidade(); publicarHost(); }
+  function marcar() { d.querySelectorAll("[data-tema]").forEach(b => b.classList.toggle("ativo", menu.temas.has(b.dataset.tema))); desenharSubcategorias(); atualizarViabilidade(); publicarHost(); }
+  menu.fora = new Set();
   marcar();
+}
+// Lista as subcategorias de cada grande grupo marcado; um toque liga ou desliga cada uma.
+function desenharSubcategorias() {
+  const d = $("#subcats"); if (!d) return;
+  const abertos = new Set([...d.querySelectorAll("details[open]")].map(x => x.dataset.tema));
+  d.innerHTML = "";
+  const temas = [...menu.temas].sort((a, b) => a.localeCompare(b, "pt"));
+  for (const t of temas) {
+    const cont = {}; banco.filter(q => q.tema === t).forEach(q => cont[q.categoria] = (cont[q.categoria] || 0) + 1);
+    const cats = Object.keys(cont).sort((a, b) => a.localeCompare(b, "pt"));
+    const det = document.createElement("details"); det.className = "subgrupo"; det.dataset.tema = t; det.open = abertos.has(t);
+    const resumoTxt = () => { const n = cats.filter(c => !menu.fora.has(c)).length; return `Subcategorias de ${t}: ${n === cats.length ? "todas" : `${n} de ${cats.length}`}`; };
+    const sum = document.createElement("summary"); sum.textContent = resumoTxt(); det.appendChild(sum);
+    const p = document.createElement("div"); p.className = "pilulas mini";
+    const atualizar = () => { p.querySelectorAll("[data-cat]").forEach(b => b.classList.toggle("ativo", !menu.fora.has(b.dataset.cat))); sum.textContent = resumoTxt(); atualizarViabilidade(); publicarHost(); };
+    cats.forEach(c => {
+      const b = document.createElement("button"); b.className = "pilula"; b.dataset.cat = c;
+      b.innerHTML = `${esc(c)}<small>${cont[c]}</small>`;
+      b.onclick = () => { menu.fora.has(c) ? menu.fora.delete(c) : menu.fora.add(c); atualizar(); };
+      p.appendChild(b);
+    });
+    const todas = document.createElement("button"); todas.className = "pilula todos"; todas.textContent = "Todas / nenhuma";
+    todas.onclick = () => { const tudo = cats.every(c => !menu.fora.has(c)); cats.forEach(c => tudo ? menu.fora.add(c) : menu.fora.delete(c)); atualizar(); };
+    p.appendChild(todas); det.appendChild(p); d.appendChild(det);
+    atualizar();
+  }
 }
 function atualizarViabilidade() {
   const v = $("#viabilidade"); if (!v) return;
   if (menu.modo !== "sortear" || !banco.length) { v.textContent = ""; return; }
-  const sel = banco.filter(q => menu.temas.has(q.tema) && (!$("#opRevisadas").checked || q.status === "revisada"));
+  const sel = banco.filter(q => menu.temas.has(q.tema) && !menu.fora.has(q.categoria) && (!$("#opRevisadas").checked || q.status === "revisada"));
   const cont = {}; sel.forEach(q => cont[q.categoria] = (cont[q.categoria] || 0) + 1);
   const n = Object.values(cont).filter(x => x >= 5).length, precisa = menu.formato === "duplo" ? 12 : 6;
-  v.textContent = !menu.temas.size ? "Escolha pelo menos um tema."
+  v.textContent = !menu.temas.size ? "Escolha pelo menos um grupo."
     : n >= precisa ? `${n} categorias disponíveis: dá para sortear ${menu.formato === "duplo" ? "o painel duplo" : "o painel"} sem repetir nenhuma.`
-    : `Só ${n} categorias nesses temas; ${menu.formato === "duplo" ? "o painel duplo" : "o painel"} precisa de ${precisa}. Junte mais temas.`;
+    : `Só ${n} subcategorias com pistas suficientes; ${menu.formato === "duplo" ? "o painel duplo" : "o painel"} precisa de ${precisa}. Marque mais grupos ou subcategorias.`;
 }
 $("#opRevisadas").onchange = atualizarViabilidade;
 
@@ -231,9 +260,10 @@ function comecar(modo) {
       painel = Banco.montarPronto(banco, prontos[menu.pronto], op);
     } else {
       if (!banco.length) return aviso("O banco de questões não está disponível. Use um Excel ou o painel de exemplo.");
-      if (!menu.temas.size) return aviso("Escolha pelo menos um tema.");
-      const temas = [...menu.temas];
-      painel = Banco.gerarJogo(banco, { ...op, temas, titulo: temas.length === 1 ? temas[0] : "Painel sorteado" });
+      if (!menu.temas.size) return aviso("Escolha pelo menos um grupo.");
+      const temas = [...menu.temas], categorias = categoriasEscolhidas();
+      if (!categorias.length) return aviso("Escolha pelo menos uma subcategoria.");
+      painel = Banco.gerarJogo(banco, { ...op, temas, categorias, titulo: temas.length === 1 ? temas[0] : "Painel sorteado" });
     }
   } catch (e) { return aviso(e.message); }
   // pergunta final: sorteada do banco (ou a do arquivo, se não houver banco); removida se desligada

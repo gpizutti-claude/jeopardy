@@ -1204,7 +1204,7 @@
   },
   {
    "id": "PED-0001",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e crescimento infantil",
    "dificuldade": "facil",
    "valor": 100,
@@ -1222,7 +1222,7 @@
   },
   {
    "id": "PED-0002",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e crescimento infantil",
    "dificuldade": "facil",
    "valor": 200,
@@ -1240,7 +1240,7 @@
   },
   {
    "id": "PED-0003",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e crescimento infantil",
    "dificuldade": "media",
    "valor": 300,
@@ -1258,7 +1258,7 @@
   },
   {
    "id": "PED-0004",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e crescimento infantil",
    "dificuldade": "dificil",
    "valor": 400,
@@ -1276,7 +1276,7 @@
   },
   {
    "id": "PED-0005",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e crescimento infantil",
    "dificuldade": "dificil",
    "valor": 500,
@@ -1294,7 +1294,7 @@
   },
   {
    "id": "PED-0006",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "facil",
    "valor": 100,
@@ -1312,7 +1312,7 @@
   },
   {
    "id": "PED-0007",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "facil",
    "valor": 200,
@@ -1330,7 +1330,7 @@
   },
   {
    "id": "PED-0008",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "media",
    "valor": 300,
@@ -1348,7 +1348,7 @@
   },
   {
    "id": "PED-0009",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "dificil",
    "valor": 400,
@@ -1366,7 +1366,7 @@
   },
   {
    "id": "PED-0010",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "dificil",
    "valor": 500,
@@ -1384,7 +1384,7 @@
   },
   {
    "id": "PED-0011",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "facil",
    "valor": 100,
@@ -1402,7 +1402,7 @@
   },
   {
    "id": "PED-0012",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "facil",
    "valor": 200,
@@ -1420,7 +1420,7 @@
   },
   {
    "id": "PED-0013",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "media",
    "valor": 300,
@@ -1438,7 +1438,7 @@
   },
   {
    "id": "PED-0014",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "dificil",
    "valor": 400,
@@ -1456,7 +1456,7 @@
   },
   {
    "id": "PED-0015",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "dificil",
    "valor": 500,
@@ -2034,8 +2034,8 @@
   },
   {
    "id": "SJO-0001",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Risco de linfoma",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Risco de linfoma",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Na síndrome de Sjögren, parotidomegalia, púrpura e complemento baixo elevam o risco DESTA neoplasia.",
@@ -3214,8 +3214,8 @@
   },
   {
    "id": "SJO-0002",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Para a neuropatia dolorosa de fibras finas do Sjögren, o EULAR recomenda iniciar com ESTE anticonvulsivante.",
@@ -3234,8 +3234,8 @@
   },
   {
    "id": "SJO-0003",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "Nos critérios ACR/EULAR de 2016 para Sjögren, pontua o fluxo salivar não estimulado menor ou igual a ESTE valor.",
@@ -3254,8 +3254,8 @@
   },
   {
    "id": "SJO-0004",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "media",
    "valor": 600,
    "pista": "No Sjögren, ESTE agonista muscarínico é indicado para disfunção salivar leve refratária ou moderada.",
@@ -3532,8 +3532,8 @@
   },
   {
    "id": "SJO-0005",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Exame físico e sintomas",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Exame físico e sintomas",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "Precisar beber água para conseguir engolir um biscoito seco é a queixa típica DESTE sintoma.",
@@ -3550,8 +3550,8 @@
   },
   {
    "id": "SJO-0006",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Exame físico e sintomas",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Exame físico e sintomas",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Aumento bilateral e recorrente DESTAS glândulas salivares, situadas à frente das orelhas, é achado clássico do Sjögren.",
@@ -3568,8 +3568,8 @@
   },
   {
    "id": "SJO-0007",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Exame físico e sintomas",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Exame físico e sintomas",
    "dificuldade": "media",
    "valor": 300,
    "pista": "Ao exame da boca, a língua seca, lisa, avermelhada e fissurada do Sjögren resulta da atrofia DESTAS estruturas.",
@@ -3586,8 +3586,8 @@
   },
   {
    "id": "SJO-0008",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Exame físico e sintomas",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Exame físico e sintomas",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "Cáries no colo dos dentes, junto à gengiva, em local pouco usual, sugerem hipossalivação e recebem ESTE nome.",
@@ -3604,8 +3604,8 @@
   },
   {
    "id": "SJO-0009",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Exame físico e sintomas",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Exame físico e sintomas",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Fissuras dolorosas nos cantos da boca de paciente com Sjögren costumam ser causadas por ESTE fungo.",
@@ -3622,8 +3622,8 @@
   },
   {
    "id": "SJO-0010",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Testes e corantes",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Testes e corantes",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "Uma tira de papel-filtro colocada na pálpebra inferior por cinco minutos mede a produção de lágrima NESTE teste.",
@@ -3640,8 +3640,8 @@
   },
   {
    "id": "SJO-0011",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Testes e corantes",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Testes e corantes",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE corante amarelo-esverdeado, examinado sob luz azul-cobalto, cora as lesões do epitélio da córnea.",
@@ -3658,8 +3658,8 @@
   },
   {
    "id": "SJO-0012",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Testes e corantes",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Testes e corantes",
    "dificuldade": "media",
    "valor": 300,
    "pista": "ESTE corante verde cora as células desvitalizadas da conjuntiva e é mais bem tolerado que o rosa bengala.",
@@ -3676,8 +3676,8 @@
   },
   {
    "id": "SJO-0013",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Testes e corantes",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Testes e corantes",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "ESTE escore ocular do grupo SICCA, que soma fluoresceína na córnea e lissamina verde na conjuntiva, pontua nos critérios de 2016 quando maior ou igual a 5.",
@@ -3694,8 +3694,8 @@
   },
   {
    "id": "SJO-0014",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Testes e corantes",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Testes e corantes",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "O escore de van Bijsterveld, que pontua nos critérios de 2016 quando maior ou igual a 4, usa ESTE corante róseo e irritante.",
@@ -3712,8 +3712,8 @@
   },
   {
    "id": "SJO-0015",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Autoanticorpos e laboratório",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Autoanticorpos e laboratório",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "ESTE é o único autoanticorpo que pontua nos critérios classificatórios ACR/EULAR 2016 para Sjögren.",
@@ -3730,8 +3730,8 @@
   },
   {
    "id": "SJO-0016",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Autoanticorpos e laboratório",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Autoanticorpos e laboratório",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Na eletroforese de proteínas do Sjögren, é comum o aumento policlonal DESTA fração.",
@@ -3748,8 +3748,8 @@
   },
   {
    "id": "SJO-0017",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Autoanticorpos e laboratório",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Autoanticorpos e laboratório",
    "dificuldade": "media",
    "valor": 300,
    "pista": "ESTE autoanticorpo costuma acompanhar o anti-Ro, mas, isolado, deixou de pontuar nos critérios de 2016.",
@@ -3766,8 +3766,8 @@
   },
   {
    "id": "SJO-0018",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Autoanticorpos e laboratório",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Autoanticorpos e laboratório",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "No Sjögren, fator reumatoide elevado, consumo de complemento e vasculite cutânea sugerem a presença DESTAS proteínas que precipitam no frio.",
@@ -3784,8 +3784,8 @@
   },
   {
    "id": "SJO-0019",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Autoanticorpos e laboratório",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Autoanticorpos e laboratório",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "O consumo DESTA fração do complemento, típico da crioglobulinemia, é um dos principais marcadores de risco de linfoma no Sjögren.",
@@ -3802,8 +3802,8 @@
   },
   {
    "id": "SJO-0020",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "Nos critérios ACR/EULAR 2016, a doença é classificada como Sjögren com soma de pelo menos ESTE número de pontos.",
@@ -3820,8 +3820,8 @@
   },
   {
    "id": "SJO-0021",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Nos critérios de 2016, a biópsia de glândula salivar labial pontua com focus score maior ou igual a ESTE valor.",
@@ -3838,8 +3838,8 @@
   },
   {
    "id": "SJO-0022",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "media",
    "valor": 300,
    "pista": "Para entrar nos critérios de 2016, o paciente precisa ter sintomas de secura ou suspeita de doença por pelo menos um domínio DESTE índice de atividade sistêmica.",
@@ -3856,8 +3856,8 @@
   },
   {
    "id": "SJO-0023",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "As perguntas sobre olho seco diário por mais de três meses, sensação de areia nos olhos e uso de lágrima artificial mais de três vezes ao dia vêm DESTES critérios de 2002.",
@@ -3874,8 +3874,8 @@
   },
   {
    "id": "SJO-0024",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Radioterapia de cabeça e pescoço, hepatite C ativa, AIDS, sarcoidose, amiloidose, doença do enxerto contra o hospedeiro e a doença relacionada a ESTA imunoglobulina excluem a classificação.",
@@ -3892,8 +3892,8 @@
   },
   {
    "id": "SJO-0025",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Diagnósticos diferenciais",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Diagnósticos diferenciais",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "A amitriptilina e outros tricíclicos causam boca e olhos secos por bloquear ESTES receptores.",
@@ -3910,8 +3910,8 @@
   },
   {
    "id": "SJO-0026",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Diagnósticos diferenciais",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Diagnósticos diferenciais",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTA infecção viral crônica causa sialadenite e crioglobulinemia e é critério de exclusão para Sjögren.",
@@ -3928,8 +3928,8 @@
   },
   {
    "id": "SJO-0027",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Diagnósticos diferenciais",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Diagnósticos diferenciais",
    "dificuldade": "media",
    "valor": 300,
    "pista": "Homem idoso com aumento de parótidas e submandibulares há anos e fibrose retroperitoneal sugere ESTA doença.",
@@ -3946,8 +3946,8 @@
   },
   {
    "id": "SJO-0028",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Diagnósticos diferenciais",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Diagnósticos diferenciais",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "Aumento de parótidas com infiltração por linfócitos CD8 em paciente com HIV recebe ESTA sigla.",
@@ -3964,8 +3964,8 @@
   },
   {
    "id": "SJO-0029",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Diagnósticos diferenciais",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Diagnósticos diferenciais",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Febre, uveíte, aumento de parótidas e paralisia facial na sarcoidose definem ESTA síndrome epônima.",
@@ -3982,8 +3982,8 @@
   },
   {
    "id": "SJO-0030",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Anatomia e histopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Anatomia e histopatologia",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "O ducto da parótida, que se abre na mucosa da bochecha junto ao segundo molar superior, leva ESTE epônimo.",
@@ -4000,8 +4000,8 @@
   },
   {
    "id": "SJO-0031",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Anatomia e histopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Anatomia e histopatologia",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE nervo craniano atravessa a parótida e pode ser lesado na biópsia ou na cirurgia dessa glândula.",
@@ -4018,8 +4018,8 @@
   },
   {
    "id": "SJO-0032",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Anatomia e histopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Anatomia e histopatologia",
    "dificuldade": "media",
    "valor": 300,
    "pista": "A biópsia para Sjögren é feita nas glândulas salivares menores DESTA região da boca.",
@@ -4036,8 +4036,8 @@
   },
   {
    "id": "SJO-0033",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Anatomia e histopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Anatomia e histopatologia",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "Na sialadenite linfocítica focal, cada agregado de pelo menos 50 linfócitos junto a ácinos normais recebe ESTE nome.",
@@ -4054,8 +4054,8 @@
   },
   {
    "id": "SJO-0034",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Anatomia e histopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Anatomia e histopatologia",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Ductos salivares infiltrados por linfócitos B, com proliferação do epitélio ductal, formam ESTA lesão, precursora do linfoma MALT.",
@@ -4072,8 +4072,8 @@
   },
   {
    "id": "SJO-0035",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Fisiopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Fisiopatologia",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "O Sjögren é cerca de nove a dez vezes mais comum NESTE sexo.",
@@ -4090,8 +4090,8 @@
   },
   {
    "id": "SJO-0036",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Fisiopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Fisiopatologia",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "A 'assinatura' aumentada DESTE tipo de interferon no sangue e nas glândulas é marca do Sjögren e do lúpus.",
@@ -4108,8 +4108,8 @@
   },
   {
    "id": "SJO-0037",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Fisiopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Fisiopatologia",
    "dificuldade": "media",
    "valor": 600,
    "pista": "No Sjögren, a secreção cai também por autoanticorpos contra ESTE subtipo de receptor muscarínico das glândulas.",
@@ -4126,8 +4126,8 @@
   },
   {
    "id": "SJO-0038",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Fisiopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Fisiopatologia",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "Como as células epiteliais glandulares participam ativamente da resposta imune, o Sjögren foi chamado DESTE nome.",
@@ -4144,8 +4144,8 @@
   },
   {
    "id": "SJO-0039",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Fisiopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Fisiopatologia",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "O antígeno Ro52 é ESTA proteína com função de ubiquitina-ligase E3 da família TRIM.",
@@ -4162,8 +4162,8 @@
   },
   {
    "id": "SJO-0040",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "No rim do Sjögren, ESTE tipo de nefrite é mais comum que a glomerulonefrite.",
@@ -4180,8 +4180,8 @@
   },
   {
    "id": "SJO-0041",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "Paralisia hipocalêmica e nefrocalcinose no Sjögren decorrem da acidose tubular renal DESTE tipo.",
@@ -4198,8 +4198,8 @@
   },
   {
    "id": "SJO-0042",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "media",
    "valor": 600,
    "pista": "A doença pulmonar intersticial mais comum no Sjögren tem ESTE padrão tomográfico.",
@@ -4216,8 +4216,8 @@
   },
   {
    "id": "SJO-0043",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "Na queimação nas extremidades do Sjögren com eletroneuromiografia normal, ESTE exame confirma a neuropatia de fibras finas.",
@@ -4234,8 +4234,8 @@
   },
   {
    "id": "SJO-0044",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "A ataxia sensitiva assimétrica do Sjögren, com perda da propriocepção, decorre de lesão DESTA estrutura.",
@@ -4252,8 +4252,8 @@
   },
   {
    "id": "SJO-0045",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Risco de linfoma",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Risco de linfoma",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "O linfoma mais comum no Sjögren é ESTE, de zona marginal extranodal.",
@@ -4270,8 +4270,8 @@
   },
   {
    "id": "SJO-0046",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Risco de linfoma",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Risco de linfoma",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "O linfoma MALT do Sjögren surge mais frequentemente NESTA glândula.",
@@ -4288,8 +4288,8 @@
   },
   {
    "id": "SJO-0047",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Risco de linfoma",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Risco de linfoma",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Além do C4 baixo e da crioglobulinemia, a presença DESTE componente na imunofixação aumenta o risco de linfoma.",
@@ -4306,8 +4306,8 @@
   },
   {
    "id": "SJO-0048",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Risco de linfoma",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Risco de linfoma",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "ESTE linfoma agressivo também ocorre no Sjögren, às vezes por transformação de um linfoma MALT.",
@@ -4324,8 +4324,8 @@
   },
   {
    "id": "SJO-0049",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Risco de linfoma",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Risco de linfoma",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Variantes germinativas DESTE gene, que codifica a proteína A20, reguladora negativa do NF-κB, associam-se a linfoma no Sjögren.",
@@ -4342,8 +4342,8 @@
   },
   {
    "id": "SJO-0050",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE produto de venda livre, de preferência sem conservantes, é a primeira medida para o olho seco.",
@@ -4360,8 +4360,8 @@
   },
   {
    "id": "SJO-0051",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "ESTE é o efeito adverso mais comum dos sialagogos muscarínicos, como a pilocarpina.",
@@ -4378,8 +4378,8 @@
   },
   {
    "id": "SJO-0052",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Para o olho seco refratário, o EULAR recomenda colírio DESTE inibidor de calcineurina.",
@@ -4396,8 +4396,8 @@
   },
   {
    "id": "SJO-0053",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "ESTE anti-CD20 é opção na doença sistêmica grave ou refratária, mas não é indicado só para sintomas secos.",
@@ -4414,8 +4414,8 @@
   },
   {
    "id": "SJO-0054",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "ESTA classe de biológicos, testada com infliximabe e etanercepte, não é recomendada no Sjögren.",
@@ -4432,8 +4432,8 @@
   },
   {
    "id": "SJO-0055",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Ensaios clínicos",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Ensaios clínicos",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Os estudos de fase 3 NEPTUNUS-1 e NEPTUNUS-2 testaram ESTE anticorpo monoclonal no Sjögren.",
@@ -4450,8 +4450,8 @@
   },
   {
    "id": "SJO-0056",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Ensaios clínicos",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Ensaios clínicos",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "O ianalumabe é dirigido contra ESTE receptor das células B.",
@@ -4468,8 +4468,8 @@
   },
   {
    "id": "SJO-0057",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Ensaios clínicos",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Ensaios clínicos",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Nos estudos NEPTUNUS, o ianalumabe foi aplicado por ESTA via.",
@@ -4486,8 +4486,8 @@
   },
   {
    "id": "SJO-0058",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Ensaios clínicos",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Ensaios clínicos",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "No estudo JOQUER, ESTE antimalárico não melhorou sintomas de secura, dor e fadiga em comparação com placebo.",
@@ -4504,8 +4504,8 @@
   },
   {
    "id": "SJO-0059",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Ensaios clínicos",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Ensaios clínicos",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Um estudo de fase 3 com ESTA proteína de fusão CTLA-4-Ig subcutânea não superou o placebo na redução do ESSDAI.",
@@ -4522,8 +4522,8 @@
   },
   {
    "id": "SJO-0060",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Índices de atividade",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Índices de atividade",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE índice, respondido pelo paciente de 0 a 10, avalia secura, fadiga e dor.",
@@ -4540,8 +4540,8 @@
   },
   {
    "id": "SJO-0061",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Índices de atividade",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Índices de atividade",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "ESTE índice médico, com 12 domínios orgânicos, mede a atividade sistêmica do Sjögren.",
@@ -4558,8 +4558,8 @@
   },
   {
    "id": "SJO-0062",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Índices de atividade",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Índices de atividade",
    "dificuldade": "media",
    "valor": 600,
    "pista": "No ESSDAI, a atividade moderada começa a partir DESTE valor.",
@@ -4576,8 +4576,8 @@
   },
   {
    "id": "SJO-0063",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Índices de atividade",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Índices de atividade",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "ESTA versão do ESSDAI exclui o domínio biológico, para avaliar só a clínica.",
@@ -4594,8 +4594,8 @@
   },
   {
    "id": "SJO-0064",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Índices de atividade",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Índices de atividade",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Uma redução de pelo menos ESTE número de pontos no ESSDAI define a melhora mínima clinicamente importante.",
@@ -4612,8 +4612,8 @@
   },
   {
    "id": "SJO-0065",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "dificil",
    "valor": null,
    "pista": "Nos critérios ACR/EULAR 2016 para Sjögren, ESTES dois itens valem 3 pontos cada.",
@@ -5712,7 +5712,7 @@
   },
   {
    "id": "HIS-0001",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Nos anais da medicina",
    "dificuldade": "facil",
    "valor": 100,
@@ -5730,7 +5730,7 @@
   },
   {
    "id": "HIS-0002",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Nos anais da medicina",
    "dificuldade": "facil",
    "valor": 200,
@@ -5748,7 +5748,7 @@
   },
   {
    "id": "HIS-0003",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Nos anais da medicina",
    "dificuldade": "media",
    "valor": 300,
@@ -5766,7 +5766,7 @@
   },
   {
    "id": "HIS-0004",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Nos anais da medicina",
    "dificuldade": "dificil",
    "valor": 400,
@@ -5784,7 +5784,7 @@
   },
   {
    "id": "HIS-0005",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Nos anais da medicina",
    "dificuldade": "dificil",
    "valor": 500,
@@ -5802,7 +5802,7 @@
   },
   {
    "id": "HIS-0006",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Quem descobriu a pólvora",
    "dificuldade": "facil",
    "valor": 100,
@@ -5820,7 +5820,7 @@
   },
   {
    "id": "HIS-0007",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Quem descobriu a pólvora",
    "dificuldade": "facil",
    "valor": 200,
@@ -5838,7 +5838,7 @@
   },
   {
    "id": "HIS-0008",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Quem descobriu a pólvora",
    "dificuldade": "media",
    "valor": 300,
@@ -5856,7 +5856,7 @@
   },
   {
    "id": "HIS-0009",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Quem descobriu a pólvora",
    "dificuldade": "dificil",
    "valor": 400,
@@ -5874,7 +5874,7 @@
   },
   {
    "id": "HIS-0010",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Quem descobriu a pólvora",
    "dificuldade": "dificil",
    "valor": 500,
@@ -5892,7 +5892,7 @@
   },
   {
    "id": "HIS-0011",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "De onde veio esse nome",
    "dificuldade": "facil",
    "valor": 100,
@@ -5910,7 +5910,7 @@
   },
   {
    "id": "HIS-0012",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "De onde veio esse nome",
    "dificuldade": "facil",
    "valor": 200,
@@ -5928,7 +5928,7 @@
   },
   {
    "id": "HIS-0013",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "De onde veio esse nome",
    "dificuldade": "media",
    "valor": 300,
@@ -5946,7 +5946,7 @@
   },
   {
    "id": "HIS-0014",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "De onde veio esse nome",
    "dificuldade": "dificil",
    "valor": 400,
@@ -5964,7 +5964,7 @@
   },
   {
    "id": "HIS-0015",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "De onde veio esse nome",
    "dificuldade": "dificil",
    "valor": 500,
@@ -5982,7 +5982,7 @@
   },
   {
    "id": "HIS-0016",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Pinceladas de dor",
    "dificuldade": "facil",
    "valor": 100,
@@ -6000,7 +6000,7 @@
   },
   {
    "id": "HIS-0017",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Pinceladas de dor",
    "dificuldade": "facil",
    "valor": 200,
@@ -6018,7 +6018,7 @@
   },
   {
    "id": "HIS-0018",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Pinceladas de dor",
    "dificuldade": "media",
    "valor": 300,
@@ -6036,7 +6036,7 @@
   },
   {
    "id": "HIS-0019",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Pinceladas de dor",
    "dificuldade": "dificil",
    "valor": 400,
@@ -6054,7 +6054,7 @@
   },
   {
    "id": "HIS-0020",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Pinceladas de dor",
    "dificuldade": "dificil",
    "valor": 500,
@@ -6072,7 +6072,7 @@
   },
   {
    "id": "HIS-0021",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Era uma vez um remédio",
    "dificuldade": "facil",
    "valor": 100,
@@ -6090,7 +6090,7 @@
   },
   {
    "id": "HIS-0022",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Era uma vez um remédio",
    "dificuldade": "facil",
    "valor": 200,
@@ -6108,7 +6108,7 @@
   },
   {
    "id": "HIS-0023",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Era uma vez um remédio",
    "dificuldade": "media",
    "valor": 300,
@@ -6126,7 +6126,7 @@
   },
   {
    "id": "HIS-0024",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Era uma vez um remédio",
    "dificuldade": "dificil",
    "valor": 400,
@@ -6144,7 +6144,7 @@
   },
   {
    "id": "HIS-0025",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Era uma vez um remédio",
    "dificuldade": "dificil",
    "valor": 500,
@@ -6162,7 +6162,7 @@
   },
   {
    "id": "HIS-0026",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "O mundo lá fora",
    "dificuldade": "facil",
    "valor": 100,
@@ -6180,7 +6180,7 @@
   },
   {
    "id": "HIS-0027",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "O mundo lá fora",
    "dificuldade": "facil",
    "valor": 200,
@@ -6198,7 +6198,7 @@
   },
   {
    "id": "HIS-0028",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "O mundo lá fora",
    "dificuldade": "media",
    "valor": 300,
@@ -6216,7 +6216,7 @@
   },
   {
    "id": "HIS-0029",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "O mundo lá fora",
    "dificuldade": "dificil",
    "valor": 400,
@@ -6234,7 +6234,7 @@
   },
   {
    "id": "HIS-0030",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "O mundo lá fora",
    "dificuldade": "dificil",
    "valor": 500,
@@ -6252,7 +6252,7 @@
   },
   {
    "id": "HIS-0031",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Arquivo morto",
    "dificuldade": "facil",
    "valor": 200,
@@ -6270,7 +6270,7 @@
   },
   {
    "id": "HIS-0032",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Arquivo morto",
    "dificuldade": "facil",
    "valor": 400,
@@ -6288,7 +6288,7 @@
   },
   {
    "id": "HIS-0033",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Arquivo morto",
    "dificuldade": "media",
    "valor": 600,
@@ -6306,7 +6306,7 @@
   },
   {
    "id": "HIS-0034",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Arquivo morto",
    "dificuldade": "dificil",
    "valor": 800,
@@ -6324,7 +6324,7 @@
   },
   {
    "id": "HIS-0035",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Arquivo morto",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -6342,7 +6342,7 @@
   },
   {
    "id": "HIS-0036",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Obra do acaso",
    "dificuldade": "facil",
    "valor": 200,
@@ -6360,7 +6360,7 @@
   },
   {
    "id": "HIS-0037",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Obra do acaso",
    "dificuldade": "facil",
    "valor": 400,
@@ -6378,7 +6378,7 @@
   },
   {
    "id": "HIS-0038",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Obra do acaso",
    "dificuldade": "media",
    "valor": 600,
@@ -6396,7 +6396,7 @@
   },
   {
    "id": "HIS-0039",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Obra do acaso",
    "dificuldade": "dificil",
    "valor": 800,
@@ -6414,7 +6414,7 @@
   },
   {
    "id": "HIS-0040",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Obra do acaso",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -6432,7 +6432,7 @@
   },
   {
    "id": "HIS-0041",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Fala, Nobel",
    "dificuldade": "facil",
    "valor": 200,
@@ -6450,7 +6450,7 @@
   },
   {
    "id": "HIS-0042",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Fala, Nobel",
    "dificuldade": "facil",
    "valor": 400,
@@ -6468,7 +6468,7 @@
   },
   {
    "id": "HIS-0043",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Fala, Nobel",
    "dificuldade": "media",
    "valor": 600,
@@ -6486,7 +6486,7 @@
   },
   {
    "id": "HIS-0044",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Fala, Nobel",
    "dificuldade": "dificil",
    "valor": 800,
@@ -6504,7 +6504,7 @@
   },
   {
    "id": "HIS-0045",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Fala, Nobel",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -6522,7 +6522,7 @@
   },
   {
    "id": "HIS-0046",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Ensaio geral",
    "dificuldade": "facil",
    "valor": 200,
@@ -6540,7 +6540,7 @@
   },
   {
    "id": "HIS-0047",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Ensaio geral",
    "dificuldade": "facil",
    "valor": 400,
@@ -6558,7 +6558,7 @@
   },
   {
    "id": "HIS-0048",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Ensaio geral",
    "dificuldade": "media",
    "valor": 600,
@@ -6576,7 +6576,7 @@
   },
   {
    "id": "HIS-0049",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Ensaio geral",
    "dificuldade": "dificil",
    "valor": 800,
@@ -6594,7 +6594,7 @@
   },
   {
    "id": "HIS-0050",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Ensaio geral",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -6612,7 +6612,7 @@
   },
   {
    "id": "HIS-0051",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Doença dos reis",
    "dificuldade": "facil",
    "valor": 200,
@@ -6630,7 +6630,7 @@
   },
   {
    "id": "HIS-0052",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Doença dos reis",
    "dificuldade": "facil",
    "valor": 400,
@@ -6648,7 +6648,7 @@
   },
   {
    "id": "HIS-0053",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Doença dos reis",
    "dificuldade": "media",
    "valor": 600,
@@ -6666,7 +6666,7 @@
   },
   {
    "id": "HIS-0054",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Doença dos reis",
    "dificuldade": "dificil",
    "valor": 800,
@@ -6684,7 +6684,7 @@
   },
   {
    "id": "HIS-0055",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Doença dos reis",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -6702,7 +6702,7 @@
   },
   {
    "id": "HIS-0056",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Além do consultório",
    "dificuldade": "facil",
    "valor": 200,
@@ -6720,7 +6720,7 @@
   },
   {
    "id": "HIS-0057",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Além do consultório",
    "dificuldade": "facil",
    "valor": 400,
@@ -6738,7 +6738,7 @@
   },
   {
    "id": "HIS-0058",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Além do consultório",
    "dificuldade": "media",
    "valor": 600,
@@ -6756,7 +6756,7 @@
   },
   {
    "id": "HIS-0059",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Além do consultório",
    "dificuldade": "dificil",
    "valor": 800,
@@ -6774,7 +6774,7 @@
   },
   {
    "id": "HIS-0060",
-   "tema": "História da medicina",
+   "tema": "Medicina geral",
    "categoria": "Além do consultório",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -7658,8 +7658,8 @@
   },
   {
    "id": "SJO-0066",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Diagnósticos diferenciais",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Diagnósticos diferenciais",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Aumento de parótidas, síndrome seca e pneumonia intersticial linfocítica com infiltrado CD8 em paciente com HIV definem ESTA síndrome.",
@@ -7978,7 +7978,7 @@
   },
   {
    "id": "CLI-0001",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Epidemiologia",
    "dificuldade": "facil",
    "valor": 100.0,
@@ -7996,7 +7996,7 @@
   },
   {
    "id": "CLI-0002",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Epidemiologia",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8014,7 +8014,7 @@
   },
   {
    "id": "CLI-0003",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Epidemiologia",
    "dificuldade": "media",
    "valor": 300.0,
@@ -8032,7 +8032,7 @@
   },
   {
    "id": "CLI-0004",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Epidemiologia",
    "dificuldade": "dificil",
    "valor": 400.0,
@@ -8050,7 +8050,7 @@
   },
   {
    "id": "CLI-0005",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Epidemiologia",
    "dificuldade": "dificil",
    "valor": 500.0,
@@ -8068,7 +8068,7 @@
   },
   {
    "id": "CLI-0006",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Estatística",
    "dificuldade": "facil",
    "valor": 100.0,
@@ -8086,7 +8086,7 @@
   },
   {
    "id": "CLI-0007",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Estatística",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8104,7 +8104,7 @@
   },
   {
    "id": "CLI-0008",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Estatística",
    "dificuldade": "media",
    "valor": 300.0,
@@ -8122,7 +8122,7 @@
   },
   {
    "id": "CLI-0009",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Estatística",
    "dificuldade": "dificil",
    "valor": 400.0,
@@ -8140,7 +8140,7 @@
   },
   {
    "id": "CLI-0010",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Estatística",
    "dificuldade": "dificil",
    "valor": 500.0,
@@ -8158,7 +8158,7 @@
   },
   {
    "id": "CLI-0011",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Doenças infecciosas",
    "dificuldade": "facil",
    "valor": 100.0,
@@ -8176,7 +8176,7 @@
   },
   {
    "id": "CLI-0012",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Doenças infecciosas",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8194,7 +8194,7 @@
   },
   {
    "id": "CLI-0013",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Doenças infecciosas",
    "dificuldade": "media",
    "valor": 300.0,
@@ -8212,7 +8212,7 @@
   },
   {
    "id": "CLI-0014",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Doenças infecciosas",
    "dificuldade": "dificil",
    "valor": 400.0,
@@ -8230,7 +8230,7 @@
   },
   {
    "id": "CLI-0015",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Doenças infecciosas",
    "dificuldade": "dificil",
    "valor": 500.0,
@@ -8248,7 +8248,7 @@
   },
   {
    "id": "CLI-0016",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e histologia",
    "dificuldade": "facil",
    "valor": 100.0,
@@ -8266,7 +8266,7 @@
   },
   {
    "id": "CLI-0017",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e histologia",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8284,7 +8284,7 @@
   },
   {
    "id": "CLI-0018",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e histologia",
    "dificuldade": "media",
    "valor": 300.0,
@@ -8302,7 +8302,7 @@
   },
   {
    "id": "CLI-0019",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e histologia",
    "dificuldade": "dificil",
    "valor": 400.0,
@@ -8320,7 +8320,7 @@
   },
   {
    "id": "CLI-0020",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e histologia",
    "dificuldade": "dificil",
    "valor": 500.0,
@@ -8338,7 +8338,7 @@
   },
   {
    "id": "CLI-0021",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Insuficiência cardíaca",
    "dificuldade": "facil",
    "valor": 100.0,
@@ -8356,7 +8356,7 @@
   },
   {
    "id": "CLI-0022",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Insuficiência cardíaca",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8374,7 +8374,7 @@
   },
   {
    "id": "CLI-0023",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Insuficiência cardíaca",
    "dificuldade": "media",
    "valor": 300.0,
@@ -8392,7 +8392,7 @@
   },
   {
    "id": "CLI-0024",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Insuficiência cardíaca",
    "dificuldade": "dificil",
    "valor": 400.0,
@@ -8410,7 +8410,7 @@
   },
   {
    "id": "CLI-0025",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Insuficiência cardíaca",
    "dificuldade": "dificil",
    "valor": 500.0,
@@ -8428,7 +8428,7 @@
   },
   {
    "id": "CLI-0026",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Síndromes",
    "dificuldade": "facil",
    "valor": 100.0,
@@ -8446,7 +8446,7 @@
   },
   {
    "id": "CLI-0027",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Síndromes",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8464,7 +8464,7 @@
   },
   {
    "id": "CLI-0028",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Síndromes",
    "dificuldade": "media",
    "valor": 300.0,
@@ -8482,7 +8482,7 @@
   },
   {
    "id": "CLI-0029",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Síndromes",
    "dificuldade": "dificil",
    "valor": 400.0,
@@ -8500,7 +8500,7 @@
   },
   {
    "id": "CLI-0030",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Síndromes",
    "dificuldade": "dificil",
    "valor": 500.0,
@@ -8518,7 +8518,7 @@
   },
   {
    "id": "CLI-0031",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Medidas de desfecho",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8536,7 +8536,7 @@
   },
   {
    "id": "CLI-0032",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Medidas de desfecho",
    "dificuldade": "facil",
    "valor": 400.0,
@@ -8554,7 +8554,7 @@
   },
   {
    "id": "CLI-0033",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Medidas de desfecho",
    "dificuldade": "media",
    "valor": 600.0,
@@ -8572,7 +8572,7 @@
   },
   {
    "id": "CLI-0034",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Medidas de desfecho",
    "dificuldade": "dificil",
    "valor": 800.0,
@@ -8590,7 +8590,7 @@
   },
   {
    "id": "CLI-0035",
-   "tema": "Clínica e metodologia",
+   "tema": "Reumatologia",
    "categoria": "Medidas de desfecho",
    "dificuldade": "dificil",
    "valor": 1000.0,
@@ -8608,7 +8608,7 @@
   },
   {
    "id": "CLI-0036",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Metodologia científica",
    "dificuldade": "facil",
    "valor": 200.0,
@@ -8626,7 +8626,7 @@
   },
   {
    "id": "CLI-0037",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Metodologia científica",
    "dificuldade": "facil",
    "valor": 400.0,
@@ -8644,7 +8644,7 @@
   },
   {
    "id": "CLI-0038",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Metodologia científica",
    "dificuldade": "media",
    "valor": 600.0,
@@ -8662,7 +8662,7 @@
   },
   {
    "id": "CLI-0039",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Metodologia científica",
    "dificuldade": "dificil",
    "valor": 800.0,
@@ -8680,7 +8680,7 @@
   },
   {
    "id": "CLI-0040",
-   "tema": "Clínica e metodologia",
+   "tema": "Medicina geral",
    "categoria": "Metodologia científica",
    "dificuldade": "dificil",
    "valor": 1000.0,
@@ -9098,8 +9098,8 @@
   },
   {
    "id": "CLI-0041",
-   "tema": "Clínica e metodologia",
-   "categoria": "Charlatanismo",
+   "tema": "Medicina geral",
+   "categoria": "Metodologia científica",
    "dificuldade": "dificil",
    "valor": null,
    "pista": "A pílula do câncer, sintetizada na USP de São Carlos e liberada por lei em 2016 antes de ser suspensa pelo STF, era ESTA substância.",
@@ -9206,7 +9206,7 @@
   },
   {
    "id": "MED-0006",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Olho clínico",
    "dificuldade": "facil",
    "valor": 100,
@@ -9224,7 +9224,7 @@
   },
   {
    "id": "MED-0007",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Olho clínico",
    "dificuldade": "facil",
    "valor": 200,
@@ -9242,7 +9242,7 @@
   },
   {
    "id": "MED-0008",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Olho clínico",
    "dificuldade": "media",
    "valor": 300,
@@ -9260,7 +9260,7 @@
   },
   {
    "id": "MED-0009",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Olho clínico",
    "dificuldade": "dificil",
    "valor": 400,
@@ -9278,7 +9278,7 @@
   },
   {
    "id": "MED-0010",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Olho clínico",
    "dificuldade": "dificil",
    "valor": 500,
@@ -9296,7 +9296,7 @@
   },
   {
    "id": "MED-0011",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Malhação",
    "dificuldade": "facil",
    "valor": 100,
@@ -9314,7 +9314,7 @@
   },
   {
    "id": "MED-0012",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Malhação",
    "dificuldade": "facil",
    "valor": 200,
@@ -9332,7 +9332,7 @@
   },
   {
    "id": "MED-0013",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Malhação",
    "dificuldade": "media",
    "valor": 300,
@@ -9350,7 +9350,7 @@
   },
   {
    "id": "MED-0014",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Malhação",
    "dificuldade": "dificil",
    "valor": 400,
@@ -9368,7 +9368,7 @@
   },
   {
    "id": "MED-0015",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Malhação",
    "dificuldade": "dificil",
    "valor": 500,
@@ -9386,7 +9386,7 @@
   },
   {
    "id": "MED-0016",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Na ponta do lápis",
    "dificuldade": "facil",
    "valor": 100,
@@ -9404,7 +9404,7 @@
   },
   {
    "id": "MED-0017",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Na ponta do lápis",
    "dificuldade": "facil",
    "valor": 200,
@@ -9422,7 +9422,7 @@
   },
   {
    "id": "MED-0018",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Na ponta do lápis",
    "dificuldade": "media",
    "valor": 300,
@@ -9440,7 +9440,7 @@
   },
   {
    "id": "MED-0019",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Na ponta do lápis",
    "dificuldade": "dificil",
    "valor": 400,
@@ -9458,7 +9458,7 @@
   },
   {
    "id": "MED-0020",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Na ponta do lápis",
    "dificuldade": "dificil",
    "valor": 500,
@@ -9656,7 +9656,7 @@
   },
   {
    "id": "MED-0031",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sobrenome de remédio",
    "dificuldade": "facil",
    "valor": 200,
@@ -9674,7 +9674,7 @@
   },
   {
    "id": "MED-0032",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sobrenome de remédio",
    "dificuldade": "facil",
    "valor": 400,
@@ -9692,7 +9692,7 @@
   },
   {
    "id": "MED-0033",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sobrenome de remédio",
    "dificuldade": "media",
    "valor": 600,
@@ -9710,7 +9710,7 @@
   },
   {
    "id": "MED-0034",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sobrenome de remédio",
    "dificuldade": "dificil",
    "valor": 800,
@@ -9728,7 +9728,7 @@
   },
   {
    "id": "MED-0035",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sobrenome de remédio",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -9836,7 +9836,7 @@
   },
   {
    "id": "MED-0041",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Letra por letra",
    "dificuldade": "facil",
    "valor": 200,
@@ -9854,7 +9854,7 @@
   },
   {
    "id": "MED-0042",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Letra por letra",
    "dificuldade": "facil",
    "valor": 400,
@@ -9872,7 +9872,7 @@
   },
   {
    "id": "MED-0043",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Letra por letra",
    "dificuldade": "media",
    "valor": 600,
@@ -9890,7 +9890,7 @@
   },
   {
    "id": "MED-0044",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Letra por letra",
    "dificuldade": "dificil",
    "valor": 800,
@@ -9908,7 +9908,7 @@
   },
   {
    "id": "MED-0045",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Letra por letra",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -9926,7 +9926,7 @@
   },
   {
    "id": "MED-0046",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Cardápio clínico",
    "dificuldade": "facil",
    "valor": 200,
@@ -9944,7 +9944,7 @@
   },
   {
    "id": "MED-0047",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Cardápio clínico",
    "dificuldade": "facil",
    "valor": 400,
@@ -9962,7 +9962,7 @@
   },
   {
    "id": "MED-0048",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Cardápio clínico",
    "dificuldade": "media",
    "valor": 600,
@@ -9980,7 +9980,7 @@
   },
   {
    "id": "MED-0049",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Cardápio clínico",
    "dificuldade": "dificil",
    "valor": 800,
@@ -9998,7 +9998,7 @@
   },
   {
    "id": "MED-0050",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Cardápio clínico",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -10016,7 +10016,7 @@
   },
   {
    "id": "MED-0051",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sinal de quem?",
    "dificuldade": "facil",
    "valor": 200,
@@ -10034,7 +10034,7 @@
   },
   {
    "id": "MED-0052",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sinal de quem?",
    "dificuldade": "facil",
    "valor": 400,
@@ -10052,7 +10052,7 @@
   },
   {
    "id": "MED-0053",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sinal de quem?",
    "dificuldade": "media",
    "valor": 600,
@@ -10070,7 +10070,7 @@
   },
   {
    "id": "MED-0054",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sinal de quem?",
    "dificuldade": "dificil",
    "valor": 800,
@@ -10088,7 +10088,7 @@
   },
   {
    "id": "MED-0055",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Sinal de quem?",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -10106,7 +10106,7 @@
   },
   {
    "id": "MED-0056",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Aperto no nervo",
    "dificuldade": "facil",
    "valor": 200,
@@ -10124,7 +10124,7 @@
   },
   {
    "id": "MED-0057",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Aperto no nervo",
    "dificuldade": "facil",
    "valor": 400,
@@ -10142,7 +10142,7 @@
   },
   {
    "id": "MED-0058",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Aperto no nervo",
    "dificuldade": "media",
    "valor": 600,
@@ -10160,7 +10160,7 @@
   },
   {
    "id": "MED-0059",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Aperto no nervo",
    "dificuldade": "dificil",
    "valor": 800,
@@ -10178,7 +10178,7 @@
   },
   {
    "id": "MED-0060",
-   "tema": "Medicina geral",
+   "tema": "Reumatologia",
    "categoria": "Aperto no nervo",
    "dificuldade": "dificil",
    "valor": 1000,
@@ -10196,8 +10196,8 @@
   },
   {
    "id": "MED-0061",
-   "tema": "Medicina geral",
-   "categoria": "Sangue bom",
+   "tema": "Reumatologia",
+   "categoria": "Malhação",
    "dificuldade": "dificil",
    "valor": null,
    "pista": "Com base no ensaio de fase 3 ProDERM, ESTA terapia tornou-se a única aprovada especificamente para a dermatomiosite.",
@@ -10814,8 +10814,8 @@
   },
   {
    "id": "SJO-0067",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Autoanticorpos e laboratório",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Autoanticorpos e laboratório",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE é o autoanticorpo que pontua no critério classificatório da doença de Sjogren.",
@@ -10834,8 +10834,8 @@
   },
   {
    "id": "SJO-0068",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Testes e corantes",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Testes e corantes",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "ESTE é o corante mais usado na avaliação da superfície corneana.",
@@ -10854,8 +10854,8 @@
   },
   {
    "id": "SJO-0069",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Em paciente com Sjogren, ESTE é o fármaco recomendado na gestante com anti-Ro para reduzir bloqueio cardíaco fetal.",
@@ -10874,8 +10874,8 @@
   },
   {
    "id": "SJO-0070",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Autoanticorpos e laboratório",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Autoanticorpos e laboratório",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "Paciente com síndrome de Sjögren, sem atividade sistêmica, apresenta hipergamaglobulinemia policlonal. ESTE é o comportamento esperado da VSG e PCR.",
@@ -10894,8 +10894,8 @@
   },
   {
    "id": "SJO-0071",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Diante de bloqueio atrioventricular de primeiro ou segundo grau detectado à ecocardiografia fetal em gestante anti-Ro positiva, ESTA é a intervenção habitualmente empregada.",
@@ -15016,8 +15016,8 @@
   },
   {
    "id": "SJO-0072",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Testes e corantes",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Testes e corantes",
    "dificuldade": "facil",
    "valor": null,
    "pista": "No teste de Schirmer, umedecimento até ESTE valor em cinco minutos pontua nos critérios de 2016.",
@@ -15034,8 +15034,8 @@
   },
   {
    "id": "SJO-0073",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Risco de linfoma",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Risco de linfoma",
    "dificuldade": "facil",
    "valor": null,
    "pista": "A parotidomegalia persistente no Sjögren é sinal de alerta para ESTA complicação.",
@@ -15052,8 +15052,8 @@
   },
   {
    "id": "SJO-0074",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Índices de atividade",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Índices de atividade",
    "dificuldade": "media",
    "valor": null,
    "pista": "A sigla ESSPRI vem DESTE nome em inglês.",
@@ -15070,8 +15070,8 @@
   },
   {
    "id": "SJO-0075",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "facil",
    "valor": null,
    "pista": "A acidose tubular renal distal do Sjögren provoca ESTA alteração do potássio.",
@@ -15088,8 +15088,8 @@
   },
   {
    "id": "SJO-0076",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Tratamento (EULAR e ACR)",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
    "dificuldade": "dificil",
    "valor": null,
    "pista": "ESTE outro agonista muscarínico, mais seletivo para M3, é alternativa à pilocarpina.",
@@ -15106,8 +15106,8 @@
   },
   {
    "id": "SJO-0077",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Fisiopatologia",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Fisiopatologia",
    "dificuldade": "media",
    "valor": null,
    "pista": "ESTA citocina ativadora de células B está elevada no Sjögren e é alvo indireto do ianalumabe, que bloqueia seu receptor.",
@@ -15124,7 +15124,7 @@
   },
   {
    "id": "PED-0016",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "facil",
    "valor": null,
@@ -15142,7 +15142,7 @@
   },
   {
    "id": "PED-0017",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "media",
    "valor": null,
@@ -15160,7 +15160,7 @@
   },
   {
    "id": "PED-0018",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "facil",
    "valor": null,
@@ -15178,7 +15178,7 @@
   },
   {
    "id": "PED-0019",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "media",
    "valor": null,
@@ -15196,7 +15196,7 @@
   },
   {
    "id": "PED-0020",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Ortopedia pediátrica",
    "dificuldade": "facil",
    "valor": null,
@@ -15214,7 +15214,7 @@
   },
   {
    "id": "PED-0021",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "media",
    "valor": null,
@@ -15232,7 +15232,7 @@
   },
   {
    "id": "PED-0022",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "dificil",
    "valor": null,
@@ -15250,7 +15250,7 @@
   },
   {
    "id": "PED-0023",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Anatomia e crescimento infantil",
    "dificuldade": "dificil",
    "valor": null,
@@ -15268,7 +15268,7 @@
   },
   {
    "id": "PED-0024",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "facil",
    "valor": null,
@@ -15286,7 +15286,7 @@
   },
   {
    "id": "PED-0025",
-   "tema": "Pediatria",
+   "tema": "Medicina geral",
    "categoria": "Clínica pediátrica",
    "dificuldade": "facil",
    "valor": null,
@@ -15556,8 +15556,8 @@
   },
   {
    "id": "SJO-0078",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "media",
    "valor": null,
    "pista": "Nos critérios ACR/EULAR 2016, o Ocular Staining Score pontua quando é maior ou igual a ESTE valor.",
@@ -15931,8 +15931,8 @@
   },
   {
    "id": "SJO-0079",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Critérios classificatórios",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Critérios classificatórios",
    "dificuldade": "media",
    "valor": null,
    "pista": "Sem anti-Ro e com testes glandulares normais, ESTE exame é o caminho para classificar a doença de Sjögren em paciente com doença desmielinizante.",
@@ -21349,8 +21349,8 @@
   },
   {
    "id": "SJO-0080",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "media",
    "valor": null,
    "pista": "Na doença de Sjögren, a púrpura palpável dos membros inferiores corresponde histologicamente a ESTA vasculite.",
@@ -22091,8 +22091,8 @@
   },
   {
    "id": "SJO-0081",
-   "tema": "Síndrome de Sjögren",
-   "categoria": "Manifestações extraglandulares",
+   "tema": "Reumatologia",
+   "categoria": "Sjögren: Manifestações extraglandulares",
    "dificuldade": "media",
    "valor": null,
    "pista": "Na doença de Sjögren, ESTA pneumopatia intersticial associa-se a gamopatia e a risco de linfoma.",
@@ -24155,7 +24155,7 @@
   },
   {
    "id": "POP-0001",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "facil",
    "valor": null,
@@ -24175,7 +24175,7 @@
   },
   {
    "id": "POP-0002",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "facil",
    "valor": null,
@@ -24195,7 +24195,7 @@
   },
   {
    "id": "POP-0003",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "facil",
    "valor": null,
@@ -24215,7 +24215,7 @@
   },
   {
    "id": "POP-0004",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "facil",
    "valor": null,
@@ -24235,7 +24235,7 @@
   },
   {
    "id": "POP-0005",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "media",
    "valor": null,
@@ -24255,7 +24255,7 @@
   },
   {
    "id": "POP-0006",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "media",
    "valor": null,
@@ -24275,7 +24275,7 @@
   },
   {
    "id": "POP-0007",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "media",
    "valor": null,
@@ -24295,7 +24295,7 @@
   },
   {
    "id": "POP-0008",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "dificil",
    "valor": null,
@@ -24315,7 +24315,7 @@
   },
   {
    "id": "POP-0009",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "dificil",
    "valor": null,
@@ -24335,7 +24335,7 @@
   },
   {
    "id": "POP-0010",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Música brasileira",
    "dificuldade": "dificil",
    "valor": null,
@@ -24355,7 +24355,7 @@
   },
   {
    "id": "POP-0011",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "facil",
    "valor": null,
@@ -24375,7 +24375,7 @@
   },
   {
    "id": "POP-0012",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "facil",
    "valor": null,
@@ -24395,7 +24395,7 @@
   },
   {
    "id": "POP-0013",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "facil",
    "valor": null,
@@ -24415,7 +24415,7 @@
   },
   {
    "id": "POP-0014",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "facil",
    "valor": null,
@@ -24435,7 +24435,7 @@
   },
   {
    "id": "POP-0015",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "media",
    "valor": null,
@@ -24455,7 +24455,7 @@
   },
   {
    "id": "POP-0016",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "media",
    "valor": null,
@@ -24475,7 +24475,7 @@
   },
   {
    "id": "POP-0017",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "media",
    "valor": null,
@@ -24495,7 +24495,7 @@
   },
   {
    "id": "POP-0018",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "dificil",
    "valor": null,
@@ -24515,7 +24515,7 @@
   },
   {
    "id": "POP-0019",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "dificil",
    "valor": null,
@@ -24535,7 +24535,7 @@
   },
   {
    "id": "POP-0020",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Pop e rock internacional",
    "dificuldade": "dificil",
    "valor": null,
@@ -24555,7 +24555,7 @@
   },
   {
    "id": "POP-0021",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "facil",
    "valor": null,
@@ -24575,7 +24575,7 @@
   },
   {
    "id": "POP-0022",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "facil",
    "valor": null,
@@ -24595,7 +24595,7 @@
   },
   {
    "id": "POP-0023",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "facil",
    "valor": null,
@@ -24615,7 +24615,7 @@
   },
   {
    "id": "POP-0024",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "facil",
    "valor": null,
@@ -24635,7 +24635,7 @@
   },
   {
    "id": "POP-0025",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "media",
    "valor": null,
@@ -24655,7 +24655,7 @@
   },
   {
    "id": "POP-0026",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "media",
    "valor": null,
@@ -24675,7 +24675,7 @@
   },
   {
    "id": "POP-0027",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "media",
    "valor": null,
@@ -24695,7 +24695,7 @@
   },
   {
    "id": "POP-0028",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "dificil",
    "valor": null,
@@ -24715,7 +24715,7 @@
   },
   {
    "id": "POP-0029",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "dificil",
    "valor": null,
@@ -24735,7 +24735,7 @@
   },
   {
    "id": "POP-0030",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grandes turnês e shows",
    "dificuldade": "dificil",
    "valor": null,
@@ -24755,7 +24755,7 @@
   },
   {
    "id": "POP-0031",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "facil",
    "valor": null,
@@ -24775,7 +24775,7 @@
   },
   {
    "id": "POP-0032",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "facil",
    "valor": null,
@@ -24795,7 +24795,7 @@
   },
   {
    "id": "POP-0033",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "facil",
    "valor": null,
@@ -24815,7 +24815,7 @@
   },
   {
    "id": "POP-0034",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "facil",
    "valor": null,
@@ -24835,7 +24835,7 @@
   },
   {
    "id": "POP-0035",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "media",
    "valor": null,
@@ -24855,7 +24855,7 @@
   },
   {
    "id": "POP-0036",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "media",
    "valor": null,
@@ -24875,7 +24875,7 @@
   },
   {
    "id": "POP-0037",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "media",
    "valor": null,
@@ -24895,7 +24895,7 @@
   },
   {
    "id": "POP-0038",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "dificil",
    "valor": null,
@@ -24915,7 +24915,7 @@
   },
   {
    "id": "POP-0039",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "dificil",
    "valor": null,
@@ -24935,7 +24935,7 @@
   },
   {
    "id": "POP-0040",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Oscar",
    "dificuldade": "dificil",
    "valor": null,
@@ -24955,7 +24955,7 @@
   },
   {
    "id": "POP-0041",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "facil",
    "valor": null,
@@ -24975,7 +24975,7 @@
   },
   {
    "id": "POP-0042",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "facil",
    "valor": null,
@@ -24995,7 +24995,7 @@
   },
   {
    "id": "POP-0043",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "facil",
    "valor": null,
@@ -25015,7 +25015,7 @@
   },
   {
    "id": "POP-0044",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "media",
    "valor": null,
@@ -25035,7 +25035,7 @@
   },
   {
    "id": "POP-0045",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "media",
    "valor": null,
@@ -25055,7 +25055,7 @@
   },
   {
    "id": "POP-0046",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "media",
    "valor": null,
@@ -25075,7 +25075,7 @@
   },
   {
    "id": "POP-0047",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "media",
    "valor": null,
@@ -25095,7 +25095,7 @@
   },
   {
    "id": "POP-0048",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "dificil",
    "valor": null,
@@ -25115,7 +25115,7 @@
   },
   {
    "id": "POP-0049",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "dificil",
    "valor": null,
@@ -25135,7 +25135,7 @@
   },
   {
    "id": "POP-0050",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Grammy",
    "dificuldade": "dificil",
    "valor": null,
@@ -25155,7 +25155,7 @@
   },
   {
    "id": "POP-0051",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "facil",
    "valor": null,
@@ -25175,7 +25175,7 @@
   },
   {
    "id": "POP-0052",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "facil",
    "valor": null,
@@ -25195,7 +25195,7 @@
   },
   {
    "id": "POP-0053",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "facil",
    "valor": null,
@@ -25215,7 +25215,7 @@
   },
   {
    "id": "POP-0054",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "facil",
    "valor": null,
@@ -25235,7 +25235,7 @@
   },
   {
    "id": "POP-0055",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "media",
    "valor": null,
@@ -25255,7 +25255,7 @@
   },
   {
    "id": "POP-0056",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "media",
    "valor": null,
@@ -25275,7 +25275,7 @@
   },
   {
    "id": "POP-0057",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "media",
    "valor": null,
@@ -25295,7 +25295,7 @@
   },
   {
    "id": "POP-0058",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "dificil",
    "valor": null,
@@ -25315,7 +25315,7 @@
   },
   {
    "id": "POP-0059",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "dificil",
    "valor": null,
@@ -25335,7 +25335,7 @@
   },
   {
    "id": "POP-0060",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Cinema e séries",
    "dificuldade": "dificil",
    "valor": null,
@@ -25355,7 +25355,7 @@
   },
   {
    "id": "POP-0061",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "facil",
    "valor": null,
@@ -25375,7 +25375,7 @@
   },
   {
    "id": "POP-0062",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "facil",
    "valor": null,
@@ -25395,7 +25395,7 @@
   },
   {
    "id": "POP-0063",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "facil",
    "valor": null,
@@ -25415,7 +25415,7 @@
   },
   {
    "id": "POP-0064",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "facil",
    "valor": null,
@@ -25435,7 +25435,7 @@
   },
   {
    "id": "POP-0065",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "media",
    "valor": null,
@@ -25455,7 +25455,7 @@
   },
   {
    "id": "POP-0066",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "media",
    "valor": null,
@@ -25475,7 +25475,7 @@
   },
   {
    "id": "POP-0067",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "media",
    "valor": null,
@@ -25495,7 +25495,7 @@
   },
   {
    "id": "POP-0068",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "dificil",
    "valor": null,
@@ -25515,7 +25515,7 @@
   },
   {
    "id": "POP-0069",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "dificil",
    "valor": null,
@@ -25535,7 +25535,7 @@
   },
   {
    "id": "POP-0070",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Futebol brasileiro",
    "dificuldade": "dificil",
    "valor": null,
@@ -25555,7 +25555,7 @@
   },
   {
    "id": "POP-0071",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "facil",
    "valor": null,
@@ -25575,7 +25575,7 @@
   },
   {
    "id": "POP-0072",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "facil",
    "valor": null,
@@ -25595,7 +25595,7 @@
   },
   {
    "id": "POP-0073",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "facil",
    "valor": null,
@@ -25615,7 +25615,7 @@
   },
   {
    "id": "POP-0074",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "facil",
    "valor": null,
@@ -25635,7 +25635,7 @@
   },
   {
    "id": "POP-0075",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "media",
    "valor": null,
@@ -25655,7 +25655,7 @@
   },
   {
    "id": "POP-0076",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "media",
    "valor": null,
@@ -25675,7 +25675,7 @@
   },
   {
    "id": "POP-0077",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "media",
    "valor": null,
@@ -25695,7 +25695,7 @@
   },
   {
    "id": "POP-0078",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "dificil",
    "valor": null,
@@ -25715,7 +25715,7 @@
   },
   {
    "id": "POP-0079",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "dificil",
    "valor": null,
@@ -25735,7 +25735,7 @@
   },
   {
    "id": "POP-0080",
-   "tema": "Cultura pop e esporte",
+   "tema": "Conhecimentos gerais",
    "categoria": "Copas do Mundo",
    "dificuldade": "dificil",
    "valor": null,
@@ -25750,6 +25750,3186 @@
    "final": false,
    "tags": [
     "cultura-pop"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0062",
+   "tema": "Medicina geral",
+   "categoria": "Anatomia e histologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o maior osso do corpo humano.",
+   "resposta": "Fêmur.",
+   "explicacao": "Suporta, ao caminhar, várias vezes o peso do corpo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0063",
+   "tema": "Medicina geral",
+   "categoria": "Anatomia e histologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o menor osso do corpo humano, na orelha média.",
+   "resposta": "Estribo.",
+   "explicacao": "Faz parte da cadeia de ossículos com o martelo e a bigorna.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0064",
+   "tema": "Medicina geral",
+   "categoria": "Anatomia e histologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE nervo craniano, o décimo, \"vagueia\" do tronco cerebral até o abdome.",
+   "resposta": "Nervo vago.",
+   "explicacao": "É o principal nervo parassimpático do corpo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0065",
+   "tema": "Medicina geral",
+   "categoria": "Anatomia e histologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE é o único músculo que abre a glote, e por isso é chamado de \"músculo da vida\".",
+   "resposta": "Cricoaritenóideo posterior.",
+   "explicacao": "É inervado pelo nervo laríngeo recorrente; a lesão bilateral pode obstruir a via aérea.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0066",
+   "tema": "Medicina geral",
+   "categoria": "Anatomia e histologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE triângulo do pescoço, limitado pelo esternocleidomastoideo, é o \"endereço\" da carótida na palpação.",
+   "resposta": "Trígono carótico.",
+   "explicacao": "Fica no trígono anterior do pescoço.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0067",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o marca-passo natural do coração.",
+   "resposta": "Nó sinoatrial.",
+   "explicacao": "Fica no átrio direito e dita a frequência cardíaca normal.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0068",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE hormônio do pâncreas baixa a glicose no sangue.",
+   "resposta": "Insulina.",
+   "explicacao": "É produzido pelas células beta das ilhotas de Langerhans.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0069",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o principal músculo da respiração.",
+   "resposta": "Diafragma.",
+   "explicacao": "Inervado pelo nervo frênico (C3, C4 e C5): \"C3, 4 e 5 mantêm o diafragma vivo\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0070",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA unidade funcional do rim filtra o sangue; cada rim tem cerca de um milhão delas.",
+   "resposta": "Néfron.",
+   "explicacao": "É formado pelo glomérulo e pelos túbulos.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0071",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"Quanto mais o coração se enche, mais forte ele bate\" resume ESTA lei.",
+   "resposta": "Lei de Frank-Starling.",
+   "explicacao": "O estiramento da fibra aumenta a força de contração, até um limite.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0072",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE hormônio, liberado pela neuro-hipófise, faz o rim poupar água.",
+   "resposta": "Hormônio antidiurético (vasopressina).",
+   "explicacao": "A falta dele causa diabetes insípido, com urina abundante e diluída.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0073",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE eixo hormonal liga o hipotálamo, a hipófise e a glândula que produz cortisol.",
+   "resposta": "Eixo hipotálamo-hipófise-adrenal.",
+   "explicacao": "O CRH estimula o ACTH, que estimula o cortisol.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0074",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA proteína do pulmão reduz a tensão superficial dos alvéolos e falta no prematuro.",
+   "resposta": "Surfactante.",
+   "explicacao": "Sua falta causa a síndrome do desconforto respiratório do recém-nascido.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0075",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE efeito descreve a queda da afinidade da hemoglobina pelo oxigênio quando o pH cai.",
+   "resposta": "Efeito Bohr.",
+   "explicacao": "Facilita a entrega de oxigênio aos tecidos que estão trabalhando.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0076",
+   "tema": "Medicina geral",
+   "categoria": "Fisiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE é o valor normal do pH do sangue arterial.",
+   "resposta": "7,35 a 7,45.",
+   "explicacao": "Abaixo é acidemia; acima, alcalemia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0077",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o antídoto do paracetamol.",
+   "resposta": "N-acetilcisteína.",
+   "explicacao": "Repõe a glutationa e evita a necrose hepática.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0078",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE antídoto reverte a overdose de opioides em minutos.",
+   "resposta": "Naloxona.",
+   "explicacao": "Tem meia-vida curta, por isso pode ser preciso repetir a dose.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0079",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA vitamina reverte o efeito da varfarina.",
+   "resposta": "Vitamina K.",
+   "explicacao": "Em sangramento grave, associa-se complexo protrombínico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0080",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o antídoto dos benzodiazepínicos.",
+   "resposta": "Flumazenil.",
+   "explicacao": "Pode precipitar convulsões em usuários crônicos.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0081",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Tosse seca é o efeito colateral clássico DESTA classe de anti-hipertensivos.",
+   "resposta": "Inibidores da ECA.",
+   "explicacao": "Deve-se ao acúmulo de bradicinina; os BRA não causam tosse.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0082",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE antibiótico, quando dado com álcool, causa reação parecida com a do dissulfiram.",
+   "resposta": "Metronidazol.",
+   "explicacao": "Provoca rubor, náusea e taquicardia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0083",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Infundida rápido demais, a vancomicina causa ESTA síndrome de rubor no tronco e no rosto.",
+   "resposta": "Síndrome do homem vermelho.",
+   "explicacao": "Não é alergia verdadeira; resolve com infusão mais lenta.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0084",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE antiarrítmico rico em iodo pode alterar a tireoide e causar fibrose pulmonar.",
+   "resposta": "Amiodarona.",
+   "explicacao": "Também deposita na córnea e deixa a pele azul-acinzentada ao sol.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0085",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE antibiótico pode \"manchar os dentes\" de crianças, por isso é evitado antes dos 8 anos.",
+   "resposta": "Tetraciclina.",
+   "explicacao": "Liga-se ao cálcio de dentes e ossos em formação.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0086",
+   "tema": "Medicina geral",
+   "categoria": "Farmacologia geral",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE antídoto, uma vitamina, é dado ao intoxicado por cianeto, como em incêndios.",
+   "resposta": "Hidroxocobalamina.",
+   "explicacao": "Liga-se ao cianeto formando cianocobalamina, eliminada na urina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0087",
+   "tema": "Medicina geral",
+   "categoria": "Doenças infecciosas",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE mosquito transmite dengue, zika e chikungunya.",
+   "resposta": "Aedes aegypti.",
+   "explicacao": "Pica de dia e se reproduz em água parada e limpa.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0088",
+   "tema": "Medicina geral",
+   "categoria": "Doenças infecciosas",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE bacilo, descoberto por Robert Koch em 1882, causa a tuberculose.",
+   "resposta": "Mycobacterium tuberculosis.",
+   "explicacao": "O dia 24 de março, data do anúncio, é o Dia Mundial da Tuberculose.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0089",
+   "tema": "Medicina geral",
+   "categoria": "Doenças infecciosas",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "O \"barbeiro\" transmite ESTA doença descrita por um brasileiro em 1909.",
+   "resposta": "Doença de Chagas.",
+   "explicacao": "Causada pelo Trypanosoma cruzi; Carlos Chagas descreveu agente, vetor e doença.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0090",
+   "tema": "Medicina geral",
+   "categoria": "Doenças infecciosas",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE protozoário, transmitido pelo mosquito Anopheles, causa a malária mais grave.",
+   "resposta": "Plasmodium falciparum.",
+   "explicacao": "Na Amazônia, o Plasmodium vivax é o mais frequente.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0091",
+   "tema": "Medicina geral",
+   "categoria": "Doenças infecciosas",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Contato com água de enchente e urina de rato, seguido de febre, icterícia e dor na panturrilha, sugere ESTA doença.",
+   "resposta": "Leptospirose.",
+   "explicacao": "A forma grave, com icterícia e insuficiência renal, é a síndrome de Weil.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0092",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Dor no peito em aperto, irradiada para o braço esquerdo, faz pensar primeiro NESTA emergência.",
+   "resposta": "Infarto agudo do miocárdio.",
+   "explicacao": "O eletrocardiograma deve ser feito em até 10 minutos da chegada.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0093",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA arritmia, com ritmo \"irregularmente irregular\", é a mais comum na prática clínica.",
+   "resposta": "Fibrilação atrial.",
+   "explicacao": "Aumenta o risco de AVC; o CHA2DS2-VASc orienta a anticoagulação.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0094",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Pressão arterial persistentemente igual ou acima de 140 por 90 mmHg define ESTA doença.",
+   "resposta": "Hipertensão arterial.",
+   "explicacao": "É o principal fator de risco para AVC.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0095",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA proteína do músculo cardíaco é o marcador mais usado para diagnosticar infarto.",
+   "resposta": "Troponina.",
+   "explicacao": "É mais sensível e específica que a CK-MB.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0096",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE é o choque elétrico usado na parada cardíaca em fibrilação ventricular.",
+   "resposta": "Desfibrilação.",
+   "explicacao": "Assistolia e atividade elétrica sem pulso não são chocáveis.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0097",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA bactéria é a causa mais comum de endocardite em usuários de drogas injetáveis.",
+   "resposta": "Staphylococcus aureus.",
+   "explicacao": "Costuma acometer a valva tricúspide.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0098",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Supradesnivelamento difuso do ST com infradesnivelamento do PR sugere ESTA doença.",
+   "resposta": "Pericardite aguda.",
+   "explicacao": "A dor melhora ao se inclinar para frente.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0099",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Hipotensão, turgência jugular e abafamento das bulhas compõem ESTA tríade do tamponamento cardíaco.",
+   "resposta": "Tríade de Beck.",
+   "explicacao": "O tratamento é a pericardiocentese.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0100",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O ritmo de compressões na reanimação cardiopulmonar do adulto deve ficar NESTA faixa por minuto.",
+   "resposta": "100 a 120.",
+   "explicacao": "Com profundidade de 5 a 6 cm e retorno completo do tórax.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0101",
+   "tema": "Medicina geral",
+   "categoria": "Cardiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA doença valvar, sequela da febre reumática, dá sopro diastólico em ruflar no foco mitral.",
+   "resposta": "Estenose mitral.",
+   "explicacao": "Pode causar fibrilação atrial e hipertensão pulmonar.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0102",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o principal fator de risco para câncer de pulmão e DPOC.",
+   "resposta": "Tabagismo.",
+   "explicacao": "Parar de fumar é a medida que mais muda o prognóstico da DPOC.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0103",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE exame mede o fluxo de ar e diagnostica obstrução em asma e DPOC.",
+   "resposta": "Espirometria.",
+   "explicacao": "A relação VEF1/CVF abaixo de 0,70 após broncodilatador confirma obstrução na DPOC.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0104",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA vacina, aplicada todo ano, previne a principal infecção viral sazonal do pulmão.",
+   "resposta": "Vacina contra influenza.",
+   "explicacao": "É a vacina da gripe, recomendada a idosos e a grupos de risco.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0105",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Dispneia súbita, dor pleurítica e taquicardia após cirurgia ortopédica sugerem ESTA emergência.",
+   "resposta": "Tromboembolismo pulmonar.",
+   "explicacao": "A angiotomografia de tórax confirma o diagnóstico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0106",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Ar entre as pleuras, com colapso do pulmão, tem ESTE nome.",
+   "resposta": "Pneumotórax.",
+   "explicacao": "O hipertensivo exige descompressão imediata com agulha.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0107",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE escore de 5 itens, com confusão, ureia, frequência respiratória, pressão e idade, avalia a gravidade da pneumonia.",
+   "resposta": "CURB-65.",
+   "explicacao": "Pontuação 0 a 1 permite, em geral, tratamento ambulatorial.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0108",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA bactéria é a causa mais comum de pneumonia adquirida na comunidade.",
+   "resposta": "Streptococcus pneumoniae (pneumococo).",
+   "explicacao": "É coberta por amoxicilina ou ceftriaxona.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0109",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Ronco alto, pausas respiratórias e sonolência diurna sugerem ESTA doença, confirmada pela polissonografia.",
+   "resposta": "Apneia obstrutiva do sono.",
+   "explicacao": "O CPAP é o tratamento de escolha nos casos moderados a graves.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0110",
+   "tema": "Medicina geral",
+   "categoria": "Pneumologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Na pleura, ESTES critérios separam o derrame exsudato do transudato.",
+   "resposta": "Critérios de Light.",
+   "explicacao": "Usam as relações de proteína e LDH entre o líquido pleural e o soro.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0111",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA bactéria do estômago, descoberta por australianos que ganharam o Nobel, causa úlcera péptica.",
+   "resposta": "Helicobacter pylori.",
+   "explicacao": "Barry Marshall chegou a beber uma cultura da bactéria para provar a tese.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0112",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Dor que começa em volta do umbigo e migra para a fossa ilíaca direita sugere ESTA doença.",
+   "resposta": "Apendicite aguda.",
+   "explicacao": "O ponto de McBurney é o local clássico de dor.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0113",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Pele e olhos amarelados por acúmulo de bilirrubina têm ESTE nome.",
+   "resposta": "Icterícia.",
+   "explicacao": "Fica visível com bilirrubina acima de cerca de 2,5 a 3 mg/dL.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0114",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Dor em hipocôndrio direito que faz o paciente interromper a inspiração à palpação é ESTE sinal da colecistite.",
+   "resposta": "Sinal de Murphy.",
+   "explicacao": "A ultrassonografia é o exame inicial.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0115",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Álcool e cálculos biliares são as duas principais causas DESTA inflamação abdominal.",
+   "resposta": "Pancreatite aguda.",
+   "explicacao": "A lipase acima de 3 vezes o normal ajuda no diagnóstico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0116",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA hepatite viral tem vacina, transmissão fecal-oral e não cronifica.",
+   "resposta": "Hepatite A.",
+   "explicacao": "A hepatite E também é fecal-oral.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0117",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Na cirrose, ESTE escore com bilirrubina, albumina, INR, ascite e encefalopatia classifica a gravidade em A, B ou C.",
+   "resposta": "Child-Pugh.",
+   "explicacao": "O MELD é usado para priorizar o transplante.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0118",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Inflamação transmural, \"salteada\", com fístulas e lesões da boca ao ânus caracteriza ESTA doença.",
+   "resposta": "Doença de Crohn.",
+   "explicacao": "A retocolite ulcerativa, ao contrário, é contínua e restrita à mucosa do cólon.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0119",
+   "tema": "Medicina geral",
+   "categoria": "Gastroenterologia e fígado",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA doença autoimune é desencadeada pelo glúten e diagnosticada pelo anticorpo antitransglutaminase.",
+   "resposta": "Doença celíaca.",
+   "explicacao": "A biópsia duodenal mostra atrofia das vilosidades.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0120",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA dor intensa, em cólica, no flanco que irradia para a virilha é típica do cálculo renal.",
+   "resposta": "Cólica renal (nefrética).",
+   "explicacao": "Hematúria costuma acompanhar o quadro.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0121",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE tratamento substitui a função dos rins com uma máquina, em geral três vezes por semana.",
+   "resposta": "Hemodiálise.",
+   "explicacao": "Diabetes e hipertensão são as principais causas de doença renal que leva à diálise.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0122",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE exame de sangue é o mais usado para estimar a função renal.",
+   "resposta": "Creatinina.",
+   "explicacao": "É a base do cálculo da taxa de filtração glomerular estimada.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0123",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Edema, proteinúria acima de 3,5 g por dia, hipoalbuminemia e dislipidemia definem ESTA síndrome.",
+   "resposta": "Síndrome nefrótica.",
+   "explicacao": "Na criança, a causa mais comum é a doença por lesão mínima.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0124",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Hematúria, hipertensão e edema semanas após uma faringite em criança sugerem ESTA doença.",
+   "resposta": "Glomerulonefrite pós-estreptocócica.",
+   "explicacao": "O C3 fica baixo e volta ao normal em até 8 semanas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0125",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE eletrólito, quando alto, dá ondas T apiculadas no eletrocardiograma e pode parar o coração.",
+   "resposta": "Potássio.",
+   "explicacao": "Gluconato de cálcio estabiliza a membrana do miocárdio.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0126",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Corrigir rápido demais a hiponatremia crônica pode causar ESTA lesão neurológica.",
+   "resposta": "Mielinólise pontina (síndrome de desmielinização osmótica).",
+   "explicacao": "Limita-se a correção a cerca de 8 a 10 mEq/L em 24 horas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0127",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Ânion gap elevado é marca DESTE grupo de distúrbios ácido-base.",
+   "resposta": "Acidose metabólica com ânion gap aumentado.",
+   "explicacao": "Causas: cetoacidose, acidose lática, insuficiência renal e intoxicações.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0128",
+   "tema": "Medicina geral",
+   "categoria": "Nefrologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Cistos renais múltiplos, bilaterais e herdados de forma dominante caracterizam ESTA doença.",
+   "resposta": "Doença renal policística autossômica dominante.",
+   "explicacao": "Associa-se a aneurismas cerebrais.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0129",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Glicemia de jejum igual ou acima de 126 mg/dL, em duas ocasiões, define ESTA doença.",
+   "resposta": "Diabetes mellitus.",
+   "explicacao": "Hemoglobina glicada de 6,5% ou mais também faz o diagnóstico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0130",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE exame de sangue reflete a média da glicose nos últimos 3 meses.",
+   "resposta": "Hemoglobina glicada (HbA1c).",
+   "explicacao": "A meta habitual no diabetes é abaixo de 7%.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0131",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Exoftalmia, tremor, perda de peso e bócio difuso sugerem ESTA doença.",
+   "resposta": "Doença de Graves.",
+   "explicacao": "É causada por anticorpos que estimulam o receptor do TSH.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0132",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE hormônio, dosado em primeiro lugar, é o melhor rastreio de doença da tireoide.",
+   "resposta": "TSH.",
+   "explicacao": "Alto no hipotireoidismo primário e baixo no hipertireoidismo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0133",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Face em lua cheia, giba, estrias violáceas e obesidade central caracterizam ESTA síndrome.",
+   "resposta": "Síndrome de Cushing.",
+   "explicacao": "A causa mais comum é o uso de corticoide.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0134",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA tireoidite autoimune é a causa mais comum de hipotireoidismo em áreas sem falta de iodo.",
+   "resposta": "Tireoidite de Hashimoto.",
+   "explicacao": "Marcada pelo anticorpo antitireoperoxidase (anti-TPO).",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0135",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Glicemia muito alta, cetonas no sangue e acidose definem ESTA emergência do diabetes tipo 1.",
+   "resposta": "Cetoacidose diabética.",
+   "explicacao": "O tratamento é hidratação, insulina e reposição de potássio.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0136",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Hiperpigmentação, hipotensão, hiponatremia e hiperpotassemia sugerem ESTA insuficiência adrenal.",
+   "resposta": "Doença de Addison.",
+   "explicacao": "O ACTH alto escurece a pele.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0137",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE tumor da adrenal causa crises de cefaleia, sudorese e palpitações com hipertensão.",
+   "resposta": "Feocromocitoma.",
+   "explicacao": "Rastreia-se com metanefrinas no plasma ou na urina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0138",
+   "tema": "Medicina geral",
+   "categoria": "Endocrinologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE tumor da hipófise, o mais comum entre os funcionantes, causa galactorreia e amenorreia.",
+   "resposta": "Prolactinoma.",
+   "explicacao": "O tratamento inicial é com agonista dopaminérgico, como a cabergolina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0139",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Na campanha brasileira, ESTE acrônimo ajuda a reconhecer o AVC: Sorriso, Abraço, Música, Urgente.",
+   "resposta": "SAMU.",
+   "explicacao": "Testa a face, a força dos braços e a fala; na dúvida, ligar 192. Em inglês, o equivalente é FAST.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0140",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA doença causa tremor de repouso, rigidez e lentidão dos movimentos.",
+   "resposta": "Doença de Parkinson.",
+   "explicacao": "Deve-se à perda de neurônios dopaminérgicos da substância negra.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0141",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE tipo de cefaleia, pulsátil, unilateral, com náusea e aversão à luz, pode ter aura.",
+   "resposta": "Enxaqueca.",
+   "explicacao": "É mais comum em mulheres.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0142",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"A pior dor de cabeça da vida\", de início súbito, sugere ESTA emergência.",
+   "resposta": "Hemorragia subaracnóidea.",
+   "explicacao": "Costuma decorrer de ruptura de aneurisma cerebral.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0143",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Fraqueza ascendente, sem reflexos, dias após uma diarreia ou gripe, sugere ESTA síndrome.",
+   "resposta": "Síndrome de Guillain-Barré.",
+   "explicacao": "O Campylobacter jejuni é um gatilho clássico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0144",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA escala avalia o nível de consciência pela abertura ocular, resposta verbal e motora.",
+   "resposta": "Escala de Coma de Glasgow.",
+   "explicacao": "Varia de 3 a 15; 8 ou menos indica intubação.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0145",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Ptose que piora ao fim do dia e melhora com repouso sugere ESTA doença da junção neuromuscular.",
+   "resposta": "Miastenia gravis.",
+   "explicacao": "Associa-se a anticorpos antirreceptor de acetilcolina e a timoma.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0146",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Neurite óptica e lesões desmielinizantes \"disseminadas no tempo e no espaço\" definem ESTA doença.",
+   "resposta": "Esclerose múltipla.",
+   "explicacao": "É mais comum em mulheres jovens.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0147",
+   "tema": "Medicina geral",
+   "categoria": "Neurologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Na trombólise do AVC isquêmico, a janela clássica a partir do início dos sintomas é DESTE tempo.",
+   "resposta": "4,5 horas.",
+   "explicacao": "A trombectomia mecânica pode ser feita em janelas maiores.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0148",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Hemácias pequenas e pálidas na anemia sugerem primeiro ESTA deficiência.",
+   "resposta": "Deficiência de ferro.",
+   "explicacao": "A ferritina baixa confirma.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0149",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Hemácias em forma de foice caracterizam ESTA doença hereditária.",
+   "resposta": "Anemia falciforme.",
+   "explicacao": "Decorre da hemoglobina S.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0150",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE exame do sangue conta hemácias, leucócitos e plaquetas.",
+   "resposta": "Hemograma.",
+   "explicacao": "É o exame laboratorial mais pedido da medicina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0151",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Na anemia por falta DESTA vitamina pode haver formigamento e perda do sentido de posição.",
+   "resposta": "Vitamina B12.",
+   "explicacao": "A anemia perniciosa é causa autoimune clássica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0152",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTA hemoglobinopatia é mais comum em descendentes de povos do Mediterrâneo e tem formas alfa e beta.",
+   "resposta": "Talassemia.",
+   "explicacao": "A forma maior exige transfusões regulares.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0153",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "\"Linfonodo indolor, febre, suor noturno e perda de peso\" são os sintomas B DESTA doença.",
+   "resposta": "Linfoma.",
+   "explicacao": "O de Hodgkin tem as células de Reed-Sternberg.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0154",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Bastonetes de Auer no esfregaço apontam para ESTE tipo de leucemia.",
+   "resposta": "Leucemia mieloide aguda.",
+   "explicacao": "A variante promielocítica responde ao ácido transretinoico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0155",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O cromossomo Filadélfia, t(9;22), é a marca DESTA leucemia.",
+   "resposta": "Leucemia mieloide crônica.",
+   "explicacao": "O imatinibe, que bloqueia o BCR-ABL, mudou o prognóstico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0156",
+   "tema": "Medicina geral",
+   "categoria": "Hematologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA deficiência enzimática faz hemácias se romperem após comer fava ou usar certos remédios.",
+   "resposta": "Deficiência de G6PD.",
+   "explicacao": "Primaquina e sulfas também podem desencadear hemólise.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0157",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE hormônio é detectado pelo teste de gravidez.",
+   "resposta": "Beta-hCG (gonadotrofina coriônica humana).",
+   "explicacao": "É produzido pelo trofoblasto.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0158",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE vírus causa quase todos os casos de câncer de colo do útero.",
+   "resposta": "HPV (papilomavírus humano).",
+   "explicacao": "A vacina é oferecida pelo SUS a meninas e meninos.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0159",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE exame de rastreio colhe células do colo do útero.",
+   "resposta": "Papanicolau (citologia oncótica).",
+   "explicacao": "No Brasil, vem sendo substituído pelo teste de DNA-HPV.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0160",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE suplemento, iniciado antes da gravidez, previne defeitos do tubo neural.",
+   "resposta": "Ácido fólico.",
+   "explicacao": "O ideal é começar ao menos 1 mês antes da concepção.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0161",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Hipertensão com proteinúria após 20 semanas de gestação define ESTA doença.",
+   "resposta": "Pré-eclâmpsia.",
+   "explicacao": "Se houver convulsão, é eclâmpsia, tratada com sulfato de magnésio.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0162",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Hemólise, enzimas hepáticas elevadas e plaquetas baixas formam ESTA síndrome da gestação.",
+   "resposta": "Síndrome HELLP.",
+   "explicacao": "É forma grave de pré-eclâmpsia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0163",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE escore avalia o recém-nascido no 1º e no 5º minuto de vida.",
+   "resposta": "Apgar.",
+   "explicacao": "Criado pela anestesiologista Virginia Apgar; vai de 0 a 10.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0164",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Dor pélvica, atraso menstrual e beta-hCG positivo com útero vazio sugerem ESTA emergência.",
+   "resposta": "Gravidez ectópica.",
+   "explicacao": "O local mais comum é a tuba uterina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0165",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Ovários com múltiplos cistos, ciclos irregulares e excesso de androgênios caracterizam ESTA síndrome.",
+   "resposta": "Síndrome dos ovários policísticos.",
+   "explicacao": "Associa-se a resistência à insulina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0166",
+   "tema": "Medicina geral",
+   "categoria": "Ginecologia e obstetrícia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Tecido do endométrio fora do útero, com dor pélvica e infertilidade, define ESTA doença.",
+   "resposta": "Endometriose.",
+   "explicacao": "O diagnóstico de certeza é por videolaparoscopia.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0167",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "No atendimento ao trauma, a sequência começa por ESTA letra, que cuida da via aérea.",
+   "resposta": "A (Airway).",
+   "explicacao": "ABCDE: via aérea com proteção da coluna cervical, respiração, circulação, neurológico e exposição.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0168",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE cirurgião húngaro reduziu as mortes por febre puerperal com a lavagem das mãos.",
+   "resposta": "Ignaz Semmelweis.",
+   "explicacao": "Foi ridicularizado em vida e hoje é chamado de \"salvador das mães\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0169",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Hérnia que aparece na virilha, acima do ligamento inguinal, recebe ESTE nome.",
+   "resposta": "Hérnia inguinal.",
+   "explicacao": "É a hérnia mais comum da parede abdominal.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0170",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Na queimadura, ESTA regra divide o corpo em áreas de 9% para estimar a superfície queimada.",
+   "resposta": "Regra dos nove (de Wallace).",
+   "explicacao": "Orienta a reposição de volume pela fórmula de Parkland.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0171",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Dor abdominal que piora ao soltar bruscamente a mão após a compressão é ESTE sinal de peritonite.",
+   "resposta": "Sinal de Blumberg.",
+   "explicacao": "Indica irritação peritoneal.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0172",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Fratura com o osso exposto ao ambiente recebe ESTE nome.",
+   "resposta": "Fratura exposta.",
+   "explicacao": "Exige antibiótico precoce e limpeza cirúrgica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0173",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA classificação, de I a V, gradua o risco anestésico pelo estado clínico do paciente.",
+   "resposta": "Classificação ASA.",
+   "explicacao": "ASA I é paciente saudável; ASA V, moribundo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0174",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Ar sob o diafragma na radiografia de tórax em pé sugere ESTA complicação.",
+   "resposta": "Perfuração de víscera oca (pneumoperitônio).",
+   "explicacao": "É indicação de cirurgia de urgência.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0175",
+   "tema": "Medicina geral",
+   "categoria": "Cirurgia e trauma",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA \"hora\" do trauma é o período inicial em que o atendimento rápido mais salva vidas.",
+   "resposta": "Hora de ouro.",
+   "explicacao": "O conceito é do cirurgião R. Adams Cowley.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0176",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE é o número do SAMU no Brasil.",
+   "resposta": "192.",
+   "explicacao": "O dos Bombeiros é 193, e o da Polícia Militar, 190.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0177",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Na anafilaxia, ESTE medicamento intramuscular é a primeira escolha.",
+   "resposta": "Adrenalina (epinefrina).",
+   "explicacao": "Aplica-se na face anterolateral da coxa.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0178",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA manobra desobstrui a via aérea de quem está engasgado, com compressões abdominais.",
+   "resposta": "Manobra de Heimlich.",
+   "explicacao": "Em bebês, usam-se tapas nas costas e compressões no tórax.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0179",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Infecção com disfunção orgânica ameaçadora à vida define ESTA síndrome.",
+   "resposta": "Sepse.",
+   "explicacao": "Na suspeita, colhem-se culturas e inicia-se antibiótico na primeira hora.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0180",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE escore rápido de sepse à beira do leito usa frequência respiratória, confusão e pressão sistólica.",
+   "resposta": "qSOFA.",
+   "explicacao": "Dois ou mais pontos indicam maior risco de morte.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0181",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE ácido, medido no sangue, indica hipoperfusão dos tecidos no choque.",
+   "resposta": "Lactato.",
+   "explicacao": "Acima de 2 mmol/L sugere hipoperfusão.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0182",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Miose, salivação, broncorreia e bradicardia após contato com agrotóxico sugerem intoxicação por ESTA classe.",
+   "resposta": "Organofosforados (ou carbamatos).",
+   "explicacao": "O antídoto inicial é a atropina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0183",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Na hipotermia grave, diz-se que ninguém está morto até estar ASSIM.",
+   "resposta": "Quente e morto.",
+   "explicacao": "A reanimação continua até o reaquecimento.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0184",
+   "tema": "Medicina geral",
+   "categoria": "Emergência e UTI",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTA síndrome, causada por neurolépticos, combina febre alta, rigidez e alteração da consciência.",
+   "resposta": "Síndrome neuroléptica maligna.",
+   "explicacao": "O CPK sobe muito; trata-se suspendendo o fármaco e com dantroleno ou bromocriptina.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0185",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE transtorno alterna episódios de depressão e de mania.",
+   "resposta": "Transtorno bipolar.",
+   "explicacao": "O lítio é o estabilizador de humor clássico.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0186",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Medo intenso e súbito, com taquicardia, falta de ar e sensação de morte, define ESTA crise.",
+   "resposta": "Crise de pânico.",
+   "explicacao": "Pode ser confundida com infarto.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0187",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA classe de antidepressivos, como fluoxetina e sertralina, é a mais prescrita.",
+   "resposta": "Inibidores seletivos da recaptação de serotonina.",
+   "explicacao": "Levam algumas semanas para fazer efeito.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0188",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Delírios, alucinações auditivas e discurso desorganizado são sintomas DESTE transtorno.",
+   "resposta": "Esquizofrenia.",
+   "explicacao": "Costuma começar no fim da adolescência ou início da vida adulta.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0189",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Confusão de início agudo e flutuante em idoso internado define ESTA síndrome.",
+   "resposta": "Delirium.",
+   "explicacao": "Infecção, fármacos e desidratação são causas comuns.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0190",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Pensamentos intrusivos e rituais repetitivos, como lavar as mãos, caracterizam ESTE transtorno.",
+   "resposta": "Transtorno obsessivo-compulsivo.",
+   "explicacao": "Trata-se com ISRS em dose alta e terapia cognitivo-comportamental.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0191",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE estabilizador de humor exige dosagem sérica, pois a faixa terapêutica é estreita.",
+   "resposta": "Lítio.",
+   "explicacao": "Tóxico em excesso: tremor, ataxia e confusão.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0192",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Confusão, ataxia e alteração dos movimentos oculares em etilista definem ESTA encefalopatia.",
+   "resposta": "Encefalopatia de Wernicke.",
+   "explicacao": "Dá-se tiamina antes da glicose.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0193",
+   "tema": "Medicina geral",
+   "categoria": "Psiquiatria",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O delirium tremens costuma surgir NESTE intervalo após a última dose de álcool.",
+   "resposta": "48 a 96 horas (2 a 4 dias).",
+   "explicacao": "É a forma mais grave da abstinência alcoólica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0194",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE câncer de pele, o mais comum, raramente dá metástase.",
+   "resposta": "Carcinoma basocelular.",
+   "explicacao": "O fator de risco principal é a exposição solar.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0195",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "A regra do ABCDE ajuda a reconhecer ESTE câncer de pele, o mais letal.",
+   "resposta": "Melanoma.",
+   "explicacao": "Assimetria, bordas irregulares, cores variadas, diâmetro acima de 6 mm e evolução.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0196",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Placas avermelhadas com escamas prateadas nos cotovelos e joelhos sugerem ESTA doença.",
+   "resposta": "Psoríase.",
+   "explicacao": "Até cerca de um terço desenvolve artrite psoriásica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0197",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Manchas brancas despigmentadas por perda de melanócitos definem ESTA doença.",
+   "resposta": "Vitiligo.",
+   "explicacao": "Tem origem autoimune.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0198",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Vesículas dolorosas em faixa, seguindo um dermátomo, caracterizam ESTA doença.",
+   "resposta": "Herpes-zóster.",
+   "explicacao": "É a reativação do vírus da varicela.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0199",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Coceira intensa à noite, pior em dobras e entre os dedos, em toda a família, sugere ESTA parasitose.",
+   "resposta": "Escabiose (sarna).",
+   "explicacao": "Trata-se com permetrina ou ivermectina, incluindo os contactantes.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0200",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Descolamento da pele em grandes áreas após medicamento, com mucosas acometidas, define ESTA reação grave.",
+   "resposta": "Necrólise epidérmica tóxica.",
+   "explicacao": "Acima de 30% da superfície; abaixo de 10% é Stevens-Johnson.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0201",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE sinal é o descolamento da pele sã à fricção, típico do pênfigo.",
+   "resposta": "Sinal de Nikolsky.",
+   "explicacao": "No penfigoide bolhoso, as bolhas são tensas e o sinal é negativo.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0202",
+   "tema": "Medicina geral",
+   "categoria": "Dermatologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Pápulas e nódulos violáceos em paciente com aids sugerem ESTE tumor vascular.",
+   "resposta": "Sarcoma de Kaposi.",
+   "explicacao": "É associado ao herpes-vírus humano 8.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0203",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE instrumento, inventado por Laennec em 1816, é o símbolo do médico.",
+   "resposta": "Estetoscópio.",
+   "explicacao": "O primeiro era um tubo de madeira.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0204",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Dedos com pontas alargadas e unhas em \"vidro de relógio\" recebem ESTE nome.",
+   "resposta": "Baqueteamento digital.",
+   "explicacao": "Associa-se a doenças pulmonares e cardíacas crônicas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0205",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "Inspeção, palpação, percussão e ESTA etapa compõem o exame físico.",
+   "resposta": "Ausculta.",
+   "explicacao": "No abdome, a ausculta vem antes da palpação.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0206",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Respiração rápida e profunda na cetoacidose recebe o nome DESTE médico alemão.",
+   "resposta": "Kussmaul.",
+   "explicacao": "É uma compensação da acidose metabólica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0207",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Ciclos de respiração crescente e decrescente com pausas de apneia recebem ESTE nome.",
+   "resposta": "Respiração de Cheyne-Stokes.",
+   "explicacao": "Comum na insuficiência cardíaca grave e em lesões neurológicas.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0208",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "Pulso que diminui de amplitude na inspiração, com queda da pressão sistólica acima de 10 mmHg, é ESTE sinal.",
+   "resposta": "Pulso paradoxal.",
+   "explicacao": "Sugere tamponamento cardíaco ou asma grave.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0209",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Extensão do hálux ao estimular a planta do pé indica lesão do primeiro neurônio motor; é ESTE sinal.",
+   "resposta": "Sinal de Babinski.",
+   "explicacao": "É normal em bebês até cerca de 1 ano.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0210",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Rigidez de nuca com flexão involuntária dos quadris ao fletir o pescoço é ESTE sinal de meningite.",
+   "resposta": "Sinal de Brudzinski.",
+   "explicacao": "O de Kernig é a dor ao estender o joelho com o quadril fletido.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0211",
+   "tema": "Medicina geral",
+   "categoria": "Semiologia",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "Manchas hemorrágicas sob as unhas e nódulos dolorosos na polpa dos dedos sugerem ESTA infecção do coração.",
+   "resposta": "Endocardite infecciosa.",
+   "explicacao": "Os nódulos dolorosos são de Osler; as manchas indolores nas palmas, de Janeway.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0212",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE sistema de saúde brasileiro foi criado pela Constituição de 1988.",
+   "resposta": "SUS (Sistema Único de Saúde).",
+   "explicacao": "Seus princípios são universalidade, integralidade e equidade.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0213",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTE personagem de Ziraldo virou o mascote das campanhas de vacinação no Brasil.",
+   "resposta": "Zé Gotinha.",
+   "explicacao": "Foi criado em 1986 para a vacina contra a poliomielite.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0214",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "facil",
+   "valor": null,
+   "pista": "ESTA doença foi a primeira, e até hoje a única humana, erradicada do mundo pela vacinação.",
+   "resposta": "Varíola.",
+   "explicacao": "A erradicação foi declarada pela OMS em 1980.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0215",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE programa brasileiro leva equipes de saúde da família aos bairros, com agentes comunitários.",
+   "resposta": "Estratégia Saúde da Família.",
+   "explicacao": "É a porta de entrada preferencial da atenção básica.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0216",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE tipo de prevenção evita danos causados pelo excesso de intervenções médicas.",
+   "resposta": "Prevenção quaternária.",
+   "explicacao": "Exemplo: evitar exames de rastreio sem indicação.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0217",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "media",
+   "valor": null,
+   "pista": "ESTE órgão federal regula medicamentos e alimentos no Brasil.",
+   "resposta": "Anvisa.",
+   "explicacao": "Criada em 1999.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0218",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "ESTE instrumento de 1978, assinado no Cazaquistão, fez da atenção primária a base dos sistemas de saúde.",
+   "resposta": "Declaração de Alma-Ata.",
+   "explicacao": "Lema: \"Saúde para todos no ano 2000\".",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0219",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "O conceito de \"saúde como completo bem-estar físico, mental e social\" é DESTA organização.",
+   "resposta": "Organização Mundial da Saúde.",
+   "explicacao": "Foi escrito na constituição da OMS, em 1946.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
+   ],
+   "origemId": null
+  },
+  {
+   "id": "MED-0220",
+   "tema": "Medicina geral",
+   "categoria": "Saúde pública e SUS",
+   "dificuldade": "dificil",
+   "valor": null,
+   "pista": "A conferência de 1986 que lançou as bases do SUS teve ESTE número.",
+   "resposta": "8ª Conferência Nacional de Saúde.",
+   "explicacao": "Foi presidida pelo sanitarista Sérgio Arouca.",
+   "imagem": null,
+   "creditoImagem": null,
+   "fonte": "Elaborada por Claude (medicina geral); revisar",
+   "tipo": "original",
+   "status": "rascunho",
+   "final": false,
+   "tags": [
+    "medicina-geral"
    ],
    "origemId": null
   }
