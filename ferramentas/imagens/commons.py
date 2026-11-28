@@ -6,9 +6,9 @@ UA = {"User-Agent": "QuizShowEducacional/1.0 (projeto educacional sem fins lucra
 LIVRES = re.compile(r"^(CC0|CC BY(-SA)? ?\d|CC BY(-SA)?$|Public domain|PD|Domínio público|No restrictions|Attribution)", re.I)
 
 def get(url, binario=False):
-    for t in range(4):
+    for t in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
                 b = r.read(); return b if binario else json.loads(b)
         except Exception as e:
             print("erro", e, url[:120]); time.sleep(3 * (t + 1))
@@ -17,7 +17,7 @@ def get(url, binario=False):
 def limpa(s): return html.unescape(re.sub(r"<[^>]+>", "", s or "")).strip()
 
 def info(params):
-    q = dict(action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|mime|size", iiurlwidth="1000", **params)
+    q = dict(action="query", format="json", prop="imageinfo", iiprop="url|extmetadata|mime|size", iiurlwidth="960", **params)
     d = get(API + "?" + urllib.parse.urlencode(q)) or {}
     out = []
     for p in (d.get("query", {}).get("pages", {}) or {}).values():
@@ -39,7 +39,7 @@ def buscar(pedido, saida):
         res[pid] = dict(campo=campo, termo=termo, candidatas=cands)
         tiles = []
         for i, c in enumerate(cands):
-            b = get(c["thumb"].replace("1000px", "400px"), True) if c["thumb"] else None
+            b = get(c["thumb"].replace("960px", "330px"), True) if c["thumb"] else None
             if not b: continue
             fn = f"{saida}/{pid}_{i}.jpg"; open(fn, "wb").write(b)
             try: tiles.append((i, Image.open(fn).convert("RGB")))
