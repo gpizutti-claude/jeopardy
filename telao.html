@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Jeopardy da Reumatologia</title>
+<title>Quiz Show</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -62,6 +62,7 @@
   .equipe-linha button { background: rgba(255,255,255,.1); color: #fff; border: 0; border-radius: 10px; width: 40px; font-size: 18px; }
   .linha-botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
   .botoes-menu { display: flex; gap: 14px; margin-top: 22px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  a.btn { text-decoration: none; display: inline-block; }
   .btn { border: 3px solid #000; border-radius: 12px; padding: 12px 22px; font-weight: 800; letter-spacing: .3px;
     background: var(--cinza); color: #fff; box-shadow: 0 4px 0 #000; }
   .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #000; }
@@ -202,14 +203,14 @@
 
 <!-- ================= MENU ================= -->
 <div class="tela" id="menu">
-  <div class="logo">JEOPARDY<small>DA REUMATOLOGIA</small></div>
+  <div class="logo">QUIZ SHOW</div>
   <div class="menu-grade">
     <section class="cartao c-painel">
       <h2><span class="passo">1</span> Escolha o painel</h2>
       <div class="modos">
         <button class="modo ativo" data-modo="sortear"><b>Sortear</b><small>Painel novo, montado na hora a partir do banco de questões</small></button>
         <button class="modo" data-modo="pronto"><b>Painel pronto</b><small>Painéis já montados e equilibrados</small></button>
-        <button class="modo" data-modo="excel"><b>Meu Excel</b><small>Planilha no modelo atual</small></button>
+        <button class="modo" data-modo="excel"><b>Meu Excel</b><small>Planilha no modelo do site (baixe aqui)</small></button>
       </div>
       <div class="area" id="areaSortear">
         <p class="nota" id="bancoStatus">Carregando o banco de questões…</p>
@@ -220,7 +221,9 @@
         <div class="prontos" id="prontos"><p class="nota">Carregando os painéis prontos…</p></div>
       </div>
       <div class="area" id="areaExcel" hidden>
-        <button class="btn mini" id="menuImportar">Escolher arquivo .xlsx</button>
+        <div class="linha-botoes"><button class="btn mini" id="menuImportar">Escolher arquivo .xlsx</button>
+          <a class="btn mini" id="baixarModelo" href="modelos/Modelo_Quiz_Show.xlsx" download="Modelo_Quiz_Show.xlsx">Baixar modelo do Excel</a></div>
+        <p class="nota">O modelo traz instruções para preencher à mão e um texto pronto para pedir a uma IA que monte o painel.</p>
         <p class="nota" id="excelStatus">Nenhum arquivo escolhido.</p>
       </div>
       <p class="nota">Sem internet? <button class="link" id="usarExemplo">Jogue o painel de exemplo</button>.</p>
@@ -232,7 +235,7 @@
         <button data-v="duplo"><b>Painel duplo</b><small>o 2º painel vale o dobro</small></button>
       </div>
       <div class="seg" id="segFinal">
-        <button data-v="sim" class="ativo"><b>Com pergunta final</b><small>sorteada do banco</small></button>
+        <button data-v="sim" class="ativo"><b>Com pergunta final</b><small>a do Excel, se houver; senão, sorteada do banco</small></button>
         <button data-v="nao"><b>Sem pergunta final</b><small>o jogo acaba no painel</small></button>
       </div>
       <details class="mais">
@@ -258,7 +261,7 @@
 <!-- ================= JOGO ================= -->
 <div class="tela" id="jogo">
   <div id="topo">
-    <h1 id="titulo">JEOPARDY</h1>
+    <h1 id="titulo">QUIZ SHOW</h1>
     <button id="btnMenu">Menu</button>
     <button data-rodada="1" class="ativo">Rodada 1</button>
     <button data-rodada="2">Rodada 2</button>
