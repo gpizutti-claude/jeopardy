@@ -27,7 +27,7 @@ Na planilha de revisão, as abas PROVAS_SBR e GERAIS_NOVAS também aceitam a col
 Entraram 159 pistas de medicina geral, com a tag `medicina-geral`, por disciplina da faculdade: Fisiologia, Farmacologia geral, Cardiologia, Pneumologia, Gastroenterologia e fígado, Nefrologia, Endocrinologia, Neurologia, Hematologia, Ginecologia e obstetrícia, Cirurgia e trauma, Emergência e UTI, Psiquiatria, Dermatologia, Semiologia e Saúde pública e SUS, além de reforços em Anatomia e histologia e Doenças infecciosas.
 
 O banco foi reorganizado em 3 grupos, sem mudar nenhum ID:
-- Reumatologia: a antiga Reumatologia; Sjögren, com subcategorias "Sjögren: ..."; as categorias criativas de conteúdo reumatológico (Olho clínico, Malhação, Sobrenome de remédio, Letra por letra, Cardápio clínico, Na ponta do lápis, Sinal de quem?, Aperto no nervo); Síndromes e Medidas de desfecho.
+- Reumatologia: a antiga Reumatologia; Sjögren, em duas subcategorias ("Sjögren: clínica e diagnóstico" e "Sjögren: manifestações e tratamento"); as categorias criativas de conteúdo reumatológico (Olho clínico, Malhação, Sobrenome de remédio, Letra por letra, Cardápio clínico, Na ponta do lápis, Sinal de quem?, Aperto no nervo); Síndromes e Medidas de desfecho.
 - Medicina geral: as disciplinas novas; o restante da antiga Medicina geral; Clínica e metodologia; História da medicina; Pediatria.
 - Conhecimentos gerais: a antiga Conhecimentos gerais e Cultura pop e esporte.
 
