@@ -931,8 +931,8 @@
    "pista": "ESTA é a coloração arroxeada das pálpebras na dermatomiosite.",
    "resposta": "O heliótropo.",
    "explicacao": "Muitas vezes acompanha edema periorbitário; junto das pápulas de Gottron, é o sinal mais característico da dermatomiosite.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/reu-0047_heliotropo.jpg",
+   "creditoImagem": "Elizabeth M. Dugan, Adam M. Huber, Frederick W. Miller, L..., CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Painel Básico (Drive, v2)",
    "tipo": "original",
    "status": "revisada",
@@ -940,7 +940,8 @@
    "tags": [
     "Pele à mostra"
    ],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Dermatomyositis10.jpg"
   },
   {
    "id": "REU-0048",
@@ -1000,7 +1001,10 @@
    "tags": [
     "Pele à mostra"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0050_fenomeno-de-koebner.jpg",
+   "creditoImagemResposta": "Mohammad2018, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Opener_phenomena_new_photo_to_help_in_diagnosis.jpg"
   },
   {
    "id": "REU-0051",
@@ -1326,7 +1330,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ped-0007_parvovirus-b19.jpg",
+   "creditoImagemResposta": "Gzzz, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Slapped_cheek_Erythema_Infectiosum.png"
   },
   {
    "id": "PED-0008",
@@ -1337,14 +1344,15 @@
    "pista": "Pequenas manchas brancas na mucosa jugal, que antecedem o exantema do sarampo, recebem ESTE nome.",
    "resposta": "Manchas de Koplik.",
    "explicacao": "São consideradas patognomônicas do sarampo e aparecem um a dois dias antes do exantema.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/ped-0008_manchas-de-koplik.jpg",
+   "creditoImagem": "CDC, Public domain, via Wikimedia Commons",
    "fonte": "Painel Pediatria e provas de título (SBR)",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Koplik_spots,_measles_6111_lores.jpg"
   },
   {
    "id": "PED-0009",
@@ -1380,7 +1388,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ped-0010_escarlatina.jpg",
+   "creditoImagemResposta": "Whispyhistory, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Strep_throat_with_white_strawberry_tongue.jpg"
   },
   {
    "id": "PED-0011",
@@ -2178,7 +2189,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0096_ceratodermia-blenorragica.jpg",
+   "creditoImagemResposta": "Photo Credit: Content Providers(s): CDC/ Dr. M. F. Rein T..., Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Feet-Reiters_syndrome.jpg"
   },
   {
    "id": "REU-0097",
@@ -2472,7 +2486,10 @@
    "tags": [
     "Artrites por cristais"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0111_urato-monossodico.jpg",
+   "creditoImagemResposta": "Ed Uthman from Houston, TX, USA, CC BY 2.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Gout_-_monosodium_urate_crystals_in_joint_fluid_(1).jpg"
   },
   {
    "id": "REU-0112",
@@ -2492,7 +2509,10 @@
    "tags": [
     "Artrites por cristais"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0112_pirofosfato-de-calcio.jpg",
+   "creditoImagemResposta": "Mikael Häggström, M.D. Author info - Reusing images- Conf..., CC0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Birefringence_microscopy_of_pseudogout,_annotated.jpg"
   },
   {
    "id": "REU-0113",
@@ -2918,7 +2938,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0135_neuroartropatia-de-charcot.jpg",
+   "creditoImagemResposta": "Medicalpal, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Diabetic_Charcot_Foot_Deformity.jpg"
   },
   {
    "id": "REU-0136",
@@ -5276,7 +5299,10 @@
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0036_machado-de-assis.jpg",
+   "creditoImagemResposta": "Marc Ferrez / Adam Cuerden, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Machado_de_Assis_by_Marc_Ferrez.jpg"
   },
   {
    "id": "GER-0037",
@@ -5546,7 +5572,10 @@
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0051_mona-lisa.jpg",
+   "creditoImagemResposta": "Leonardo da Vinci, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg"
   },
   {
    "id": "GER-0052",
@@ -5564,7 +5593,10 @@
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0052_vincent-van-gogh.jpg",
+   "creditoImagemResposta": "Vincent van Gogh, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg"
   },
   {
    "id": "GER-0053",
@@ -5816,7 +5848,10 @@
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/his-0006_radiografia.jpg",
+   "creditoImagemResposta": "Wilhelm Röntgen, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:First_medical_X-ray_by_Wilhelm_R%C3%B6ntgen_of_his_wife_Anna_Bertha_Ludwig%27s_hand_-_18951222.jpg"
   },
   {
    "id": "HIS-0007",
@@ -5996,7 +6031,10 @@
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/his-0016_pierre-auguste-renoir.jpg",
+   "creditoImagemResposta": "Dornac, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Renoir,_Pierre-Auguste,_by_Dornac,_BNF_Gallica.jpg"
   },
   {
    "id": "HIS-0017",
@@ -6086,7 +6124,10 @@
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/his-0021_salgueiro.jpg",
+   "creditoImagemResposta": "WhiteTailedEagle, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:White_willow,_Salix_alba,_Siston_Common.jpeg"
   },
   {
    "id": "HIS-0022",
@@ -6626,7 +6667,10 @@
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/his-0051_henrique-viii.jpg",
+   "creditoImagemResposta": "Hans Holbein the Younger, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Hans_Holbein,_the_Younger,_Around_1497-1543_-_Portrait_of_Henry_VIII_of_England_-_Google_Art_Project.jpg"
   },
   {
    "id": "HIS-0052",
@@ -9159,14 +9203,15 @@
    "pista": "ESTE sinal é a equimose sobre a mastoide que denuncia fratura da base do crânio.",
    "resposta": "Sinal de Battle.",
    "explicacao": "Descrito pelo cirurgião inglês William Henry Battle em 1890, o sinal é uma equimose retroauricular, sobre a mastoide, que indica fratura da base do crânio. Pode levar horas a dias para surgir, de modo que sua ausência no atendimento inicial não afasta a fratura. Seu parceiro clássico é a equimose periorbital bilateral, os olhos de guaxinim. Otorragia, hemotímpano e fístula liquórica são outras pistas de fratura de base.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/med-0003_sinal-de-battle.jpg",
+   "creditoImagem": "Tinss, CC BY-SA 4.0, via Wikimedia Commons",
    "fonte": "Painel Criativo (Drive, 07/10/2026)",
    "tipo": "original",
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Battle%27s_sign.png"
   },
   {
    "id": "MED-0004",
@@ -9249,14 +9294,15 @@
    "pista": "ESTE anel castanho-esverdeado na periferia da córnea denuncia a doença de Wilson.",
    "resposta": "Anel de Kayser-Fleischer.",
    "explicacao": "O anel resulta do depósito de cobre na membrana de Descemet, na periferia da córnea, e pode exigir lâmpada de fenda para ser visto. Está presente na grande maioria dos pacientes com a forma neurológica da doença de Wilson e em cerca de metade dos que têm a forma hepática. A doença decorre de mutações no gene ATP7B, que prejudicam a excreção biliar de cobre.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/med-0008_anel-de-kayser-fleischer.jpg",
+   "creditoImagem": "Herbert L. Fred, MD, Hendrik A. van Dijk, CC BY 3.0, via Wikimedia Commons",
    "fonte": "Painel Criativo (Drive, 07/10/2026)",
    "tipo": "original",
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Kayser-Fleischer_ringArrow.jpg"
   },
   {
    "id": "MED-0009",
@@ -9951,14 +9997,15 @@
    "pista": "Corado pelo vermelho Congo, o amiloide brilha sob luz polarizada na cor DESTA fruta.",
    "resposta": "Maçã (verde-maçã).",
    "explicacao": "Corados pelo vermelho Congo, os depósitos de amiloide exibem birrefringência verde-maçã sob luz polarizada, achado que confirma o diagnóstico. Na reumatologia, a amiloidose AA complica doenças inflamatórias crônicas mal controladas, como artrite reumatoide e febre familiar do Mediterrâneo, e o rim é o órgão mais atingido. A biópsia de gordura abdominal é um método simples de investigação.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/med-0047_maca.jpg",
+   "creditoImagem": "Ed Uthman from Houston, TX, USA, CC BY 2.0, via Wikimedia Commons",
    "fonte": "Painel Criativo (Drive, 07/10/2026)",
    "tipo": "original",
    "status": "revisada",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Gastric_Amyloidosis_(Congo_red_stain,_crossed_polarizers)_(3595031587).jpg"
   },
   {
    "id": "MED-0048",
@@ -11862,7 +11909,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0323_cisto-de-baker.jpg",
+   "creditoImagemResposta": "Hellerhoff, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Grosse_lobulierte_Baker-Zyste_an_typischer_Stelle_26W_-_MR_-_001.jpg"
   },
   {
    "id": "REU-0324",
@@ -12330,7 +12380,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0349_morfeia.jpg",
+   "creditoImagemResposta": "Leith C Jones at English Wikipedia, CC BY 3.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:MercMorphea.JPG"
   },
   {
    "id": "REU-0350",
@@ -12395,14 +12448,15 @@
    "pista": "Eritema na região anterior do decote, na dermatomiosite, recebe ESTE nome.",
    "resposta": "Sinal do V.",
    "explicacao": "Na região posterior dos ombros, o equivalente é o sinal do xale.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/reu-0353_sinal-do-v.jpg",
+   "creditoImagem": "Elizabeth M. Dugan, Adam M. Huber, Frederick W. Miller, L..., CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Nova pista elaborada por Claude; revisar",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Dermatomyositis17.jpg"
   },
   {
    "id": "REU-0354",
@@ -13493,14 +13547,15 @@
    "pista": "Espessamento da fáscia palmar com retração em flexão dos dedos anular e mínimo leva ESTE epônimo.",
    "resposta": "Contratura de Dupuytren.",
    "explicacao": "Associa-se a diabetes, etilismo e tabagismo.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/reu-0414_contratura-de-dupuytren.jpg",
+   "creditoImagem": "Photograph: Frank C. Müller, Baden-Baden, CC BY-SA 4.0, via Wikimedia Commons",
    "fonte": "Nova pista elaborada por Claude; revisar",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Morbus_dupuytren_1_(fcm).jpg"
   },
   {
    "id": "REU-0415",
@@ -14256,7 +14311,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0456_pioderma-gangrenoso.jpg",
+   "creditoImagemResposta": "Crohnie, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Crohnie_Pyoderma_gangrenosum.jpg"
   },
   {
    "id": "REU-0457",
@@ -14364,7 +14422,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0462_episclerite.jpg",
+   "creditoImagemResposta": "Imrankabirhossain, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Episcleritis.jpg"
   },
   {
    "id": "REU-0463",
@@ -15282,7 +15343,10 @@
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ped-0024_doenca-mao-pe-boca.jpg",
+   "creditoImagemResposta": "KlatschmohnAcker, CC BY-SA 3.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Hand_Foot_Mouth_Disease_Adult_36Years.jpg"
   },
   {
    "id": "PED-0025",
@@ -15501,14 +15565,15 @@
    "pista": "O padrão vascular em rede violácea mostrado na perna recebe ESTE nome.",
    "resposta": "Livedo reticular.",
    "explicacao": "Persiste ao aquecer, ao contrário da cutis marmorata; pede pesquisa de antifosfolípides e vasculites.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Livedo_reticularis_of_left_leg.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Livedo reticularis of left leg.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Livedo_reticularis_of_left_leg.jpg",
+   "imagem": "imagens/reu-0509_livedo-reticular.jpg",
+   "creditoImagem": "Nantsupawat T et al, CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Livedo_reticularis_of_left_leg.jpg"
   },
   {
    "id": "REU-0510",
@@ -15519,14 +15584,15 @@
    "pista": "Os depósitos esbranquiçados mostrados, na esclerose sistêmica cutânea limitada, recebem ESTE nome.",
    "resposta": "Calcinose cutânea.",
    "explicacao": "É o C da sigla CREST; os depósitos são de hidroxiapatita.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Calcinosis_of_CREST_syndrome.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Calcinosis of CREST syndrome.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Calcinosis_of_CREST_syndrome.jpg",
+   "imagem": "imagens/reu-0510_calcinose-cutanea.jpg",
+   "creditoImagem": "Mikael Häggström, M.D. Author info - Reusing images- Conf..., CC0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Calcinosis_of_CREST_syndrome.jpg"
   },
   {
    "id": "REU-0511",
@@ -17766,7 +17832,10 @@
     "prova-titulo",
     "sbr-2025"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/reu-0615_lupus-pernio.jpg",
+   "creditoImagemResposta": "M. Sand, D. Sand, C. Thrandorf, V. Paech, P. Altmeyer, F...., CC BY 2.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Lupus_pernio_01.jpg"
   },
   {
    "id": "REU-0616",
@@ -17987,8 +18056,8 @@
    "pista": "As pseudofraturas da osteomalácia levam ESTE epônimo.",
    "resposta": "Zonas de Looser.",
    "explicacao": "São faixas radiotransparentes perpendiculares à cortical, como no colo femoral da questão. Cobrado na prova de título da SBR de 2023, questão 19.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/reu-0626_zonas-de-looser.jpg",
+   "creditoImagem": "Leslie Gamache, Mark R. Burge, CC BY 3.0, via Wikimedia Commons",
    "fonte": "Prova de título SBR 2023, questão 19; pista elaborada por Claude; revisar",
    "tipo": "original",
    "status": "rascunho",
@@ -17997,7 +18066,8 @@
     "prova-titulo",
     "sbr-2023"
    ],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Severe_Osteomalacia_Related_to_Long-Term_Intravenous_Drug_Abuse_P01_radiograph_of_right_tibia_and_fibula.jpg"
   },
   {
    "id": "REU-0627",
@@ -19163,8 +19233,8 @@
    "pista": "Na radiografia da osteonecrose da cabeça femoral, a linha radiotransparente subcondral é ESTE sinal.",
    "resposta": "Sinal do crescente.",
    "explicacao": "Indica colapso subcondral, já em fase tardia. Cobrado na prova de título da SBR de 2022, questão 60.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/reu-0682_sinal-do-crescente.jpg",
+   "creditoImagem": "Mikael Häggström, from original by OrthopaedicsOne, CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Prova de título SBR 2022, questão 60; pista elaborada por Claude; revisar",
    "tipo": "original",
    "status": "rascunho",
@@ -19173,7 +19243,8 @@
     "prova-titulo",
     "sbr-2022"
    ],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Crescent_sign_annotated.jpg"
   },
   {
    "id": "REU-0683",
@@ -23383,7 +23454,10 @@
    "tags": [
     "conhecimentos-gerais"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0111_monte-everest.jpg",
+   "creditoImagemResposta": "Vyacheslav Argenberg, CC BY 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Everest,_Himalayas.jpg"
   },
   {
    "id": "GER-0112",
@@ -23643,7 +23717,10 @@
    "tags": [
     "conhecimentos-gerais"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0124_charles-darwin.jpg",
+   "creditoImagemResposta": "Julia Margaret Cameron, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Charles_Darwin_photograph_by_Julia_Margaret_Cameron,_1868.jpg"
   },
   {
    "id": "GER-0125",
@@ -23763,7 +23840,10 @@
    "tags": [
     "conhecimentos-gerais"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0130_dupla-helice.png",
+   "creditoImagemResposta": "autor desconhecido, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:DNA-structure-and-bases.png"
   },
   {
    "id": "GER-0131",
@@ -23943,7 +24023,10 @@
    "tags": [
     "conhecimentos-gerais"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0139_marie-curie.jpg",
+   "creditoImagemResposta": "Unknown authorUnknown author, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Marie_Curie,_portrait,_1900.jpg"
   },
   {
    "id": "GER-0140",
@@ -24003,7 +24086,10 @@
    "tags": [
     "conhecimentos-gerais"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/ger-0142_albert-einstein.jpg",
+   "creditoImagemResposta": "Ferdinand Schmutzer, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Einstein_1921_portrait2.jpg"
   },
   {
    "id": "GER-0143",
@@ -27523,7 +27609,10 @@
    "tags": [
     "medicina-geral"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/med-0149_anemia-falciforme.jpg",
+   "creditoImagemResposta": "Paulo Henrique Orlandi Mourao, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Sickle-cell_smear_2015-09-10.jpg"
   },
   {
    "id": "MED-0150",
@@ -27623,7 +27712,10 @@
    "tags": [
     "medicina-geral"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/med-0154_leucemia-mieloide-aguda.jpg",
+   "creditoImagemResposta": "User:Paulo Mourao, CC BY-SA 3.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Myeloblast_with_Auer_Rod_smear_2009-11-23_cropped.jpg"
   },
   {
    "id": "MED-0155",
@@ -28443,7 +28535,10 @@
    "tags": [
     "medicina-geral"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/med-0195_melanoma.jpg",
+   "creditoImagemResposta": "Unknown authorUnknown author, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Melanoma_border.jpg"
   },
   {
    "id": "MED-0196",
@@ -28483,7 +28578,10 @@
    "tags": [
     "medicina-geral"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/med-0197_vitiligo.jpg",
+   "creditoImagemResposta": "La Verdad, CC BY-SA 4.0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Vitiligo_segmentar.jpg"
   },
   {
    "id": "MED-0198",
@@ -28503,7 +28601,10 @@
    "tags": [
     "medicina-geral"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/med-0198_herpes-zoster.jpg",
+   "creditoImagemResposta": "డా. గన్నవరపు నరసింహమూర్తి, CC0, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:%E0%B0%AE%E0%B1%87%E0%B0%96%E0%B0%B2_%E0%B0%B5%E0%B0%BF%E0%B0%B8%E0%B0%B0%E0%B1%8D%E0%B0%AA%E0%B0%BF%E0%B0%A3%E0%B0%BF_(Herpes_Zoster).jpeg"
   },
   {
    "id": "MED-0199",
@@ -28583,7 +28684,10 @@
    "tags": [
     "medicina-geral"
    ],
-   "origemId": null
+   "origemId": null,
+   "imagemResposta": "imagens/med-0202_sarcoma-de-kaposi.jpg",
+   "creditoImagemResposta": "Unknown authorUnknown author, Public domain, via Wikimedia Commons",
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Kaposi%27s_Sarcoma.jpg"
   },
   {
    "id": "MED-0203",
@@ -28614,8 +28718,8 @@
    "pista": "Dedos com pontas alargadas e unhas em \"vidro de relógio\" recebem ESTE nome.",
    "resposta": "Baqueteamento digital.",
    "explicacao": "Associa-se a doenças pulmonares e cardíacas crônicas.",
-   "imagem": null,
-   "creditoImagem": null,
+   "imagem": "imagens/med-0204_baqueteamento-digital.jpg",
+   "creditoImagem": "IPFeditor, CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Elaborada por Claude (medicina geral); revisar",
    "tipo": "original",
    "status": "rascunho",
@@ -28623,7 +28727,8 @@
    "tags": [
     "medicina-geral"
    ],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Clubbing_of_fingers_in_IPF.jpg"
   },
   {
    "id": "MED-0205",
