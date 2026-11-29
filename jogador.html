@@ -295,7 +295,7 @@ function desenharHost(h) {
         ${j ? `<div class="marca">${j > 0 ? "✓ acertou" : "✗ errou"}</div>` : `<button class="certo" data-i="${i}" data-s="1">✓ +${valor}</button><button class="errado" data-i="${i}" data-s="-1">✗ −${valor}</button>`}</div>`;
     }).join("");
     html = `<div class="h-rotulo">${esc(h.cat)} · ${h.dd ? `Daily Double · aposta $${valor}` : "$" + valor}</div>
-      <div class="h-pista">${esc(h.pista)}${h.imagem ? " <i>(pista com imagem)</i>" : ""}</div>${segredo}${linhas}
+      <div class="h-pista">${esc(h.pista)}${h.imagem ? " <i>(pista com imagem)</i>" : ""}${h.imagemResposta ? " <i>(resposta com imagem)</i>" : ""}</div>${segredo}${linhas}
       <div class="h-acoes">${!h.dd && !h.liberada ? `<button class="prim" data-a="liberar">Liberar buzina e cronômetro</button>` : ""}
         ${h.revelada ? "" : `<button data-a="revelar">Mostrar resposta no telão</button>`}
         <button data-a="fechar">Voltar ao painel</button></div>`;

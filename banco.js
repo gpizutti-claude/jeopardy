@@ -1,6 +1,6 @@
 // Banco de questões: leitura, filtros e geração de painéis equilibrados.
 // Formato: banco/questoes.json -> { versao, atualizadoEm, questoes: [ { id, tema, categoria, dificuldade, pista,
-//   resposta, explicacao, imagem, creditoImagem, fonte, tipo, status, final } ] }
+//   resposta, explicacao, imagem, creditoImagem, imagemResposta, creditoImagemResposta, fonte, tipo, status, final } ] }
 (function (global) {
   const LINHAS = ["facil", "facil", "media", "dificil", "dificil"]; // dificuldade desejada por linha do painel
   const ORDEM = { facil: 0, media: 1, dificil: 2 };
@@ -183,7 +183,8 @@
 
   function paraPista(q) {
     return { id: q.id, pista: q.pista, resposta: q.resposta, explicacao: q.explicacao || "",
-      imagem: q.imagem || null, credito: q.creditoImagem || "", fonte: q.fonte || "", dificuldade: q.dificuldade };
+      imagem: q.imagem || null, credito: q.creditoImagem || "",
+      imagemResposta: q.imagemResposta || null, creditoResposta: q.creditoImagemResposta || "", fonte: q.fonte || "", dificuldade: q.dificuldade };
   }
 
   function idsDoJogo(painel) {
