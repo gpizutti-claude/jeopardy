@@ -2,25 +2,26 @@ name: Imagens da Commons
 on:
   push:
     branches: [claude/project-thread-mxuthw]
-    paths: ["ferramentas/imagens/pedido.json", "ferramentas/imagens/escolhas.json"]
+    paths: ["ferramentas/imagens/pedido.json", "ferramentas/imagens/escolhas.json", "ferramentas/imagens/commons.py"]
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   imagens:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pillow
-      - name: Buscar candidatas
-        if: hashFiles('ferramentas/imagens/escolhas.json') == ''
-        run: cd ferramentas/imagens && python commons.py buscar pedido.json saida
-      - name: Baixar escolhidas
-        if: hashFiles('ferramentas/imagens/escolhas.json') != ''
-        run: cd ferramentas/imagens && python commons.py baixar escolhas.json ../../imagens
+      - name: Buscar ou baixar
+        run: |
+          cd ferramentas/imagens
+          mudou=$(git diff --name-only HEAD~1 HEAD)
+          if echo "$mudou" | grep -q 'ferramentas/imagens/escolhas.json'; then python commons.py baixar escolhas.json ../../imagens; fi
+          if echo "$mudou" | grep -qE "ferramentas/imagens/(pedido.json|commons.py)" || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then python commons.py buscar pedido.json saida; fi
       - name: Salvar no ramo
         run: |
           git config user.name "github-actions[bot]"
