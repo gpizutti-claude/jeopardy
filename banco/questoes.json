@@ -2046,7 +2046,7 @@
   {
    "id": "SJO-0001",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Risco de linfoma",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Na síndrome de Sjögren, parotidomegalia, púrpura e complemento baixo elevam o risco DESTA neoplasia.",
@@ -3238,7 +3238,7 @@
   {
    "id": "SJO-0002",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Para a neuropatia dolorosa de fibras finas do Sjögren, o EULAR recomenda iniciar com ESTE anticonvulsivante.",
@@ -3258,7 +3258,7 @@
   {
    "id": "SJO-0003",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "Nos critérios ACR/EULAR de 2016 para Sjögren, pontua o fluxo salivar não estimulado menor ou igual a ESTE valor.",
@@ -3278,7 +3278,7 @@
   {
    "id": "SJO-0004",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": 600,
    "pista": "No Sjögren, ESTE agonista muscarínico é indicado para disfunção salivar leve refratária ou moderada.",
@@ -3556,7 +3556,7 @@
   {
    "id": "SJO-0005",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Exame físico e sintomas",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "Precisar beber água para conseguir engolir um biscoito seco é a queixa típica DESTE sintoma.",
@@ -3574,7 +3574,7 @@
   {
    "id": "SJO-0006",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Exame físico e sintomas",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Aumento bilateral e recorrente DESTAS glândulas salivares, situadas à frente das orelhas, é achado clássico do Sjögren.",
@@ -3592,7 +3592,7 @@
   {
    "id": "SJO-0007",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Exame físico e sintomas",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": 300,
    "pista": "Ao exame da boca, a língua seca, lisa, avermelhada e fissurada do Sjögren resulta da atrofia DESTAS estruturas.",
@@ -3610,7 +3610,7 @@
   {
    "id": "SJO-0008",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Exame físico e sintomas",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "Cáries no colo dos dentes, junto à gengiva, em local pouco usual, sugerem hipossalivação e recebem ESTE nome.",
@@ -3628,7 +3628,7 @@
   {
    "id": "SJO-0009",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Exame físico e sintomas",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Fissuras dolorosas nos cantos da boca de paciente com Sjögren costumam ser causadas por ESTE fungo.",
@@ -3646,7 +3646,7 @@
   {
    "id": "SJO-0010",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Testes e corantes",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "Uma tira de papel-filtro colocada na pálpebra inferior por cinco minutos mede a produção de lágrima NESTE teste.",
@@ -3664,7 +3664,7 @@
   {
    "id": "SJO-0011",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Testes e corantes",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE corante amarelo-esverdeado, examinado sob luz azul-cobalto, cora as lesões do epitélio da córnea.",
@@ -3682,7 +3682,7 @@
   {
    "id": "SJO-0012",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Testes e corantes",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": 300,
    "pista": "ESTE corante verde cora as células desvitalizadas da conjuntiva e é mais bem tolerado que o rosa bengala.",
@@ -3700,7 +3700,7 @@
   {
    "id": "SJO-0013",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Testes e corantes",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "ESTE escore ocular do grupo SICCA, que soma fluoresceína na córnea e lissamina verde na conjuntiva, pontua nos critérios de 2016 quando maior ou igual a 5.",
@@ -3718,7 +3718,7 @@
   {
    "id": "SJO-0014",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Testes e corantes",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "O escore de van Bijsterveld, que pontua nos critérios de 2016 quando maior ou igual a 4, usa ESTE corante róseo e irritante.",
@@ -3736,7 +3736,7 @@
   {
    "id": "SJO-0015",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Autoanticorpos e laboratório",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "ESTE é o único autoanticorpo que pontua nos critérios classificatórios ACR/EULAR 2016 para Sjögren.",
@@ -3754,7 +3754,7 @@
   {
    "id": "SJO-0016",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Autoanticorpos e laboratório",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Na eletroforese de proteínas do Sjögren, é comum o aumento policlonal DESTA fração.",
@@ -3772,7 +3772,7 @@
   {
    "id": "SJO-0017",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Autoanticorpos e laboratório",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": 300,
    "pista": "ESTE autoanticorpo costuma acompanhar o anti-Ro, mas, isolado, deixou de pontuar nos critérios de 2016.",
@@ -3790,7 +3790,7 @@
   {
    "id": "SJO-0018",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Autoanticorpos e laboratório",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "No Sjögren, fator reumatoide elevado, consumo de complemento e vasculite cutânea sugerem a presença DESTAS proteínas que precipitam no frio.",
@@ -3808,7 +3808,7 @@
   {
    "id": "SJO-0019",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Autoanticorpos e laboratório",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "O consumo DESTA fração do complemento, típico da crioglobulinemia, é um dos principais marcadores de risco de linfoma no Sjögren.",
@@ -3826,7 +3826,7 @@
   {
    "id": "SJO-0020",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "Nos critérios ACR/EULAR 2016, a doença é classificada como Sjögren com soma de pelo menos ESTE número de pontos.",
@@ -3844,7 +3844,7 @@
   {
    "id": "SJO-0021",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Nos critérios de 2016, a biópsia de glândula salivar labial pontua com focus score maior ou igual a ESTE valor.",
@@ -3862,7 +3862,7 @@
   {
    "id": "SJO-0022",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": 300,
    "pista": "Para entrar nos critérios de 2016, o paciente precisa ter sintomas de secura ou suspeita de doença por pelo menos um domínio DESTE índice de atividade sistêmica.",
@@ -3880,7 +3880,7 @@
   {
    "id": "SJO-0023",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "As perguntas sobre olho seco diário por mais de três meses, sensação de areia nos olhos e uso de lágrima artificial mais de três vezes ao dia vêm DESTES critérios de 2002.",
@@ -3898,7 +3898,7 @@
   {
    "id": "SJO-0024",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Radioterapia de cabeça e pescoço, hepatite C ativa, AIDS, sarcoidose, amiloidose, doença do enxerto contra o hospedeiro e a doença relacionada a ESTA imunoglobulina excluem a classificação.",
@@ -3916,7 +3916,7 @@
   {
    "id": "SJO-0025",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Diagnósticos diferenciais",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "A amitriptilina e outros tricíclicos causam boca e olhos secos por bloquear ESTES receptores.",
@@ -3934,7 +3934,7 @@
   {
    "id": "SJO-0026",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Diagnósticos diferenciais",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTA infecção viral crônica causa sialadenite e crioglobulinemia e é critério de exclusão para Sjögren.",
@@ -3952,7 +3952,7 @@
   {
    "id": "SJO-0027",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Diagnósticos diferenciais",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": 300,
    "pista": "Homem idoso com aumento de parótidas e submandibulares há anos e fibrose retroperitoneal sugere ESTA doença.",
@@ -3970,7 +3970,7 @@
   {
    "id": "SJO-0028",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Diagnósticos diferenciais",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "Aumento de parótidas com infiltração por linfócitos CD8 em paciente com HIV recebe ESTA sigla.",
@@ -3988,7 +3988,7 @@
   {
    "id": "SJO-0029",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Diagnósticos diferenciais",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Febre, uveíte, aumento de parótidas e paralisia facial na sarcoidose definem ESTA síndrome epônima.",
@@ -4006,7 +4006,7 @@
   {
    "id": "SJO-0030",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Anatomia e histopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 100,
    "pista": "O ducto da parótida, que se abre na mucosa da bochecha junto ao segundo molar superior, leva ESTE epônimo.",
@@ -4024,7 +4024,7 @@
   {
    "id": "SJO-0031",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Anatomia e histopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE nervo craniano atravessa a parótida e pode ser lesado na biópsia ou na cirurgia dessa glândula.",
@@ -4042,7 +4042,7 @@
   {
    "id": "SJO-0032",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Anatomia e histopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": 300,
    "pista": "A biópsia para Sjögren é feita nas glândulas salivares menores DESTA região da boca.",
@@ -4060,7 +4060,7 @@
   {
    "id": "SJO-0033",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Anatomia e histopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 400,
    "pista": "Na sialadenite linfocítica focal, cada agregado de pelo menos 50 linfócitos junto a ácinos normais recebe ESTE nome.",
@@ -4078,7 +4078,7 @@
   {
    "id": "SJO-0034",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Anatomia e histopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 500,
    "pista": "Ductos salivares infiltrados por linfócitos B, com proliferação do epitélio ductal, formam ESTA lesão, precursora do linfoma MALT.",
@@ -4096,7 +4096,7 @@
   {
    "id": "SJO-0035",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Fisiopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "O Sjögren é cerca de nove a dez vezes mais comum NESTE sexo.",
@@ -4114,7 +4114,7 @@
   {
    "id": "SJO-0036",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Fisiopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "A 'assinatura' aumentada DESTE tipo de interferon no sangue e nas glândulas é marca do Sjögren e do lúpus.",
@@ -4132,7 +4132,7 @@
   {
    "id": "SJO-0037",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Fisiopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": 600,
    "pista": "No Sjögren, a secreção cai também por autoanticorpos contra ESTE subtipo de receptor muscarínico das glândulas.",
@@ -4150,7 +4150,7 @@
   {
    "id": "SJO-0038",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Fisiopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "Como as células epiteliais glandulares participam ativamente da resposta imune, o Sjögren foi chamado DESTE nome.",
@@ -4168,7 +4168,7 @@
   {
    "id": "SJO-0039",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Fisiopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "O antígeno Ro52 é ESTA proteína com função de ubiquitina-ligase E3 da família TRIM.",
@@ -4186,7 +4186,7 @@
   {
    "id": "SJO-0040",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "No rim do Sjögren, ESTE tipo de nefrite é mais comum que a glomerulonefrite.",
@@ -4204,7 +4204,7 @@
   {
    "id": "SJO-0041",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "Paralisia hipocalêmica e nefrocalcinose no Sjögren decorrem da acidose tubular renal DESTE tipo.",
@@ -4222,7 +4222,7 @@
   {
    "id": "SJO-0042",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": 600,
    "pista": "A doença pulmonar intersticial mais comum no Sjögren tem ESTE padrão tomográfico.",
@@ -4240,7 +4240,7 @@
   {
    "id": "SJO-0043",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "Na queimação nas extremidades do Sjögren com eletroneuromiografia normal, ESTE exame confirma a neuropatia de fibras finas.",
@@ -4258,7 +4258,7 @@
   {
    "id": "SJO-0044",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "A ataxia sensitiva assimétrica do Sjögren, com perda da propriocepção, decorre de lesão DESTA estrutura.",
@@ -4276,7 +4276,7 @@
   {
    "id": "SJO-0045",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Risco de linfoma",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "O linfoma mais comum no Sjögren é ESTE, de zona marginal extranodal.",
@@ -4294,7 +4294,7 @@
   {
    "id": "SJO-0046",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Risco de linfoma",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "O linfoma MALT do Sjögren surge mais frequentemente NESTA glândula.",
@@ -4312,7 +4312,7 @@
   {
    "id": "SJO-0047",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Risco de linfoma",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Além do C4 baixo e da crioglobulinemia, a presença DESTE componente na imunofixação aumenta o risco de linfoma.",
@@ -4330,7 +4330,7 @@
   {
    "id": "SJO-0048",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Risco de linfoma",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "ESTE linfoma agressivo também ocorre no Sjögren, às vezes por transformação de um linfoma MALT.",
@@ -4348,7 +4348,7 @@
   {
    "id": "SJO-0049",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Risco de linfoma",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Variantes germinativas DESTE gene, que codifica a proteína A20, reguladora negativa do NF-κB, associam-se a linfoma no Sjögren.",
@@ -4366,7 +4366,7 @@
   {
    "id": "SJO-0050",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE produto de venda livre, de preferência sem conservantes, é a primeira medida para o olho seco.",
@@ -4384,7 +4384,7 @@
   {
    "id": "SJO-0051",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "ESTE é o efeito adverso mais comum dos sialagogos muscarínicos, como a pilocarpina.",
@@ -4402,7 +4402,7 @@
   {
    "id": "SJO-0052",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Para o olho seco refratário, o EULAR recomenda colírio DESTE inibidor de calcineurina.",
@@ -4420,7 +4420,7 @@
   {
    "id": "SJO-0053",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "ESTE anti-CD20 é opção na doença sistêmica grave ou refratária, mas não é indicado só para sintomas secos.",
@@ -4438,7 +4438,7 @@
   {
    "id": "SJO-0054",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "ESTA classe de biológicos, testada com infliximabe e etanercepte, não é recomendada no Sjögren.",
@@ -4456,7 +4456,7 @@
   {
    "id": "SJO-0055",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Ensaios clínicos",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "Os estudos de fase 3 NEPTUNUS-1 e NEPTUNUS-2 testaram ESTE anticorpo monoclonal no Sjögren.",
@@ -4474,7 +4474,7 @@
   {
    "id": "SJO-0056",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Ensaios clínicos",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "O ianalumabe é dirigido contra ESTE receptor das células B.",
@@ -4492,7 +4492,7 @@
   {
    "id": "SJO-0057",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Ensaios clínicos",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Nos estudos NEPTUNUS, o ianalumabe foi aplicado por ESTA via.",
@@ -4510,7 +4510,7 @@
   {
    "id": "SJO-0058",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Ensaios clínicos",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "No estudo JOQUER, ESTE antimalárico não melhorou sintomas de secura, dor e fadiga em comparação com placebo.",
@@ -4528,7 +4528,7 @@
   {
    "id": "SJO-0059",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Ensaios clínicos",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Um estudo de fase 3 com ESTA proteína de fusão CTLA-4-Ig subcutânea não superou o placebo na redução do ESSDAI.",
@@ -4546,7 +4546,7 @@
   {
    "id": "SJO-0060",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Índices de atividade",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE índice, respondido pelo paciente de 0 a 10, avalia secura, fadiga e dor.",
@@ -4564,7 +4564,7 @@
   {
    "id": "SJO-0061",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Índices de atividade",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "ESTE índice médico, com 12 domínios orgânicos, mede a atividade sistêmica do Sjögren.",
@@ -4582,7 +4582,7 @@
   {
    "id": "SJO-0062",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Índices de atividade",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": 600,
    "pista": "No ESSDAI, a atividade moderada começa a partir DESTE valor.",
@@ -4600,7 +4600,7 @@
   {
    "id": "SJO-0063",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Índices de atividade",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "ESTA versão do ESSDAI exclui o domínio biológico, para avaliar só a clínica.",
@@ -4618,7 +4618,7 @@
   {
    "id": "SJO-0064",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Índices de atividade",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Uma redução de pelo menos ESTE número de pontos no ESSDAI define a melhora mínima clinicamente importante.",
@@ -4636,7 +4636,7 @@
   {
    "id": "SJO-0065",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": null,
    "pista": "Nos critérios ACR/EULAR 2016 para Sjögren, ESTES dois itens valem 3 pontos cada.",
@@ -7703,7 +7703,7 @@
   {
    "id": "SJO-0066",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Diagnósticos diferenciais",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Aumento de parótidas, síndrome seca e pneumonia intersticial linfocítica com infiltrado CD8 em paciente com HIV definem ESTA síndrome.",
@@ -10862,7 +10862,7 @@
   {
    "id": "SJO-0067",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Autoanticorpos e laboratório",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 200,
    "pista": "ESTE é o autoanticorpo que pontua nos critérios classificatórios da doença de Sjögren.",
@@ -10882,7 +10882,7 @@
   {
    "id": "SJO-0068",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Testes e corantes",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": 400,
    "pista": "ESTE é o corante mais usado na avaliação da superfície corneana.",
@@ -10902,7 +10902,7 @@
   {
    "id": "SJO-0069",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": 600,
    "pista": "Na doença de Sjögren, ESTE é o fármaco recomendado à gestante com anti-Ro para reduzir o risco de bloqueio cardíaco fetal.",
@@ -10922,7 +10922,7 @@
   {
    "id": "SJO-0070",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Autoanticorpos e laboratório",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "dificil",
    "valor": 800,
    "pista": "Paciente com síndrome de Sjögren, sem atividade sistêmica, apresenta hipergamaglobulinemia policlonal. ESTE é o comportamento esperado da VSG e PCR.",
@@ -10942,7 +10942,7 @@
   {
    "id": "SJO-0071",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": 1000,
    "pista": "Diante de bloqueio atrioventricular de primeiro ou segundo grau detectado à ecocardiografia fetal em gestante anti-Ro positiva, ESTA é a intervenção habitualmente empregada.",
@@ -15078,7 +15078,7 @@
   {
    "id": "SJO-0072",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Testes e corantes",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "facil",
    "valor": null,
    "pista": "No teste de Schirmer, umedecimento até ESTE valor em cinco minutos pontua nos critérios de 2016.",
@@ -15096,7 +15096,7 @@
   {
    "id": "SJO-0073",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Risco de linfoma",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": null,
    "pista": "A parotidomegalia persistente no Sjögren é sinal de alerta para ESTA complicação.",
@@ -15114,7 +15114,7 @@
   {
    "id": "SJO-0074",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Índices de atividade",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": null,
    "pista": "A sigla ESSPRI vem DESTE nome em inglês.",
@@ -15132,7 +15132,7 @@
   {
    "id": "SJO-0075",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "facil",
    "valor": null,
    "pista": "A acidose tubular renal distal do Sjögren provoca ESTA alteração do potássio.",
@@ -15150,7 +15150,7 @@
   {
    "id": "SJO-0076",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Tratamento (EULAR e ACR)",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "dificil",
    "valor": null,
    "pista": "ESTE outro agonista muscarínico, mais seletivo para M3, é alternativa à pilocarpina.",
@@ -15168,7 +15168,7 @@
   {
    "id": "SJO-0077",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Fisiopatologia",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": null,
    "pista": "ESTA citocina ativadora de células B está elevada no Sjögren e é alvo indireto do ianalumabe, que bloqueia seu receptor.",
@@ -15635,7 +15635,7 @@
   {
    "id": "SJO-0078",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": null,
    "pista": "Nos critérios ACR/EULAR 2016, o Ocular Staining Score pontua quando é maior ou igual a ESTE valor.",
@@ -16010,7 +16010,7 @@
   {
    "id": "SJO-0079",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Critérios classificatórios",
+   "categoria": "Sjögren: clínica e diagnóstico",
    "dificuldade": "media",
    "valor": null,
    "pista": "Sem anti-Ro e com testes glandulares normais, ESTE exame é o caminho para classificar a doença de Sjögren em paciente com doença desmielinizante.",
@@ -21433,7 +21433,7 @@
   {
    "id": "SJO-0080",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": null,
    "pista": "Na doença de Sjögren, a púrpura palpável dos membros inferiores corresponde histologicamente a ESTA vasculite.",
@@ -22175,7 +22175,7 @@
   {
    "id": "SJO-0081",
    "tema": "Reumatologia",
-   "categoria": "Sjögren: Manifestações extraglandulares",
+   "categoria": "Sjögren: manifestações e tratamento",
    "dificuldade": "media",
    "valor": null,
    "pista": "Na doença de Sjögren, ESTA pneumopatia intersticial associa-se a gamopatia e a risco de linfoma.",
