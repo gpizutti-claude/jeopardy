@@ -355,12 +355,13 @@ function abrirCasa(ci, l, botao) {
 }
 function normPista(x) {
   if (Array.isArray(x)) return { pista: x[0], resposta: x[1], explicacao: x[2] || "" };
-  return { pista: x.pista, resposta: x.resposta, explicacao: x.explicacao || "", imagem: x.imagem || null, credito: x.credito || "", id: x.id };
+  return { pista: x.pista, resposta: x.resposta, explicacao: x.explicacao || "", imagem: x.imagem || null, credito: x.credito || "",
+    imagemResposta: x.imagemResposta || null, creditoResposta: x.creditoResposta || "", id: x.id };
 }
 
 function mostrarPista() {
   const pi = $("#pista");
-  pi.className = "sobre aberta" + (atual.imagem ? " com-imagem" : "");
+  pi.className = "sobre aberta" + (atual.imagem ? " com-imagem" : "") + (atual.imagemResposta ? " com-imgresp" : "");
   $("#pRotulo").textContent = atual.dd ? `${atual.cat} · Daily Double de ${estado.equipes[atual.ddEquipe].nome}: $${atual.valor}` : `${atual.cat} · $${atual.valor}`;
   $("#pTexto").textContent = atual.pista;
   $("#pImagem").src = atual.imagem || ""; $("#pImagem").alt = atual.imagem ? "Imagem da pista" : "";
@@ -368,6 +369,8 @@ function mostrarPista() {
   $("#pExplicacao").textContent = atual.explicacao || "";
   $("#pExplicacao").classList.toggle("tem", !!atual.explicacao);
   $("#pCredito").textContent = atual.credito ? "Imagem: " + atual.credito : "";
+  $("#pImgResp").src = atual.imagemResposta || ""; $("#pFigResp").classList.toggle("tem", !!atual.imagemResposta);
+  $("#pCredResp").textContent = atual.creditoResposta || "";
   $("#ranking").innerHTML = "";
   pararCrono();
   if (atual.dd) { iniciarCrono(SEG_DD); }
@@ -563,7 +566,7 @@ function desenharFinal() {
       <div class="acoes"><button class="liberar" id="fRevelar">Encerrar e revelar respostas</button></div>`;
   } else if (fin.etapa === "revelar" || fin.etapa === "correta") {
     html += `<div class="texto" style="font-size:clamp(18px,2vw,30px)">${esc(f.pista)}</div>
-      ${fin.etapa === "correta" ? `<div class="resposta" style="display:block">${esc(f.resposta)}</div>${f.explicacao ? `<div class="explicacao tem" style="display:block">${esc(f.explicacao)}</div>` : ""}` : ""}
+      ${fin.etapa === "correta" ? `<div class="resposta" style="display:block">${esc(f.resposta)}</div>${f.imagemResposta ? `<figure class="figResp tem" style="display:block"><img src="${esc(f.imagemResposta)}" alt=""><figcaption>${esc(f.creditoResposta || "")}</figcaption></figure>` : ""}${f.explicacao ? `<div class="explicacao tem" style="display:block">${esc(f.explicacao)}</div>` : ""}` : ""}
       <div class="cartas">${eqs.map((q, i) => {
         const j = fin.julgadas[i], ap = fin.apostas[i] ?? 0;
         return `<div class="carta ${j ? "julgada" : ""} ${fin.animou ? "" : "anim"}" style="animation-delay:${i * .25}s"><h3>${esc(q.nome)}</h3>
@@ -724,7 +727,7 @@ function publicarHost() {
         etapa: fin.etapa, apostas: fin.apostas, respostas: fin.respostas, julgadas: fin.julgadas });
     } else if (atual) {
       const ddAberto = $("#dd").classList.contains("aberta");
-      Object.assign(h, { tipo: "pista", cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem,
+      Object.assign(h, { tipo: "pista", cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem, imagemResposta: !!atual.imagemResposta,
         valor: atual.valor, dd: !!atual.dd, ddEquipe: atual.ddEquipe ?? null,
         liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada") });
       if (atual.dd && atual.ddEquipe == null) Object.assign(h, {

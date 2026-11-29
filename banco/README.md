@@ -1,12 +1,12 @@
 # Banco de questões
 
-`questoes.json` é o banco lido pelo menu inicial do jogo. Cada questão tem `id`, `tema`, `categoria`, `dificuldade` (`facil`, `media`, `dificil`), `valor` (do painel original, opcional), `pista`, `resposta`, `explicacao`, `imagem`, `creditoImagem`, `fonte`, `tipo` (`original`, `invertida`, `variacao`), `status` (`revisada`, `rascunho`, `descartada`), `final`, `tags` e `origemId` (questão da qual a variação ou inversão derivou).
+`questoes.json` é o banco lido pelo menu inicial do jogo. Cada questão tem `id`, `tema`, `categoria`, `dificuldade` (`facil`, `media`, `dificil`), `valor` (do painel original, opcional), `pista`, `resposta`, `explicacao`, `imagem`, `creditoImagem`, `imagemResposta` e `creditoImagemResposta` (imagem exibida só depois de revelar a resposta), `fonteImagem` (página de origem), `fonte`, `tipo` (`original`, `invertida`, `variacao`), `status` (`revisada`, `rascunho`, `descartada`), `final`, `tags` e `origemId` (questão da qual a variação ou inversão derivou).
 
 Grandes grupos (campo `tema`): Reumatologia, Medicina geral e Conhecimentos gerais. As categorias são as subcategorias de cada grupo, e o menu do painel sorteado permite ligar e desligar cada uma (opção `categorias` de `gerarJogo`). Os nomes de categoria não se repetem entre grupos.
 
 A revisão médica é feita na planilha `Banco_Completo_Jeopardy_REVISAO.xlsx` (pasta do projeto). Depois de revisada, `planilha_para_json.py` regenera este arquivo.
 
-Imagens: `imagens/manual1-*` vieram do painel manual 1 do Gustavo (origem a confirmar). As demais imagens apontam para a Wikimedia Commons via `Special:FilePath`; autor e licença de cada uma devem ser conferidos na página do arquivo antes de marcar a questão como revisada.
+Imagens: `imagens/manual1-*` vieram do painel manual 1 do Gustavo (origem a confirmar). As imagens `imagens/reu-*`, `med-*`, `ped-*` e `ger-*` são cópias de arquivos de licença livre da Wikimedia Commons, baixadas pelo fluxo `.github/workflows/imagens.yml` (ferramentas em `ferramentas/imagens/`); autor, licença e página de origem de cada uma estão em `imagens/creditos_commons.json` e no campo de crédito da questão. Imagens que ainda apontam para a Commons via `Special:FilePath` devem ter autor e licença conferidos antes de marcar a questão como revisada.
 
 ## Painéis prontos
 

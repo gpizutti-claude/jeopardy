@@ -15311,14 +15311,15 @@
    "pista": "ESTE é o nome da lesão facial mostrada, típica do lúpus.",
    "resposta": "Rash malar (eritema em asa de borboleta).",
    "explicacao": "Eritema fotossensível nas regiões malares e no dorso do nariz, poupando os sulcos nasolabiais.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Butterfly_rash_of_lupus_erythematosus.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Butterfly rash of lupus erythematosus.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Butterfly_rash_of_lupus_erythematosus.jpg",
+   "imagem": "imagens/reu-0499_rash-malar.jpg",
+   "creditoImagem": "CNX OpenStax, CC BY 4.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Butterfly_rash_of_lupus_erythematosus.jpg"
   },
   {
    "id": "REU-0500",
@@ -15329,14 +15330,15 @@
    "pista": "A alteração de cor dos dedos mostrada, desencadeada pelo frio, recebe ESTE nome.",
    "resposta": "Fenômeno de Raynaud.",
    "explicacao": "Palidez, cianose e rubor por vasoespasmo; o secundário associa-se a esclerose sistêmica e outras doenças do tecido conjuntivo.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Raynaud's_Phenomenon_(front).jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Raynaud's Phenomenon (front).jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Raynaud's_Phenomenon_(front).jpg",
+   "imagem": "imagens/reu-0500_fenomeno-de-raynaud.jpg",
+   "creditoImagem": "Thomas Galvin, CC BY-SA 4.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Raynaud%27s_Phenomenon_(front).jpg"
   },
   {
    "id": "REU-0501",
@@ -15347,14 +15349,15 @@
    "pista": "Os nódulos mostrados, de doença por cristais de urato, recebem ESTE nome.",
    "resposta": "Tofos gotosos.",
    "explicacao": "Indicam gota crônica e são indicação de hipouricemiante com alvo de urato abaixo de 5 mg/dL.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Tophaceous_gout.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Tophaceous gout.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Tophaceous_gout.jpg",
+   "imagem": "imagens/reu-0501_tofos-gotosos.jpg",
+   "creditoImagem": "Arthritis Research UK Primary Care Centre, Primary Care S..., CC BY 2.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Tophaceous_gout.jpg"
   },
   {
    "id": "REU-0502",
@@ -15365,14 +15368,15 @@
    "pista": "Os nódulos nas interfalangianas distais mostrados levam ESTE epônimo.",
    "resposta": "Nódulos de Heberden.",
    "explicacao": "São osteófitos da osteoartrite; nas interfalangianas proximais chamam-se nódulos de Bouchard.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Heberden-Arthrose.JPG?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Heberden-Arthrose.JPG; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Heberden-Arthrose.JPG",
+   "imagem": "imagens/reu-0502_nodulos-de-heberden.jpg",
+   "creditoImagem": "Drahreg01, CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Heberden-Arthrose.JPG"
   },
   {
    "id": "REU-0503",
@@ -15383,14 +15387,15 @@
    "pista": "A alteração das unhas mostrada é típica DESTA doença, que prediz acometimento articular.",
    "resposta": "Psoríase ungueal.",
    "explicacao": "Pitting, onicólise e manchas em gota de óleo; associa-se a artrite psoriásica e entesite da interfalangiana distal.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/NailPsoriasis.JPG?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo NailPsoriasis.JPG; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:NailPsoriasis.JPG",
+   "imagem": "imagens/reu-0503_psoriase-ungueal.jpg",
+   "creditoImagem": "JVO27, CC BY-SA 4.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:NailPsoriasis.JPG"
   },
   {
    "id": "REU-0504",
@@ -15401,14 +15406,15 @@
    "pista": "As lesões sobre as articulações dos dedos mostradas levam ESTE epônimo.",
    "resposta": "Pápulas de Gottron (dermatomiosite).",
    "explicacao": "São o sinal cutâneo mais específico da dermatomiosite, junto com o heliótropo.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Gottron_papules_.dermatomyocitis.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Gottron papules .dermatomyocitis.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Gottron_papules_.dermatomyocitis.jpg",
+   "imagem": "imagens/reu-0504_papulas-de-gottron.jpg",
+   "creditoImagem": "Mohammad2018, CC BY-SA 4.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Gottron_papules_.dermatomyocitis.jpg"
   },
   {
    "id": "REU-0505",
@@ -15419,14 +15425,15 @@
    "pista": "A deformidade dos dedos mostrada, em paciente com artrite reumatoide, recebe ESTE nome.",
    "resposta": "Deformidade em pescoço de cisne.",
    "explicacao": "Hiperextensão da interfalangiana proximal e flexão da distal.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Swan_neck_deformity_in_a_65_year_old_Rheumatoid_Arthritis_patient-_2014-05-27_01-49.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Swan neck deformity in a 65 year old Rheumatoid Arthritis patient- 2014-05-27 01-49.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Swan_neck_deformity_in_a_65_year_old_Rheumatoid_Arthritis_patient-_2014-05-27_01-49.jpg",
+   "imagem": "imagens/reu-0505_deformidade-em-pescoco-de-cisn.jpg",
+   "creditoImagem": "User:Phoenix119, CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Swan_neck_deformity_in_a_65_year_old_Rheumatoid_Arthritis_patient-_2014-05-27_01-49.jpg"
   },
   {
    "id": "REU-0506",
@@ -15437,14 +15444,15 @@
    "pista": "As lesões nodulares dolorosas nas pernas mostradas recebem ESTE nome.",
    "resposta": "Eritema nodoso.",
    "explicacao": "Paniculite septal; causas incluem estreptococo, sarcoidose, tuberculose e doença inflamatória intestinal.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Erythema_Nodosum.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Erythema Nodosum.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Erythema_Nodosum.jpg",
+   "imagem": "imagens/reu-0506_eritema-nodoso.jpg",
+   "creditoImagem": "Medicalpal, CC BY-SA 4.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Erythema_Nodosum.jpg"
   },
   {
    "id": "REU-0507",
@@ -15455,14 +15463,15 @@
    "pista": "A lesão nas pernas mostrada, em criança com dor abdominal, sugere ESTA vasculite.",
    "resposta": "Vasculite por IgA (púrpura de Henoch-Schönlein).",
    "explicacao": "Púrpura palpável em membros inferiores e glúteos; seguir com exame de urina.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Henoch-schonlein-purpura.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Henoch-schonlein-purpura.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Henoch-schonlein-purpura.jpg",
+   "imagem": "imagens/reu-0507_vasculite-por-iga.jpg",
+   "creditoImagem": "Madhero88, CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Henoch-schonlein-purpura.jpg"
   },
   {
    "id": "REU-0508",
@@ -15473,14 +15482,15 @@
    "pista": "O aspecto da coluna mostrado na radiografia recebe ESTE nome.",
    "resposta": "Coluna em bambu (espondilite anquilosante).",
    "explicacao": "Sindesmófitos finos e marginais unem os corpos vertebrais na espondilite anquilosante avançada.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Bamboo_spine_ankylosing_spondylitis.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Bamboo spine ankylosing spondylitis.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Bamboo_spine_ankylosing_spondylitis.jpg",
+   "imagem": "imagens/reu-0508_coluna-em-bambu.jpg",
+   "creditoImagem": "Stevenfruitsmaak, CC BY-SA 3.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Bamboo_spine_ankylosing_spondylitis.jpg"
   },
   {
    "id": "REU-0509",
@@ -15527,14 +15537,15 @@
    "pista": "As placas cicatriciais e atróficas mostradas definem ESTA forma de lúpus cutâneo.",
    "resposta": "Lúpus discoide.",
    "explicacao": "Deixa cicatriz e alopecia definitiva; a minoria evolui para lúpus sistêmico.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Discoid_lupus_erythematosus.JPG?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Discoid lupus erythematosus.JPG; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Discoid_lupus_erythematosus.JPG",
+   "imagem": "imagens/reu-0511_lupus-discoide.jpg",
+   "creditoImagem": "Leonard C. Sperling, M.D., COL, MC, USA, Department of De..., Public domain, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Discoid_lupus_erythematosus.JPG"
   },
   {
    "id": "REU-0512",
@@ -15545,14 +15556,15 @@
    "pista": "O espessamento da pele dos dedos mostrado, com afilamento das pontas, recebe ESTE nome.",
    "resposta": "Esclerodactilia (esclerose sistêmica).",
    "explicacao": "É o achado cutâneo mais característico da esclerose sistêmica; vale 4 pontos nos critérios ACR/EULAR 2013.",
-   "imagem": "https://commons.wikimedia.org/wiki/Special:FilePath/Systemic_sclerosis,_changes_on_hands_are_allways_bilateral.jpg?width=900",
-   "creditoImagem": "Wikimedia Commons, arquivo Systemic sclerosis, changes on hands are allways bilateral.jpg; autor e licença a confirmar em https://commons.wikimedia.org/wiki/File:Systemic_sclerosis,_changes_on_hands_are_allways_bilateral.jpg",
+   "imagem": "imagens/reu-0512_esclerodactilia.jpg",
+   "creditoImagem": "Maria Sieglinda von Nudeldorf, CC BY-SA 4.0, via Wikimedia Commons",
    "fonte": "Nova pista com imagem elaborada por Claude; revisar imagem e licença",
    "tipo": "original",
    "status": "rascunho",
    "final": false,
    "tags": [],
-   "origemId": null
+   "origemId": null,
+   "fonteImagem": "https://commons.wikimedia.org/wiki/File:Systemic_sclerosis,_changes_on_hands_are_allways_bilateral.jpg"
   },
   {
    "id": "SJO-0078",
