@@ -4,7 +4,7 @@ import { db, ref, set, update, remove, onValue, serverTimestamp, agora, medirRel
 const CHAVE_SALA = "jeopardy-sala-v1";
 const cfg = { ...CFG_PADRAO };
 let codigo = null, offset = 0, rtt = null, jogadores = {}, rodada = 0, apresentador = null, ultimoComando = undefined, pararSala = [];
-let pararToques = null, pararExtra = null, timerJanela = null, timerVerde = null, janelaFechada = false, ultimosToques = null, ranking = [];
+let pararToques = null, pararExtra = null, pararCedo = null, antecipados = [], timerJanela = null, timerVerde = null, janelaFechada = false, ultimosToques = null, ranking = [];
 
 const $ = s => document.querySelector(s);
 const base = () => location.href.replace(/[^/]*([?#].*)?$/, "");
@@ -17,7 +17,7 @@ async function abrirSala(reaproveitar) {
   codigo = reaproveitar || novoCodigo();
   try { localStorage.setItem(CHAVE_SALA, codigo); } catch (_) {}
   if (!reaproveitar) await set(ref(db, `salas/${codigo}`), { criadaEm: serverTimestamp(), cfg, equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
-  else await update(ref(db, `salas/${codigo}`), { equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
+  else await update(ref(db, `salas/${codigo}`), { cfg, equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } }); // cfg atualiza salas antigas (ex.: penalidade)
   const m = await medirRelogio(`salas/${codigo}/relogio/telao`); offset = m.offset; rtt = m.rtt;
   pararSala.forEach(f => f()); ultimoComando = undefined;
   pararSala = [
@@ -97,6 +97,8 @@ function jogadoresPorEquipe() {
 function novaRodada() {
   if (pararToques) { pararToques(); pararToques = null; }
   if (pararExtra) { pararExtra(); pararExtra = null; }
+  if (pararCedo) { pararCedo(); pararCedo = null; }
+  antecipados = [];
   clearTimeout(timerJanela); timerJanela = null; clearTimeout(timerVerde); timerVerde = null;
   janelaFechada = false; ultimosToques = null; ranking = [];
   $("#pista")?.classList.remove("buzina-liberada");
@@ -108,6 +110,12 @@ function pistaAberta() {
   if (!codigo) return;
   novaRodada();
   est({ fase: "leitura", rodada, liberarEm: null, resultado: null, dd: null, final: null });
+  const r = rodada;
+  pararCedo = onValue(ref(db, `salas/${codigo}/antecipados/${r}`), s => {
+    if (r !== rodada) return;
+    antecipados = Object.values(s.val() || {}).sort((a, b) => (a.em || 0) - (b.em || 0));
+    desenharRanking(); window.jeopardy?.publicarHost?.();
+  });
   desenharRanking();
 }
 function liberar(aoVerde) {
@@ -141,11 +149,13 @@ function desenharRanking(situacao) {
   const d = $("#ranking"); if (!d) return;
   if (!codigo) { d.innerHTML = ""; return; }
   const eq = nomesEquipes();
-  if (!janelaFechada) { d.innerHTML = `<div class='rk-aviso'>${situacao === "liberando" ? "Buzinas liberadas!" : "Espaço libera as buzinas"}</div>`; return; }
+  const cedo = antecipados.length ? `<div class="rk-cedo"><b>Antes da hora (12 s):</b> ${antecipados.map(a => `${window.esc(a.nome)}${typeof a.equipe === "number" && eq[a.equipe] ? ` <span>${window.esc(eq[a.equipe])}</span>` : ""}`).join(", ")}</div>` : "";
+  if (!janelaFechada) { d.innerHTML = `<div class='rk-aviso'>${situacao === "liberando" || $("#pista")?.classList.contains("buzina-liberada") ? "Buzinas liberadas!" : "Espaço libera as buzinas"}</div>` + cedo; return; }
   d.innerHTML = ranking.slice(0, 5).map(t => `<div class="rk ${t.pos === 1 ? "primeiro" : ""}">
       <b>${t.pos}º</b> ${window.esc(t.nome)} <span>${window.esc(eq[t.equipe] || "")}</span>
       <i>${t.pos === 1 ? Math.round(t.reacao) + " ms" : "+" + Math.round(t.reacao - ranking[0].reacao) + " ms"}${t.empate ? " · empate técnico" : ""}</i></div>`).join("")
     || "<div class='rk-aviso'>Ninguém buzinou.</div>";
+  d.insertAdjacentHTML("beforeend", cedo);
 }
 
 // ---------- Daily Double ----------
@@ -180,6 +190,7 @@ window.salaEventos = {
   equipesMudaram: () => { if (codigo) set(ref(db, `salas/${codigo}/equipes`), nomesEquipes()); },
   equipeRemovida,
   temApresentador: () => !!apresentador?.online,
+  antecipados: () => antecipados.map(a => a.nome),
   host: dados => { if (codigo) set(ref(db, `salas/${codigo}/host`), dados); },
 };
 for (const id of ["btnSala", "menuSala"]) $("#" + id).onclick = () => (codigo ? mostrarQR() : abrirSala(null));

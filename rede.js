@@ -9,7 +9,7 @@ export const db = getDatabase(initializeApp(firebaseConfig));
 export { ref, set, update, get, onValue, remove, serverTimestamp, onDisconnect };
 
 // Parâmetros da buzina (ver documento de planejamento, seção "Ping e latência").
-export const CFG_PADRAO = { antecedencia: 600, janela: 500, empate: 20, bloqueio: 500 };
+export const CFG_PADRAO = { antecedencia: 600, janela: 500, empate: 20, bloqueio: 12000 }; // bloqueio: penalidade por apertar antes da hora
 
 // Relógio local de alta resolução, na mesma escala de evento.timeStamp.
 export const agora = () => performance.timeOrigin + performance.now();

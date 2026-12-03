@@ -25,7 +25,7 @@ Jogo estilo Jeopardy para o navegador, com buzina pelo celular. Site: https://gp
 
 ## Como a buzina fica justa
 
-O telão agenda a liberação para daqui a 600 ms no relógio do servidor. Cada celular sincroniza o próprio relógio, acende no mesmo instante e mede o tempo de reação localmente; assim, a diferença de ping não decide quem ganha. Toque antes da liberação bloqueia por 0,5 s; diferenças menores que 20 ms aparecem como empate técnico.
+O telão agenda a liberação para daqui a 600 ms no relógio do servidor. Cada celular sincroniza o próprio relógio, acende no mesmo instante e mede o tempo de reação localmente; assim, a diferença de ping não decide quem ganha. Toque antes da liberação bloqueia a buzina por 12 s (vale também para a pista seguinte, se ainda não tiver acabado) e aparece em vermelho no telão e no celular do apresentador; diferenças menores que 20 ms aparecem como empate técnico.
 
 ## Visual
 
