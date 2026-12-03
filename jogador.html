@@ -67,6 +67,7 @@
   .h-acoes { display: grid; gap: 8px; } .h-acoes button { background: #2a336b; font-size: 17px; }
   .h-acoes button.prim { background: #f4c542; color: #000; }
   .h-nota { font-size: 14px; opacity: .8; margin: 0; }
+  .h-cedo { background: #d93a3a; border-radius: 10px; padding: 8px 10px; font-size: 14px; font-weight: 600; }
   .h-aviso { background: #fff3c4; color: #222; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
   .h-aviso span { flex: 1; } .h-aviso button { border: 0; border-radius: 8px; padding: 8px 10px; background: #222; color: #fff; font-weight: 700; }
   .h-topo2 { display: flex; flex-direction: column; gap: 6px; }
@@ -131,7 +132,7 @@ let papel = eu.papel === "apresentador" ? "apresentador" : "jogador", apresentad
 const salvarEu = () => { try { localStorage.setItem(CHAVE, JSON.stringify(eu)); } catch (_) {} };
 
 let cfg = { ...CFG_PADRAO }, offset = 0, estado = {}, rodada = -1;
-let liberarLocal = null, pendentes = [], bloqueadoAte = 0, enviado = false, timerVerde = null, timerBloq = null;
+let liberarLocal = null, pendentes = [], bloqueadoAte = 0, herdado = 0, enviado = false, timerVerde = null, timerBloq = null, contagemBloq = null, avisouCedo = null;
 
 async function iniciar() {
   if (!codigo) { mostrar("entrada"); $("#entrar").disabled = true; $("#erro").textContent = "Link sem código de sala. Leia o QR code do telão."; return; }
@@ -295,6 +296,7 @@ function desenharHost(h) {
         ${j ? `<div class="marca">${j > 0 ? "✓ acertou" : "✗ errou"}</div>` : `<button class="certo" data-i="${i}" data-s="1">✓ +${valor}</button><button class="errado" data-i="${i}" data-s="-1">✗ −${valor}</button>`}</div>`;
     }).join("");
     html = `<div class="h-rotulo">${esc(h.cat)} · ${h.dd ? `Daily Double · aposta $${valor}` : "$" + valor}</div>
+      ${h.antecipados?.length ? `<div class="h-cedo">Apertaram antes da hora (bloqueados por 12 s): ${esc(h.antecipados.join(", "))}</div>` : ""}
       <div class="h-pista">${esc(h.pista)}${h.imagem ? " <i>(pista com imagem)</i>" : ""}${h.imagemResposta ? " <i>(resposta com imagem)</i>" : ""}</div>${segredo}${linhas}
       <div class="h-acoes">${!h.dd && !h.liberada ? `<button class="prim" data-a="liberar">Liberar buzina e cronômetro</button>` : ""}
         ${h.revelada ? "" : `<button data-a="revelar">Mostrar resposta no telão</button>`}
@@ -354,8 +356,9 @@ function aoMudarEstado(e) {
   if (FASES_FORM.includes(e.fase)) { rodada = e.rodada; mostrarForm(e); return; }
   esconderForm();
   if (e.rodada !== rodada) {           // pista nova: zera tudo
-    rodada = e.rodada; liberarLocal = null; pendentes = []; bloqueadoAte = 0; enviado = false;
-    clearTimeout(timerVerde); clearTimeout(timerBloq);
+    rodada = e.rodada; liberarLocal = null; pendentes = []; enviado = false;
+    herdado = emBloqueio() ? bloqueadoAte : 0;   // a penalidade continua valendo na pista seguinte
+    clearTimeout(timerVerde);
     if (e.fase === "leitura") sincronizar();
   }
   if (e.fase === "aguardando") { pintar("leitura", "Aguarde a pista", ""); return; }
@@ -442,18 +445,18 @@ $("#botao").addEventListener("pointerdown", ev => {
   if (enviado || !["leitura", "liberado"].includes(estado.fase)) return;
   pendentes.push(performance.timeOrigin + ev.timeStamp);
   avaliar();
-  if (!enviado && liberarLocal === null) {  // o telão ainda não liberou: quase certamente antecipado
-    bloqueadoAte = agora() + cfg.bloqueio; mostrarBloqueio();
+  if (!enviado && liberarLocal === null && !emBloqueio()) {  // o telão ainda não liberou: antecipado
+    bloqueadoAte = agora() + cfg.bloqueio; avisarCedo(); mostrarBloqueio();
   }
 }, { passive: false });
 
 function avaliar() {
   if (liberarLocal === null) return;
   // reavalia os toques em ordem: antes da liberação = bloqueio; depois = vale o primeiro fora do bloqueio
-  let bloq = 0;
+  let bloq = Math.max(herdado, bloqueadoAte); // inclui bloqueio de toques já descartados e o da pista anterior
   for (const t of pendentes) {
     if (t < bloq) continue;
-    if (t < liberarLocal) { bloq = t + cfg.bloqueio; continue; }
+    if (t < liberarLocal) { bloq = t + cfg.bloqueio; avisarCedo(); continue; }
     enviar(t - liberarLocal); return;
   }
   bloqueadoAte = Math.max(bloqueadoAte, bloq);
@@ -468,14 +471,28 @@ function enviar(reacao) {
   vibrar(40);
 }
 
+// Avisa o telão (uma vez por pista) que este jogador apertou antes da hora.
+function avisarCedo() {
+  if (avisouCedo === rodada) return;
+  avisouCedo = rodada;
+  set(ref(db, `salas/${codigo}/antecipados/${rodada}/${eu.id}`), { nome: eu.nome, equipe: eu.equipe ?? null, em: serverTimestamp() });
+}
 function mostrarBloqueio() {
-  pintar("bloqueado", "Cedo demais!", "Bloqueado por meio segundo");
-  vibrar(200);
-  clearTimeout(timerBloq);
+  const resta = () => Math.max(0, Math.ceil((bloqueadoAte - agora()) / 1000));
+  pintar("bloqueado", "Cedo demais!", `Buzina bloqueada por ${resta()} s`);
+  if (!contagemBloq) vibrar(200);
+  clearTimeout(timerBloq); clearInterval(contagemBloq);
+  contagemBloq = setInterval(() => {
+    if (enviado || !emBloqueio()) { clearInterval(contagemBloq); contagemBloq = null; if ($("#botaoSub").textContent.startsWith("Buzina bloqueada")) $("#botaoSub").textContent = ""; return; }
+    $("#botaoSub").textContent = `Buzina bloqueada por ${resta()} s`;
+  }, 250);
   timerBloq = setTimeout(() => {
+    clearInterval(contagemBloq); contagemBloq = null;
+    if ($("#botaoSub").textContent.startsWith("Buzina bloqueada")) $("#botaoSub").textContent = "";
     if (enviado) return;
-    if (liberarLocal !== null && agora() >= liberarLocal) pintar("liberado", "BUZINA!", "");
-    else pintar("leitura", "Leitura da pista", "Espere o telão ficar verde");
+    if (!["leitura", "liberado", "resultado"].includes(estado.fase)) return;
+    if (liberarLocal !== null && agora() >= liberarLocal && estado.fase === "liberado") pintar("liberado", "BUZINA!", "");
+    else if (estado.fase === "leitura") pintar("leitura", "Leitura da pista", "Espere o telão ficar verde");
   }, Math.max(0, bloqueadoAte - agora()));
 }
 

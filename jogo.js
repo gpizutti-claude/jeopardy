@@ -729,7 +729,8 @@ function publicarHost() {
       const ddAberto = $("#dd").classList.contains("aberta");
       Object.assign(h, { tipo: "pista", cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem, imagemResposta: !!atual.imagemResposta,
         valor: atual.valor, dd: !!atual.dd, ddEquipe: atual.ddEquipe ?? null,
-        liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada") });
+        liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada"),
+        antecipados: window.salaEventos?.antecipados?.() || [] });
       if (atual.dd && atual.ddEquipe == null) Object.assign(h, {
         ddFase: ddAberto && $("#dd").classList.contains("instrucoes") ? "aposta" : "animacao",
         ddSel: $("#ddEquipe") ? +$("#ddEquipe").value : (estado.controle ?? 0), ddValor: $("#ddValor")?.value || "",
