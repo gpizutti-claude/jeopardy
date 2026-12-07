@@ -23,7 +23,7 @@
   #jogo { padding: 0; }
   #topo { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 14px; background: rgba(0,0,0,.3); }
   #sinal { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #888; margin-right: 6px; }
-  #botao { flex: 1; margin: 14px; border-radius: 28px; border: 0; color: #fff; font-size: 34px; font-weight: 800;
+  #botao { flex: 1; margin: 14px 26px 26px; /* longe das bordas, onde a mão encosta ao segurar o celular */ border-radius: 28px; border: 0; color: #fff; font-size: 34px; font-weight: 800;
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center;
     background: #2a336b; transition: background .05s; touch-action: none; }
   #botao small { font-size: 17px; font-weight: 500; opacity: .9; }
@@ -133,6 +133,9 @@ const salvarEu = () => { try { localStorage.setItem(CHAVE, JSON.stringify(eu)); 
 
 let cfg = { ...CFG_PADRAO }, offset = 0, estado = {}, rodada = -1;
 let liberarLocal = null, pendentes = [], bloqueadoAte = 0, herdado = 0, enviado = false, timerVerde = null, timerBloq = null, contagemBloq = null, avisouCedo = null;
+let online = true, ignorarAte = 0; // sem conexão, toques são recusados; ao voltar ao app, toques são ignorados por um instante
+const CHAVE_BLOQ = "jeopardy-bloqueio-v1"; // a penalidade sobrevive a recarregar a página
+try { const ms = +localStorage.getItem(CHAVE_BLOQ) - Date.now(); if (ms > 0) bloqueadoAte = performance.timeOrigin + performance.now() + ms; } catch (_) {}
 
 async function iniciar() {
   if (!codigo) { mostrar("entrada"); $("#entrar").disabled = true; $("#erro").textContent = "Link sem código de sala. Leia o QR code do telão."; return; }
@@ -193,9 +196,11 @@ async function entrar(auto) {
     conectado = true;
     onValue(ref(db, ".info/connected"), async s => {
       $("#sinal").style.background = s.val() ? "#1fa463" : "#d93a3a";
-      if (!s.val()) return;
+      online = !!s.val();
+      if (!online) { pendentes = []; if (!enviado) pintar("bloqueado", "Sem conexão", "Reconectando… não toque agora"); return; }
       await onDisconnect(minha).update({ online: false });
       await registrar();
+      ignorarAte = agora() + 400; repintar(); sincronizar();
     });
     // o telão confirma a equipe (inclusive a criada agora) ou avisa que ela foi removida
     onValue(minha, s => {
@@ -338,14 +343,19 @@ function desenharHost(h) {
 $("#hOcultar").onclick = () => { const o = document.body.classList.toggle("oculto"); $("#hOcultar").textContent = o ? "Mostrar respostas" : "Ocultar respostas"; };
 
 let sincronizando = null;
-function sincronizar() { return sincronizando ||= medir().finally(() => { sincronizando = null; }); }
+// Enquanto o relógio sincroniza, os toques ficam guardados e só são avaliados no fim (o tempo de reação não muda).
+function sincronizar() {
+  return sincronizando ||= medir().finally(() => {
+    sincronizando = null;
+    if (estado.liberarEm && rodada === estado.rodada) programarLiberacao(estado.liberarEm);
+  });
+}
 async function medir() {
   try {
     const m = await medirRelogio(`salas/${codigo}/relogio/${eu.id}`, 5);
     offset = m.offset;
     $("#ping").textContent = `ping ${Math.round(m.rtt)} ms`;
     $("#sinal").style.background = m.rtt < 150 ? "#1fa463" : m.rtt < 400 ? "#f4c542" : "#d93a3a";
-    if (estado.liberarEm && rodada === estado.rodada) programarLiberacao(estado.liberarEm);
   } catch (e) { $("#ping").textContent = "sem sincronia"; }
 }
 
@@ -361,6 +371,7 @@ function aoMudarEstado(e) {
     clearTimeout(timerVerde);
     if (e.fase === "leitura") sincronizar();
   }
+  if (!online) { pintar("bloqueado", "Sem conexão", "Reconectando… não toque agora"); return; }
   if (e.fase === "aguardando") { pintar("leitura", "Aguarde a pista", ""); return; }
   if (e.fase === "leitura" && !enviado && !emBloqueio()) pintar("leitura", "Leitura da pista", "Espere o telão ficar verde");
   if (e.liberarEm && liberarLocal === null) programarLiberacao(e.liberarEm);
@@ -370,7 +381,7 @@ function aoMudarEstado(e) {
 function programarLiberacao(liberarEm) {
   liberarLocal = liberarEm - offset;
   clearTimeout(timerVerde);
-  timerVerde = setTimeout(() => { if (!enviado && !emBloqueio()) pintar("liberado", "BUZINA!", ""); }, Math.max(0, liberarLocal - agora()));
+  timerVerde = setTimeout(() => { if (!enviado && !emBloqueio() && online && estado.fase === "liberado" && rodada === estado.rodada) pintar("liberado", "BUZINA!", ""); }, Math.max(0, liberarLocal - agora()));
   avaliar();
 }
 
@@ -441,7 +452,10 @@ function mostrarForm(e) {
 const emBloqueio = () => agora() < bloqueadoAte;
 $("#botao").addEventListener("pointerdown", ev => {
   ev.preventDefault();
+  if (!ev.isTrusted || !ev.isPrimary) return;          // só o primeiro dedo de um toque real
   pedirTelaAcesa();
+  if (document.hidden || agora() < ignorarAte) return; // toque que "vazou" ao voltar ao app ou desbloquear a tela
+  if (!online) { pintar("bloqueado", "Sem conexão", "Reconectando… não toque agora"); return; }
   if (enviado || !["leitura", "liberado"].includes(estado.fase)) return;
   pendentes.push(performance.timeOrigin + ev.timeStamp);
   avaliar();
@@ -451,7 +465,7 @@ $("#botao").addEventListener("pointerdown", ev => {
 }, { passive: false });
 
 function avaliar() {
-  if (liberarLocal === null) return;
+  if (liberarLocal === null || sincronizando) return;
   // reavalia os toques em ordem: antes da liberação = bloqueio; depois = vale o primeiro fora do bloqueio
   let bloq = Math.max(herdado, bloqueadoAte); // inclui bloqueio de toques já descartados e o da pista anterior
   for (const t of pendentes) {
@@ -478,6 +492,7 @@ function avisarCedo() {
   set(ref(db, `salas/${codigo}/antecipados/${rodada}/${eu.id}`), { nome: eu.nome, equipe: eu.equipe ?? null, em: serverTimestamp() });
 }
 function mostrarBloqueio() {
+  try { localStorage.setItem(CHAVE_BLOQ, String(Date.now() + Math.max(0, bloqueadoAte - agora()))); } catch (_) {}
   const resta = () => Math.max(0, Math.ceil((bloqueadoAte - agora()) / 1000));
   pintar("bloqueado", "Cedo demais!", `Buzina bloqueada por ${resta()} s`);
   if (!contagemBloq) vibrar(200);
@@ -501,7 +516,28 @@ function pintar(classe, texto, sub) { $("#botao").className = classe; $("#botaoT
 function vibrar(p) { try { navigator.vibrate?.(p); } catch (_) {} }
 let trava = null;
 async function pedirTelaAcesa() { try { if (!trava && navigator.wakeLock) { trava = await navigator.wakeLock.request("screen"); trava.onrelease = () => trava = null; } } catch (_) {} }
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { trava = null; pedirTelaAcesa(); sincronizar(); } });
+// Minimizar o Chrome ou bloquear a tela: o navegador congela a página e pode derrubar a conexão.
+// Ao voltar: ignora toques por um instante, refaz a sincronia do relógio (que pode ter parado) e redesenha o estado atual.
+function aoVoltar() {
+  if (document.hidden) return;
+  ignorarAte = agora() + 700; trava = null; pedirTelaAcesa();
+  pendentes = [];
+  repintar(); sincronizar();
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) pendentes = []; else aoVoltar(); });
+window.addEventListener("pageshow", ev => { if (ev.persisted) aoVoltar(); });
+document.addEventListener("resume", aoVoltar);
+// Redesenha o botão a partir do último estado recebido, sem reiniciar a rodada.
+function repintar() {
+  if (!estado || FASES_FORM.includes(estado.fase) || !$("#jogo").classList.contains("ativa")) return;
+  if (!online) return pintar("bloqueado", "Sem conexão", "Reconectando… não toque agora");
+  if (estado.fase === "resultado") return mostrarResultado(estado.resultado || []);
+  if (enviado) return pintar("enviado", "Toque enviado!", "");
+  if (emBloqueio()) return mostrarBloqueio();
+  if (estado.fase === "aguardando") return pintar("leitura", "Aguarde a pista", "");
+  if (estado.fase === "liberado" && liberarLocal !== null && agora() >= liberarLocal) return pintar("liberado", "BUZINA!", "");
+  if (["leitura", "liberado"].includes(estado.fase)) pintar("leitura", "Leitura da pista", "Espere o telão ficar verde");
+}
 
 window.__buzina = () => ({ offset, liberarLocal, rodada, enviado, pendentes, bloqueadoAte, agora: agora() }); // diagnóstico
 $("#entrar").onclick = () => entrar(false);

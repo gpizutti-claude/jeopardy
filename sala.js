@@ -17,7 +17,10 @@ async function abrirSala(reaproveitar) {
   codigo = reaproveitar || novoCodigo();
   try { localStorage.setItem(CHAVE_SALA, codigo); } catch (_) {}
   if (!reaproveitar) await set(ref(db, `salas/${codigo}`), { criadaEm: serverTimestamp(), cfg, equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } });
-  else await update(ref(db, `salas/${codigo}`), { cfg, equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 } }); // cfg atualiza salas antigas (ex.: penalidade)
+  // Ao retomar a sala, apaga toques, apostas e avisos de jogos anteriores: o número da rodada recomeçava
+  // ao recarregar o telão, e um toque antigo aparecia como buzina nova ("buzina sozinha").
+  else await update(ref(db, `salas/${codigo}`), { cfg, equipes: nomesEquipes(), estado: { fase: "aguardando", rodada: 0 },
+    toques: null, antecipados: null, ddAposta: null, final: null });
   const m = await medirRelogio(`salas/${codigo}/relogio/telao`); offset = m.offset; rtt = m.rtt;
   pararSala.forEach(f => f()); ultimoComando = undefined;
   pararSala = [
@@ -102,7 +105,8 @@ function novaRodada() {
   clearTimeout(timerJanela); timerJanela = null; clearTimeout(timerVerde); timerVerde = null;
   janelaFechada = false; ultimosToques = null; ranking = [];
   $("#pista")?.classList.remove("buzina-liberada");
-  return ++rodada;
+  rodada = Math.max(rodada + 1, Date.now()); // número único: não repete ao recarregar o telão
+  return rodada;
 }
 
 // ---------- Buzina ----------
@@ -110,10 +114,10 @@ function pistaAberta() {
   if (!codigo) return;
   novaRodada();
   est({ fase: "leitura", rodada, liberarEm: null, resultado: null, dd: null, final: null });
-  const r = rodada;
+  const r = rodada, abertaEm = agora() + offset;
   pararCedo = onValue(ref(db, `salas/${codigo}/antecipados/${r}`), s => {
     if (r !== rodada) return;
-    antecipados = Object.values(s.val() || {}).sort((a, b) => (a.em || 0) - (b.em || 0));
+    antecipados = Object.values(s.val() || {}).filter(a => (a.em || 0) >= abertaEm - 5000).sort((a, b) => (a.em || 0) - (b.em || 0));
     desenharRanking(); window.jeopardy?.publicarHost?.();
   });
   desenharRanking();
@@ -125,13 +129,19 @@ function liberar(aoVerde) {
   timerVerde = setTimeout(() => { if (r === rodada) { $("#pista").classList.add("buzina-liberada"); aoVerde?.(); } }, Math.max(0, liberarEm - offset - agora()));
   pararToques = onValue(ref(db, `salas/${codigo}/toques/${r}`), s => {
     if (r !== rodada) return;
-    const toques = s.val(); if (!toques) return;
+    const toques = validos(s.val(), liberarEm); if (!toques) return;
     ultimosToques = toques;
     if (!timerJanela && !janelaFechada) timerJanela = setTimeout(() => { janelaFechada = true; publicar(ultimosToques); }, cfg.janela);
     else if (janelaFechada) publicar(toques); // toque atrasado: reordena
   });
   desenharRanking("liberando");
   return true;
+}
+// Só vale toque de jogador da sala, gravado no servidor depois da liberação (com folga para o relógio).
+function validos(toques, liberarEm) {
+  const ok = Object.entries(toques || {}).filter(([id, t]) => jogadores[id] && typeof t?.reacao === "number" && t.reacao >= 0 && t.reacao < 60000
+    && typeof t.em === "number" && t.em >= liberarEm - 1500);
+  return ok.length ? Object.fromEntries(ok) : null;
 }
 function publicar(toques) {
   ranking = classificar(toques, jogadores, cfg);
