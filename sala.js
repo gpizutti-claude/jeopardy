@@ -169,14 +169,14 @@ function desenharRanking(situacao) {
 }
 
 // ---------- Daily Double ----------
-function dailyDouble(equipe, max) {
+function dailyDouble(equipe, max, min = 5) {
   if (!codigo) return;
   if (!pararExtra || window.__ddRodada !== rodada) {
     novaRodada(); window.__ddRodada = rodada;
     const r = rodada;
     pararExtra = onValue(ref(db, `salas/${codigo}/ddAposta/${r}`), s => { const v = s.val(); if (v != null && r === rodada) window.aoApostaDD?.(v.valor); });
   }
-  est({ fase: "dd", rodada, dd: { equipe, max }, liberarEm: null, resultado: null });
+  est({ fase: "dd", rodada, dd: { equipe, max, min }, liberarEm: null, resultado: null });
 }
 function dailyDoubleFim() { if (codigo) est({ fase: "dd-pista" }); }
 

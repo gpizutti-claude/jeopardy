@@ -394,6 +394,7 @@ function abrirCasa(ci, l, botao) {
   const cat = estado.painel.rodadas[estado.rodada][ci], pista = cat.pistas[l];
   const k = `${estado.rodada}-${ci}-${l}`;
   atual = { k, valor: VALORES[estado.rodada][l], cat: cat.nome, ...normPista(pista), dd: !!estado.dailyDoubles[k] };
+  atual.valorCasa = atual.valor;
   if (botao) {
     const r = botao.getBoundingClientRect();
     $("#pista").style.setProperty("--ox", `${r.left + r.width / 2}px`); $("#pista").style.setProperty("--oy", `${r.top + r.height / 2}px`);
@@ -528,7 +529,10 @@ function somDailyDouble() {
 // =====================================================================
 // DAILY DOUBLE
 // =====================================================================
-function maxDD(i) { return Math.max(estado.equipes[i].pontos, Math.max(...VALORES[estado.rodada])); }
+// Aposta do Daily Double: mínimo = valor original da casa; máximo = todo o placar da equipe.
+// Se o placar for menor que o valor da casa (ou negativo), a aposta é exatamente o valor da casa.
+function minDD() { return atual?.valorCasa ?? atual?.valor ?? 100; }
+function maxDD(i) { return Math.max(estado.equipes[i].pontos, minDD()); }
 function abrirDailyDouble() {
   const dd = $("#dd"); dd.className = "sobre aberta animando";
   somDailyDouble();
@@ -540,22 +544,24 @@ function instrucoesDD() {
   $("#ddCaixa").innerHTML = `
     <p><b>${esc(atual.cat)}</b></p>
     <p>A equipe que escolheu esta casa responde <b>sozinha</b>, sem buzina, e é <b>obrigada a responder</b>.
-       Ela aposta quanto quiser: de $5 até o seu placar ou até o maior valor do painel, o que for maior.
+       A aposta vai do valor desta casa ($${minDD()}) até tudo o que a equipe tem no placar
+       (se tiver menos que isso, aposta o valor da casa).
        Se acertar, ganha a aposta; se errar, perde.</p>
     <div class="linha">
       <label>Equipe <select id="ddEquipe">${estado.equipes.map((q, i) => `<option value="${i}" ${i === eq ? "selected" : ""}>${esc(q.nome)}</option>`).join("")}</select></label>
-      <span>Aposta máxima: <span class="max" id="ddMax"></span></span>
+      <span>Aposta: <span class="max" id="ddMax"></span></span>
     </div>
     <div class="linha">
-      <input id="ddValor" type="number" min="5" step="100" placeholder="aposta" inputmode="numeric">
+      <input id="ddValor" type="number" min="${minDD()}" step="100" value="${minDD()}" placeholder="aposta" inputmode="numeric">
       <button class="btn ouro" id="ddOk" style="font-size:22px">Mostrar pista</button>
     </div>
     <p class="nota" id="ddNota" style="font-size:.75em;opacity:.8"></p>`;
   const atualizar = () => {
-    const i = +$("#ddEquipe").value, max = maxDD(i);
-    $("#ddMax").textContent = "$" + max; $("#ddValor").max = max;
+    const i = +$("#ddEquipe").value, max = maxDD(i), min = minDD();
+    $("#ddMax").textContent = min === max ? `$${min}` : `de $${min} até $${max}`; $("#ddValor").max = max;
+    const v = +$("#ddValor").value; if (!(v >= min && v <= max)) $("#ddValor").value = min;
     $("#ddNota").textContent = window.salaEventos?.ativa() ? "Os celulares desta equipe também podem digitar a aposta." : "";
-    window.salaEventos?.dailyDouble?.(i, max);
+    window.salaEventos?.dailyDouble?.(i, max, min);
     publicarHost();
   };
   $("#ddEquipe").onchange = atualizar; atualizar();
@@ -566,9 +572,9 @@ function instrucoesDD() {
 }
 window.aoApostaDD = v => { const c = $("#ddValor"); if (c && atual?.dd) { c.value = v; c.animate([{ background: "#ffe066" }, { background: "#fff" }], 600); publicarHost(); } };
 function confirmarDD() {
-  const i = +$("#ddEquipe").value, max = maxDD(i);
+  const i = +$("#ddEquipe").value, max = maxDD(i), min = minDD();
   let v = Math.round(+$("#ddValor").value);
-  if (!(v >= 5)) { $("#ddNota").textContent = "Digite uma aposta de pelo menos $5."; publicarHost(); return; }
+  if (!(v >= min)) { $("#ddNota").textContent = `A aposta mínima é $${min}, o valor desta casa.`; publicarHost(); return; }
   if (v > max) { $("#ddNota").textContent = `A aposta máxima é $${max}.`; publicarHost(); return; }
   atual.valor = v; atual.ddEquipe = i;
   $("#dd").className = "sobre";
@@ -816,7 +822,7 @@ function publicarHost() {
       if (atual.dd && atual.ddEquipe == null) Object.assign(h, {
         ddFase: ddAberto && $("#dd").classList.contains("instrucoes") ? "aposta" : "animacao",
         ddSel: $("#ddEquipe") ? +$("#ddEquipe").value : (estado.controle ?? 0), ddValor: $("#ddValor")?.value || "",
-        ddMax: estado.equipes.map((_, i) => maxDD(i)), ddNota: $("#ddNota")?.textContent || "" });
+        ddMax: estado.equipes.map((_, i) => maxDD(i)), ddMin: minDD(), ddNota: $("#ddNota")?.textContent || "" });
     } else if (estado?.painel) {
       const r = estado.rodada, cats = estado.painel.rodadas[r] || [];
       Object.assign(h, { tipo: "painel", rodada: r, temR2: !!estado.painel.rodadas[2], temFinal: !!estado.painel.final, controle: estado.controle ?? null,
@@ -837,7 +843,9 @@ window.aoComandoApresentador = c => {
   }
   if ($("#menu").classList.contains("ativa")) {
     fecharModal();
-    if (a === "comecar") comecar(menu.modo);
+    if (a === "menuOpcao" && ["segFormato", "segFinal", "segDD"].includes(c.seg))
+      document.querySelector(`#${c.seg} button[data-v="${c.v}"]`)?.click();
+    else if (a === "comecar") comecar(menu.modo);
     else if (a === "continuar") $("#menuContinuar").click();
     publicarHost(); return;
   }
