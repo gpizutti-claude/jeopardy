@@ -16,7 +16,7 @@ Jogo estilo Jeopardy para o navegador, com buzina pelo celular. Site: https://gp
 1. No menu, escolha as equipes e a origem do painel: sorteio do banco (por tema), Excel no modelo `modelos/Modelo_Quiz_Show.xlsx` (botão "Baixar modelo do Excel" no menu; o arquivo antigo `JeopardyQuestionTemplate` continua aceito) ou painel de exemplo.
 2. "Abrir sala" mostra o QR code para os celulares.
 3. Clique numa casa, leia a pista e aperte **Espaço**: as buzinas são liberadas e o cronômetro de 10 s começa sozinho. **R** mostra a resposta e a explicação; **Esc** volta ao painel.
-4. Há um Daily Double escondido em cada rodada. A equipe que o encontra aposta (pelo telão ou pelo celular) e responde sozinha.
+4. Há um Daily Double escondido em cada rodada (pode ser desligado no menu, passo 2). A equipe que o encontra aposta (pelo telão ou pelo celular) e responde sozinha. A aposta vai do valor da casa até todo o placar da equipe; com placar menor que o valor da casa (ou negativo), aposta o valor da casa. O campo já vem preenchido com o valor da casa.
 5. Na pergunta final, cada equipe aposta e responde pelo celular, em segredo. O telão revela todas as respostas juntas, e o apresentador marca acerto ou erro.
 
 ## Banco de questões
