@@ -109,11 +109,11 @@ function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); }
 function carregar() { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (_) { return null; } }
 function historico() { try { return JSON.parse(localStorage.getItem(CHAVE_HIST)) || []; } catch (_) { return []; } }
 
-function novoJogo(painel, nomesEquipes) {
-  const e = { tela: "jogo", painel, rodada: 1, usadas: {}, controle: null, dailyDoubles: {},
+function novoJogo(painel, nomesEquipes, comDD = true) {
+  const e = { tela: "jogo", painel, rodada: 1, usadas: {}, controle: null, dailyDoubles: {}, semDD: !comDD,
     equipes: nomesEquipes.map(nome => ({ nome, pontos: 0 })) };
   for (const r of [1, 2]) {   // um Daily Double por painel, fora da linha de menor valor
-    if (!painel.rodadas[r]) continue;
+    if (!comDD || !painel.rodadas[r]) continue;
     e.dailyDoubles[`${r}-${Math.floor(Math.random() * 6)}-${1 + Math.floor(Math.random() * 4)}`] = true;
   }
   return e;
@@ -124,7 +124,7 @@ function mostrarTela(id) { document.querySelectorAll(".tela").forEach(t => t.cla
 // MENU
 // =====================================================================
 let banco = [], prontos = [], painelExcel = null, equipesMenu = null;
-const menu = { modo: "sortear", formato: "unico", final: true, temas: null, fora: new Set(), pronto: null };
+const menu = { modo: "sortear", formato: "unico", final: true, dd: true, temas: null, fora: new Set(), pronto: null };
 // Subcategorias escolhidas: todas as dos grandes grupos marcados, menos as desmarcadas (menu.fora).
 const categoriasEscolhidas = () => [...new Set(banco.filter(q => menu.temas?.has(q.tema) && !menu.fora.has(q.categoria)).map(q => q.categoria))];
 
@@ -181,6 +181,7 @@ function segmentado(id, aoMudar) {
 }
 segmentado("#segFormato", v => { menu.formato = v; atualizarViabilidade(); });
 segmentado("#segFinal", v => { menu.final = v === "sim"; });
+segmentado("#segDD", v => { menu.dd = v === "sim"; });
 $("#usarExemplo").onclick = () => comecar("exemplo");
 
 // ---- banco de questões ----
@@ -322,7 +323,7 @@ function comecar(modo) {
     const ids = Banco.idsDoJogo(painel);
     try { localStorage.setItem(CHAVE_HIST, JSON.stringify([...new Set([...historico(), ...ids])])); } catch (_) {}
   }
-  estado = novoJogo(painel, nomes);
+  estado = novoJogo(painel, nomes, menu.dd);
   salvar(); entrarNoJogo();
   if (painel.avisos?.length) setTimeout(() => aviso(painel.avisos.join(" ")), 300);
 }
@@ -756,7 +757,7 @@ function reiniciarPainel() {
     <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="confReiniciar">Reiniciar painel</button></div>`);
   $("#confReiniciar").onclick = () => {
     fecharModal(); if (atual) { atual = null; pararCrono(); $("#pista").className = "sobre"; $("#dd").className = "sobre"; window.salaEventos?.pistaFechada(); }
-    const novo = novoJogo(estado.painel, estado.equipes.map(q => q.nome));
+    const novo = novoJogo(estado.painel, estado.equipes.map(q => q.nome), !estado.semDD);
     estado.usadas = {}; estado.dailyDoubles = novo.dailyDoubles; estado.controle = null; estado.rodada = 1; estado.ultima = null;
     estado.equipes.forEach(q => { q.pontos = 0; });
     salvar(); desenharTudo(); window.salaEventos?.equipesMudaram?.(); publicarHost();
@@ -798,7 +799,7 @@ function publicarHost() {
     const h = { tipo: "nenhuma", modal, equipes: !naMenu && estado ? estado.equipes.map(q => ({ nome: q.nome, pontos: q.pontos })) : [] };
     if (naMenu) {
       const salvo = carregar();
-      Object.assign(h, { tipo: "menu", continuar: !!salvo?.painel, modo: menu.modo, formato: menu.formato, final: menu.final,
+      Object.assign(h, { tipo: "menu", continuar: !!salvo?.painel, modo: menu.modo, formato: menu.formato, final: menu.final, dd: menu.dd,
         temas: menu.temas ? [...menu.temas] : [], pronto: menu.pronto != null ? prontos[menu.pronto]?.titulo || "" : "", excel: painelExcel?.titulo || "",
         equipesMenu: nomesEquipes() });
     } else if (atual && fin) {

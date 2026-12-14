@@ -278,7 +278,7 @@ function desenharHost(h) {
     const origem = h.modo === "pronto" ? `painel pronto${h.pronto ? `: ${esc(h.pronto)}` : " (nenhum escolhido)"}`
       : h.modo === "excel" ? `Excel${h.excel ? `: ${esc(h.excel)}` : " (nenhum arquivo)"}` : `sorteio do banco${h.temas?.length ? ` (${esc(h.temas.join(", "))})` : ""}`;
     html = `<div class="h-rotulo">Menu do telão</div>
-      <p class="h-pista">Painel: ${origem}<br>Formato: ${h.formato === "duplo" ? "painel duplo" : "painel único"}, ${h.final ? "com" : "sem"} pergunta final<br>Equipes: ${esc((h.equipesMenu || []).join(", "))}</p>
+      <p class="h-pista">Painel: ${origem}<br>Formato: ${h.formato === "duplo" ? "painel duplo" : "painel único"}, ${h.final ? "com" : "sem"} pergunta final, ${h.dd === false ? "sem" : "com"} Daily Double<br>Equipes: ${esc((h.equipesMenu || []).join(", "))}</p>
       <p class="h-nota">As opções são escolhidas no telão. Daqui você começa o jogo com elas.</p>
       <div class="h-acoes"><button class="prim" data-a="comecar">Começar o jogo</button>${h.continuar ? `<button data-a="continuar">Continuar jogo salvo</button>` : ""}</div>`;
   } else if (h.tipo === "painel") {
