@@ -79,6 +79,28 @@ function htmlImagens(s, alt) {
   const l = listaImagens(s);
   return l.map(u => `<img src="${esc(u)}" alt="${esc(alt)}" referrerpolicy="no-referrer" onerror="imagemFalhou(this)">`).join("");
 }
+// Foto em tela cheia: clique numa foto do telão (ou comando do celular do apresentador).
+const foto = { lista: [], i: -1 };
+function abrirFoto(lista, i = 0) {
+  if (!lista.length) return;
+  foto.lista = lista; foto.i = Math.min(Math.max(0, i), lista.length - 1); mostrarFoto();
+}
+function mostrarFoto() {
+  const img = $("#foto img"); img.dataset.tentou = ""; img.onerror = () => imagemFalhou(img);
+  img.src = foto.lista[foto.i];
+  $("#foto .cont").textContent = foto.lista.length > 1 ? `Foto ${foto.i + 1} de ${foto.lista.length} · ← → trocam · Esc fecha` : "Clique ou Esc para fechar";
+  $("#foto").classList.add("aberta"); window.publicarHost?.();
+}
+function proximaFoto(d = 1) { if (foto.i < 0) return; foto.i = (foto.i + d + foto.lista.length) % foto.lista.length; mostrarFoto(); }
+function fecharFoto() { if (foto.i < 0) return; foto.i = -1; $("#foto").classList.remove("aberta"); $("#foto img").removeAttribute("src"); window.publicarHost?.(); }
+function fotoAberta() { return foto.i >= 0; }
+document.addEventListener("click", ev => {
+  if (ev.target.closest("#foto")) { fecharFoto(); return; }
+  const img = ev.target.closest(".imagem img, .figResp img");
+  if (!img) return;
+  const grupo = [...img.parentElement.querySelectorAll("img")];
+  abrirFoto(grupo.map(x => x.currentSrc || x.src), grupo.indexOf(img));
+});
 function porImagens(el, s, alt) {
   el.innerHTML = htmlImagens(s, alt);
   el.style.setProperty("--n", Math.max(1, listaImagens(s).length));
@@ -451,7 +473,7 @@ window.aoResultadoBuzina = lista => {
   desenharAcoes();
 };
 function revelar() { if (!atual) return; $("#pista").classList.add("revelada"); pararCrono(); publicarHost(); }
-function fecharPista() {
+function fecharPista() { fecharFoto();
   if (!atual) return;
   estado.usadas[atual.k] = true;
   atual = null; pararCrono(); salvar();
@@ -645,7 +667,7 @@ function digitarFinal(i) {
     fecharModal(); desenharFinal();
   };
 }
-function sairFinal() {
+function sairFinal() { fecharFoto();
   pararCrono(); $("#pista").prepend($("#timer"));
   $("#final").className = "sobre"; atual = null; fin = null;
   window.salaEventos?.finalLimpar?.(); publicarHost();
@@ -719,6 +741,12 @@ $("#btnTela").onclick = () => document.fullscreenElement ? document.exitFullscre
 document.addEventListener("keydown", ev => {
   if (["INPUT", "SELECT", "TEXTAREA"].includes(ev.target.tagName)) return;
   if ($("#modal").classList.contains("aberto")) { if (ev.key === "Escape") fecharModal(); return; }
+  if (fotoAberta()) {
+    if (ev.key === "Escape" || ev.key === " ") { ev.preventDefault(); fecharFoto(); }
+    else if (ev.key === "ArrowRight") proximaFoto(1);
+    else if (ev.key === "ArrowLeft") proximaFoto(-1);
+    return;
+  }
   if (!atual || atual.final) return;
   if ($("#dd").classList.contains("aberta")) return;
   if (ev.key === "r" || ev.key === "R") revelar();
@@ -752,6 +780,8 @@ function publicarHost() {
     } else if (atual) {
       const ddAberto = $("#dd").classList.contains("aberta");
       Object.assign(h, { tipo: "pista", cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem, imagemResposta: !!atual.imagemResposta,
+        fotos: { pista: listaImagens(atual.imagem).length, resposta: listaImagens(atual.imagemResposta).length },
+        foto: fotoAberta() ? { i: foto.i, n: foto.lista.length } : null,
         valor: atual.valor, dd: !!atual.dd, ddEquipe: atual.ddEquipe ?? null,
         liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada"),
         antecipados: window.salaEventos?.antecipados?.() || [] });
@@ -771,6 +801,12 @@ function publicarHost() {
 window.aoComandoApresentador = c => {
   const a = c.acao, i = +c.equipe, s = c.sinal > 0 ? 1 : -1;
   if (a === "fecharAviso") { fecharModal(); publicarHost(); return; }
+  if (a === "fotoFechar") { fecharFoto(); publicarHost(); return; }
+  if (a === "fotoProx") { proximaFoto(1); publicarHost(); return; }
+  if ((a === "fotoPista" || a === "fotoResposta") && atual) {
+    if (a === "fotoResposta" && !fin) revelar();
+    abrirFoto(listaImagens(a === "fotoPista" ? atual.imagem : atual.imagemResposta), +c.n || 0); publicarHost(); return;
+  }
   if ($("#menu").classList.contains("ativa")) {
     fecharModal();
     if (a === "comecar") comecar(menu.modo);

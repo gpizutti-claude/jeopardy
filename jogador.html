@@ -254,6 +254,18 @@ function comando(acao, extra = {}) {
 }
 // O que o apresentador está digitando não pode sumir quando o telão manda uma atualização.
 let hostContexto = null; const digitados = {};
+// Botões para abrir as fotos em tela cheia no telão.
+function fotosHost(h) {
+  const f = h.fotos || {}, b = [];
+  if (h.foto) {
+    b.push(`<button data-a="fotoFechar">Fechar foto (${h.foto.i + 1} de ${h.foto.n})</button>`);
+    if (h.foto.n > 1) b.push(`<button data-a="fotoProx">Próxima foto</button>`);
+  } else {
+    if (f.pista) b.push(`<button data-a="fotoPista">Foto da pista em tela cheia${f.pista > 1 ? ` (${f.pista})` : ""}</button>`);
+    if (f.resposta) b.push(`<button data-a="fotoResposta">${h.revelada ? "Foto da resposta em tela cheia" : "Revelar e abrir a foto da resposta"}${f.resposta > 1 ? ` (${f.resposta})` : ""}</button>`);
+  }
+  return b.length ? `<div class="h-acoes h-fotos">${b.join("")}</div>` : "";
+}
 function desenharHost(h) {
   const c = $("#hCorpo"), eqs = h.equipes || [];
   const ctx = [h.tipo, h.cat, h.etapa, h.rodada].join("|");
@@ -303,6 +315,7 @@ function desenharHost(h) {
     html = `<div class="h-rotulo">${esc(h.cat)} · ${h.dd ? `Daily Double · aposta $${valor}` : "$" + valor}</div>
       ${h.antecipados?.length ? `<div class="h-cedo">Apertaram antes da hora (bloqueados por 12 s): ${esc(h.antecipados.join(", "))}</div>` : ""}
       <div class="h-pista">${esc(h.pista)}${h.imagem ? " <i>(pista com imagem)</i>" : ""}${h.imagemResposta ? " <i>(resposta com imagem)</i>" : ""}</div>${segredo}${linhas}
+      ${fotosHost(h)}
       <div class="h-acoes">${!h.dd && !h.liberada ? `<button class="prim" data-a="liberar">Liberar buzina e cronômetro</button>` : ""}
         ${h.revelada ? "" : `<button data-a="revelar">Mostrar resposta no telão</button>`}
         <button data-a="fechar">Voltar ao painel</button></div>`;
