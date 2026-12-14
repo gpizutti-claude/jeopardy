@@ -112,12 +112,12 @@
     text-align: center; line-height: 1.22; letter-spacing: -.3px; text-shadow: 3px 3px 0 #000; max-width: 1500px; }
   .com-imagem .texto { font-size: clamp(20px, 2.6vw, 42px); }
   .com-imagem.revelada .imagem { margin-bottom: 1vh; }
-  .com-imagem.revelada .imagem img { max-height: 24vh; }
+  .com-imagem.revelada .imagem img { max-height: 32vh; }
   .com-imagem.revelada .texto { font-size: clamp(16px, 1.8vw, 30px); }
   .com-imagem.revelada .resposta { margin-top: 2vh; }
   .imagem { --n: 1; display: none; gap: 1.5vw; justify-content: center; align-items: center; margin-bottom: 2.5vh; }
   .imagem img, .figResp img { display: block; border: 4px solid #000; box-shadow: 0 8px 24px rgba(0,0,0,.6); background: #fff; }
-  .imagem img { max-height: 46vh; max-width: calc((80vw - (var(--n) - 1) * 1.5vw) / var(--n)); }
+  .imagem img { cursor: zoom-in; max-height: 58vh; max-width: calc((88vw - (var(--n) - 1) * 1.5vw) / var(--n)); }
   .com-imagem .imagem { display: flex; }
   .resposta { margin-top: 4vh; font-family: var(--f-valor); font-size: clamp(28px, 3.8vw, 62px); color: var(--ouro); font-weight: 800;
     text-align: center; text-shadow: 3px 3px 0 #000; display: none; }
@@ -127,7 +127,7 @@
   .figResp { position: relative; display: none; margin: 1.6vh 0 0; }
   .revelada .figResp.tem { display: block; }
   .figResp .imgs { --n: 1; display: flex; gap: 1.5vw; justify-content: center; align-items: center; }
-  .figResp img { max-height: 40vh; max-width: calc((80vw - (var(--n) - 1) * 1.5vw) / var(--n)); }
+  .figResp img { cursor: zoom-in; max-height: 54vh; max-width: calc((88vw - (var(--n) - 1) * 1.5vw) / var(--n)); }
   .figResp figcaption { position: absolute; right: 4px; bottom: 4px; max-width: 90%; font-size: 10px; line-height: 1.2; padding: 2px 5px;
     background: rgba(0,0,0,.55); color: #fff; border-radius: 3px; opacity: .85; }
   .figResp figcaption:empty { display: none; }
@@ -204,6 +204,10 @@
   .podio div:first-child { background: linear-gradient(180deg, #ffe066, var(--ouro)); color: #000; font-weight: 800; font-size: 34px; }
 
   /* ---------- Modal ---------- */
+  #foto { position: fixed; inset: 0; z-index: 25; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.92); cursor: zoom-out; }
+  #foto.aberta { display: flex; }
+  #foto img { max-width: 98vw; max-height: 92vh; object-fit: contain; box-shadow: 0 10px 40px rgba(0,0,0,.8); background: #fff; }
+  #foto .cont { position: absolute; bottom: 1vh; left: 0; right: 0; text-align: center; font-size: 14px; opacity: .8; text-shadow: 1px 1px 2px #000; }
   #modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); display: none; align-items: center; justify-content: center; z-index: 30; }
   #modal.aberto { display: flex; }
   #modal .caixa { background: #fff; color: #111; border-radius: 10px; padding: 20px 24px; max-width: 980px; width: 92vw; max-height: 88vh; overflow: auto; }
@@ -283,6 +287,8 @@
   <div id="topo">
     <h1 id="titulo">QUIZ SHOW</h1>
     <button id="btnMenu">Menu</button>
+    <button id="btnUltima" title="Abre de novo a última pergunta fechada">Reexibir última pergunta</button>
+    <button id="btnReiniciar" title="Devolve todas as perguntas ao painel e zera o placar">Reiniciar painel</button>
     <button data-rodada="1" class="ativo">Rodada 1</button>
     <button data-rodada="2">Rodada 2</button>
     <button id="btnFinal">Pergunta final</button>
@@ -295,6 +301,7 @@
 <input type="file" id="arquivo" accept=".xlsx,.xlsm,.xls">
 <input type="file" id="arquivoBanco" accept=".json">
 
+<div id="foto" title="Clique para fechar"><img alt="Foto em tela cheia"><div class="cont"></div></div>
 <div class="sobre" id="pista">
   <div id="timer"><div class="barra"><i></i></div><b></b></div>
   <div id="ranking"></div>

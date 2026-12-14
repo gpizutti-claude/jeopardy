@@ -79,6 +79,28 @@ function htmlImagens(s, alt) {
   const l = listaImagens(s);
   return l.map(u => `<img src="${esc(u)}" alt="${esc(alt)}" referrerpolicy="no-referrer" onerror="imagemFalhou(this)">`).join("");
 }
+// Foto em tela cheia: clique numa foto do telão (ou comando do celular do apresentador).
+const foto = { lista: [], i: -1 };
+function abrirFoto(lista, i = 0) {
+  if (!lista.length) return;
+  foto.lista = lista; foto.i = Math.min(Math.max(0, i), lista.length - 1); mostrarFoto();
+}
+function mostrarFoto() {
+  const img = $("#foto img"); img.dataset.tentou = ""; img.onerror = () => imagemFalhou(img);
+  img.src = foto.lista[foto.i];
+  $("#foto .cont").textContent = foto.lista.length > 1 ? `Foto ${foto.i + 1} de ${foto.lista.length} · ← → trocam · Esc fecha` : "Clique ou Esc para fechar";
+  $("#foto").classList.add("aberta"); window.publicarHost?.();
+}
+function proximaFoto(d = 1) { if (foto.i < 0) return; foto.i = (foto.i + d + foto.lista.length) % foto.lista.length; mostrarFoto(); }
+function fecharFoto() { if (foto.i < 0) return; foto.i = -1; $("#foto").classList.remove("aberta"); $("#foto img").removeAttribute("src"); window.publicarHost?.(); }
+function fotoAberta() { return foto.i >= 0; }
+document.addEventListener("click", ev => {
+  if (ev.target.closest("#foto")) { fecharFoto(); return; }
+  const img = ev.target.closest(".imagem img, .figResp img");
+  if (!img) return;
+  const grupo = [...img.parentElement.querySelectorAll("img")];
+  abrirFoto(grupo.map(x => x.currentSrc || x.src), grupo.indexOf(img));
+});
 function porImagens(el, s, alt) {
   el.innerHTML = htmlImagens(s, alt);
   el.style.setProperty("--n", Math.max(1, listaImagens(s).length));
@@ -451,9 +473,10 @@ window.aoResultadoBuzina = lista => {
   desenharAcoes();
 };
 function revelar() { if (!atual) return; $("#pista").classList.add("revelada"); pararCrono(); publicarHost(); }
-function fecharPista() {
+function fecharPista() { fecharFoto();
   if (!atual) return;
   estado.usadas[atual.k] = true;
+  if (!atual.final) estado.ultima = atual.k;
   atual = null; pararCrono(); salvar();
   $("#pista").className = "sobre"; $("#dd").className = "sobre";
   window.salaEventos?.pistaFechada();
@@ -645,7 +668,7 @@ function digitarFinal(i) {
     fecharModal(); desenharFinal();
   };
 }
-function sairFinal() {
+function sairFinal() { fecharFoto();
   pararCrono(); $("#pista").prepend($("#timer"));
   $("#final").className = "sobre"; atual = null; fin = null;
   window.salaEventos?.finalLimpar?.(); publicarHost();
@@ -715,10 +738,42 @@ function aviso(t) { abrirModal(`<p>${esc(t)}</p><div class="botoes"><button clas
 
 document.querySelectorAll("#topo [data-rodada]").forEach(b => b.onclick = () => { estado.rodada = +b.dataset.rodada; salvar(); desenharPainel(); });
 $("#btnFinal").onclick = abrirFinal;
+// Reabre a última pergunta fechada (sem Daily Double, para não pedir nova aposta).
+function reexibirUltima() {
+  if (!estado || atual) return;
+  const k = estado.ultima;
+  if (!k) { aviso("Nenhuma pergunta foi fechada ainda neste painel."); return; }
+  const [r, ci, l] = k.split("-").map(Number), cat = estado.painel.rodadas[r]?.[ci];
+  if (!cat) return;
+  if (estado.rodada !== r) { estado.rodada = r; desenharPainel(); }
+  atual = { k, valor: VALORES[r][l], cat: cat.nome, ...normPista(cat.pistas[l]), dd: false, reexibida: true };
+  mostrarPista();
+}
+// Devolve todas as perguntas ao painel e zera o placar, mantendo o mesmo painel e as mesmas equipes.
+function reiniciarPainel() {
+  if (!estado) return;
+  abrirModal(`<h2>Reiniciar painel?</h2><p>Todas as perguntas voltam ao painel, inclusive as já abertas, e o placar de todas as equipes volta a zero. Não dá para desfazer.</p>
+    <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="confReiniciar">Reiniciar painel</button></div>`);
+  $("#confReiniciar").onclick = () => {
+    fecharModal(); if (atual) { atual = null; pararCrono(); $("#pista").className = "sobre"; $("#dd").className = "sobre"; window.salaEventos?.pistaFechada(); }
+    const novo = novoJogo(estado.painel, estado.equipes.map(q => q.nome));
+    estado.usadas = {}; estado.dailyDoubles = novo.dailyDoubles; estado.controle = null; estado.rodada = 1; estado.ultima = null;
+    estado.equipes.forEach(q => { q.pontos = 0; });
+    salvar(); desenharTudo(); window.salaEventos?.equipesMudaram?.(); publicarHost();
+  };
+}
+$("#btnUltima").onclick = reexibirUltima;
+$("#btnReiniciar").onclick = reiniciarPainel;
 $("#btnTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.addEventListener("keydown", ev => {
   if (["INPUT", "SELECT", "TEXTAREA"].includes(ev.target.tagName)) return;
   if ($("#modal").classList.contains("aberto")) { if (ev.key === "Escape") fecharModal(); return; }
+  if (fotoAberta()) {
+    if (ev.key === "Escape" || ev.key === " ") { ev.preventDefault(); fecharFoto(); }
+    else if (ev.key === "ArrowRight") proximaFoto(1);
+    else if (ev.key === "ArrowLeft") proximaFoto(-1);
+    return;
+  }
   if (!atual || atual.final) return;
   if ($("#dd").classList.contains("aberta")) return;
   if (ev.key === "r" || ev.key === "R") revelar();
@@ -752,6 +807,8 @@ function publicarHost() {
     } else if (atual) {
       const ddAberto = $("#dd").classList.contains("aberta");
       Object.assign(h, { tipo: "pista", cat: atual.cat || "", pista: atual.pista || "", resposta: atual.resposta || "", explicacao: atual.explicacao || "", imagem: !!atual.imagem, imagemResposta: !!atual.imagemResposta,
+        fotos: { pista: listaImagens(atual.imagem).length, resposta: listaImagens(atual.imagemResposta).length },
+        foto: fotoAberta() ? { i: foto.i, n: foto.lista.length } : null,
         valor: atual.valor, dd: !!atual.dd, ddEquipe: atual.ddEquipe ?? null,
         liberada: !!atual.liberada, vencedor: atual.vencedor ?? null, julgadas: atual.julgadas || {}, revelada: $("#pista").classList.contains("revelada"),
         antecipados: window.salaEventos?.antecipados?.() || [] });
@@ -771,6 +828,12 @@ function publicarHost() {
 window.aoComandoApresentador = c => {
   const a = c.acao, i = +c.equipe, s = c.sinal > 0 ? 1 : -1;
   if (a === "fecharAviso") { fecharModal(); publicarHost(); return; }
+  if (a === "fotoFechar") { fecharFoto(); publicarHost(); return; }
+  if (a === "fotoProx") { proximaFoto(1); publicarHost(); return; }
+  if ((a === "fotoPista" || a === "fotoResposta") && atual) {
+    if (a === "fotoResposta" && !fin) revelar();
+    abrirFoto(listaImagens(a === "fotoPista" ? atual.imagem : atual.imagemResposta), +c.n || 0); publicarHost(); return;
+  }
   if ($("#menu").classList.contains("ativa")) {
     fecharModal();
     if (a === "comecar") comecar(menu.modo);
