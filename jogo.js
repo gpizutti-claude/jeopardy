@@ -59,6 +59,30 @@ EXEMPLO.rodadas[1].forEach(c => c.pistas.forEach((q, i) => q.dificuldade = ["fac
 let estado = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Imagens: uma célula pode ter vários endereços separados por ";" ou quebra de linha.
+// Links de compartilhamento do Google Drive viram links diretos da imagem.
+const ID_DRIVE = /(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?(?:[^#]*&)?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([\w-]{20,})/;
+function urlImagem(u) {
+  const m = u.match(ID_DRIVE);
+  return m ? `https://lh3.googleusercontent.com/d/${m[1]}=w1600` : u;
+}
+function listaImagens(s) {
+  if (!s) return [];
+  return String(s).split(/[;\n]+|\s+(?=https?:\/\/)/).map(x => x.trim()).filter(Boolean).map(urlImagem);
+}
+// Se o link direto do Drive falhar, tenta a miniatura grande do próprio Drive.
+function imagemFalhou(img) {
+  const m = img.src.match(/lh3\.googleusercontent\.com\/d\/([\w-]+)/);
+  if (m && !img.dataset.tentou) { img.dataset.tentou = "1"; img.src = `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1600`; }
+}
+function htmlImagens(s, alt) {
+  const l = listaImagens(s);
+  return l.map(u => `<img src="${esc(u)}" alt="${esc(alt)}" referrerpolicy="no-referrer" onerror="imagemFalhou(this)">`).join("");
+}
+function porImagens(el, s, alt) {
+  el.innerHTML = htmlImagens(s, alt);
+  el.style.setProperty("--n", Math.max(1, listaImagens(s).length));
+}
 function salvar() { try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (_) {} }
 function carregar() { try { return JSON.parse(localStorage.getItem(CHAVE)); } catch (_) { return null; } }
 function historico() { try { return JSON.parse(localStorage.getItem(CHAVE_HIST)) || []; } catch (_) { return []; } }
@@ -364,12 +388,12 @@ function mostrarPista() {
   pi.className = "sobre aberta" + (atual.imagem ? " com-imagem" : "") + (atual.imagemResposta ? " com-imgresp" : "");
   $("#pRotulo").textContent = atual.dd ? `${atual.cat} · Daily Double de ${estado.equipes[atual.ddEquipe].nome}: $${atual.valor}` : `${atual.cat} · $${atual.valor}`;
   $("#pTexto").textContent = atual.pista;
-  $("#pImagem").src = atual.imagem || ""; $("#pImagem").alt = atual.imagem ? "Imagem da pista" : "";
+  porImagens($("#pImagem"), atual.imagem, "Imagem da pista");
   $("#pResposta").textContent = atual.resposta;
   $("#pExplicacao").textContent = atual.explicacao || "";
   $("#pExplicacao").classList.toggle("tem", !!atual.explicacao);
   $("#pCredito").textContent = atual.credito ? "Imagem: " + atual.credito : "";
-  $("#pImgResp").src = atual.imagemResposta || ""; $("#pFigResp").classList.toggle("tem", !!atual.imagemResposta);
+  porImagens($("#pImgResp"), atual.imagemResposta, "Imagem da resposta"); $("#pFigResp").classList.toggle("tem", !!atual.imagemResposta);
   $("#pCredResp").textContent = atual.creditoResposta || "";
   $("#ranking").innerHTML = "";
   pararCrono();
@@ -562,11 +586,11 @@ function desenharFinal() {
       ${chips("apostas")}
       <div class="acoes"><button class="liberar" id="fPista">Mostrar a pista (${SEG_FINAL} s)</button><button id="fSair">Voltar ao painel</button></div>`;
   } else if (fin.etapa === "pista") {
-    html += `<img class="imagem" src="${esc(f.imagem || "")}" alt=""><div class="texto">${esc(f.pista)}</div>${chips("respostas")}
+    html += `<div class="imagem" style="--n:${Math.max(1, listaImagens(f.imagem).length)}">${htmlImagens(f.imagem, "Imagem da pista")}</div><div class="texto">${esc(f.pista)}</div>${chips("respostas")}
       <div class="acoes"><button class="liberar" id="fRevelar">Encerrar e revelar respostas</button></div>`;
   } else if (fin.etapa === "revelar" || fin.etapa === "correta") {
     html += `<div class="texto" style="font-size:clamp(18px,2vw,30px)">${esc(f.pista)}</div>
-      ${fin.etapa === "correta" ? `<div class="resposta" style="display:block">${esc(f.resposta)}</div>${f.imagemResposta ? `<figure class="figResp tem" style="display:block"><img src="${esc(f.imagemResposta)}" alt=""><figcaption>${esc(f.creditoResposta || "")}</figcaption></figure>` : ""}${f.explicacao ? `<div class="explicacao tem" style="display:block">${esc(f.explicacao)}</div>` : ""}` : ""}
+      ${fin.etapa === "correta" ? `<div class="resposta" style="display:block">${esc(f.resposta)}</div>${f.imagemResposta ? `<figure class="figResp tem" style="display:block"><div class="imgs" style="--n:${Math.max(1, listaImagens(f.imagemResposta).length)}">${htmlImagens(f.imagemResposta, "Imagem da resposta")}</div><figcaption>${esc(f.creditoResposta || "")}</figcaption></figure>` : ""}${f.explicacao ? `<div class="explicacao tem" style="display:block">${esc(f.explicacao)}</div>` : ""}` : ""}
       <div class="cartas">${eqs.map((q, i) => {
         const j = fin.julgadas[i], ap = fin.apostas[i] ?? 0;
         return `<div class="carta ${j ? "julgada" : ""} ${fin.animou ? "" : "anim"}" style="animation-delay:${i * .25}s"><h3>${esc(q.nome)}</h3>
@@ -648,7 +672,7 @@ function lerModelo(wb, nomeArquivo) {
         if (pista || resposta) alguma = true;
         if (!pista) avisos.push(`Rodada ${n}, linha ${l}: pista vazia.`);
         if (!resposta) avisos.push(`Rodada ${n}, linha ${l}: resposta vazia.`);
-        pistas.push({ pista, resposta, explicacao: cel("E", l), imagem: cel("F", l) || null,
+        pistas.push({ pista, resposta, explicacao: cel("E", l), imagem: cel("F", l) || null, imagemResposta: cel("G", l) || null,
           dificuldade: ["facil", "facil", "media", "dificil", "dificil"][k] });
       }
       if (!nome) { nome = `Categoria ${ci + 1}`; if (alguma) avisos.push(`Rodada ${n}, linha ${l0}: categoria sem nome.`); }
@@ -670,7 +694,7 @@ function lerModelo(wb, nomeArquivo) {
 }
 function previa({ painel, avisos }) {
   const tab = n => painel.rodadas[n] ? `<h3>Rodada ${n}</h3><table><tr><th>Categoria</th><th>Valor</th><th>Pista</th><th>Resposta</th><th>Explicação</th></tr>${
-    painel.rodadas[n].flatMap(c => c.pistas.map((p, i) => `<tr><td>${i ? "" : esc(c.nome)}</td><td>${VALORES[n][i]}</td><td>${esc(p.pista)}${p.imagem ? " 🖼" : ""}</td><td>${esc(p.resposta)}</td><td>${esc(p.explicacao)}</td></tr>`)).join("")}</table>` : `<p>Rodada ${n}: vazia.</p>`;
+    painel.rodadas[n].flatMap(c => c.pistas.map((p, i) => `<tr><td>${i ? "" : esc(c.nome)}</td><td>${VALORES[n][i]}</td><td>${esc(p.pista)}${p.imagem ? " 🖼" : ""}</td><td>${esc(p.resposta)}${p.imagemResposta ? " 🖼" : ""}</td><td>${esc(p.explicacao)}</td></tr>`)).join("")}</table>` : `<p>Rodada ${n}: vazia.</p>`;
   abrirModal(`<h2>Prévia: ${esc(painel.titulo)}</h2>
     ${avisos.length ? `<div class="aviso"><b>Avisos (${avisos.length}):</b><ul>${avisos.slice(0, 30).map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>` : "<p>Nenhum problema encontrado.</p>"}
     ${tab(1)}${tab(2)}
