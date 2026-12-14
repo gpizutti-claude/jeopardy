@@ -837,7 +837,9 @@ window.aoComandoApresentador = c => {
   }
   if ($("#menu").classList.contains("ativa")) {
     fecharModal();
-    if (a === "comecar") comecar(menu.modo);
+    if (a === "menuOpcao" && ["segFormato", "segFinal", "segDD"].includes(c.seg))
+      document.querySelector(`#${c.seg} button[data-v="${c.v}"]`)?.click();
+    else if (a === "comecar") comecar(menu.modo);
     else if (a === "continuar") $("#menuContinuar").click();
     publicarHost(); return;
   }

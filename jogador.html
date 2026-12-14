@@ -72,6 +72,7 @@
   .h-aviso span { flex: 1; } .h-aviso button { border: 0; border-radius: 8px; padding: 8px 10px; background: #222; color: #fff; font-weight: 700; }
   .h-topo2 { display: flex; flex-direction: column; gap: 6px; }
   .h-seg { display: flex; gap: 6px; } .h-seg button { flex: 1; border: 2px solid rgba(255,255,255,.25); background: transparent; color: #fff; border-radius: 10px; padding: 10px 6px; font-size: 15px; font-weight: 700; }
+  .h-opcao { margin: 8px 0; }
   .h-seg button.ativo { background: #f4c542; color: #000; border-color: #f4c542; }
   .h-grade { display: grid; gap: 4px; }
   .h-cat { font-size: 10.5px; font-weight: 700; text-align: center; line-height: 1.15; padding: 4px 2px; background: #0b1f8f; border-radius: 6px;
@@ -279,7 +280,11 @@ function desenharHost(h) {
       : h.modo === "excel" ? `Excel${h.excel ? `: ${esc(h.excel)}` : " (nenhum arquivo)"}` : `sorteio do banco${h.temas?.length ? ` (${esc(h.temas.join(", "))})` : ""}`;
     html = `<div class="h-rotulo">Menu do telão</div>
       <p class="h-pista">Painel: ${origem}<br>Formato: ${h.formato === "duplo" ? "painel duplo" : "painel único"}, ${h.final ? "com" : "sem"} pergunta final, ${h.dd === false ? "sem" : "com"} Daily Double<br>Equipes: ${esc((h.equipesMenu || []).join(", "))}</p>
-      <p class="h-nota">As opções são escolhidas no telão. Daqui você começa o jogo com elas.</p>
+      ${[["segFormato", h.formato, [["unico", "Painel único"], ["duplo", "Painel duplo"]]],
+         ["segFinal", h.final ? "sim" : "nao", [["sim", "Com final"], ["nao", "Sem final"]]],
+         ["segDD", h.dd === false ? "nao" : "sim", [["sim", "Com Daily Double"], ["nao", "Sem Daily Double"]]]]
+        .map(([seg, atual, ops]) => `<div class="h-seg h-opcao">${ops.map(([v, t]) => `<button data-seg="${seg}" data-v="${v}" class="${atual === v ? "ativo" : ""}">${t}</button>`).join("")}</div>`).join("")}
+      <p class="h-nota">A origem do painel e os temas são escolhidos no telão. Formato, pergunta final e Daily Double podem ser trocados aqui.</p>
       <div class="h-acoes"><button class="prim" data-a="comecar">Começar o jogo</button>${h.continuar ? `<button data-a="continuar">Continuar jogo salvo</button>` : ""}</div>`;
   } else if (h.tipo === "painel") {
     const n = h.cats.length;
@@ -348,6 +353,7 @@ function desenharHost(h) {
   c.querySelectorAll("[data-i]").forEach(b => b.onclick = () => comando("julgar", { equipe: +b.dataset.i, sinal: +b.dataset.s }));
   c.querySelectorAll("[data-f]").forEach(b => b.onclick = () => comando("julgarFinal", { equipe: +b.dataset.f, sinal: +b.dataset.s }));
   c.querySelectorAll("[data-ci]").forEach(b => b.onclick = () => comando("abrirCasa", { ci: +b.dataset.ci, l: +b.dataset.l }));
+  c.querySelectorAll("[data-seg]").forEach(b => b.onclick = () => comando("menuOpcao", { seg: b.dataset.seg, v: b.dataset.v }));
   c.querySelectorAll("[data-a]").forEach(b => b.onclick = () => comando(b.dataset.a, b.dataset.n ? { n: +b.dataset.n } : {}));
   c.querySelectorAll("[data-pt]").forEach(b => b.onclick = () => { const i = +b.dataset.pt; comando("pontos", { equipe: i, valor: +$("#hPt" + i).value || 0 }); delete digitados["hPt" + i]; });
   $("#hDdEquipe") && ($("#hDdEquipe").onchange = () => { delete digitados.hDdEquipe; comando("ddEquipe", { equipe: +$("#hDdEquipe").value }); });
