@@ -27,7 +27,7 @@ linhas = [
     ("COMO O ARQUIVO É LIDO", "secao"),
     ("• Aba PAINEL: rodada 1 nas linhas 4 a 33 e rodada 2 nas linhas 35 a 64. Cada categoria ocupa 5 linhas seguidas (valores 100 a 500 na rodada 1 e 200 a 1000 na rodada 2).", ""),
     ("• Coluna A: nome da categoria. Basta escrevê-lo na primeira das 5 linhas; repetir nas outras não atrapalha.", ""),
-    ("• Coluna B: valor (já preenchido; não altere). Coluna C: pista. Coluna D: resposta. Coluna E: explicação curta, mostrada depois da resposta (opcional). Coluna F: endereço de uma imagem (opcional, começa com https://).", ""),
+    ("• Coluna B: valor (já preenchido; não altere). Coluna C: pista. Coluna D: resposta. Coluna E: explicação curta, mostrada depois da resposta (opcional). Coluna F: imagem mostrada com a pista; coluna G: imagem mostrada quando a resposta é revelada (ambas opcionais). Use links https ou links de compartilhamento do Google Drive; para várias fotos na mesma casa, separe os links com ponto e vírgula (;). No Drive, a foto ou a pasta precisa estar como “Qualquer pessoa com o link”.", ""),
     ("• A rodada 2 é opcional. Se ela ficar vazia, o painel é jogado como painel único; preenchida, permite o painel duplo, com valores em dobro.", ""),
     ("• Aba PERGUNTA_FINAL: categoria em B1, pista em B3, resposta em B4 e explicação em B5. Se ficar vazia e o banco de questões do site estiver disponível, o site sorteia uma pergunta final.", ""),
     ("• Título do painel: célula B1 da aba PAINEL. Se ficar vazia, o site usa o nome do arquivo.", ""),
@@ -61,26 +61,26 @@ for i, (texto, tipo) in enumerate(linhas, start=1):
 # ---------------------------------------------------------------- PAINEL
 def montar_painel(ws, exemplo=None):
     ws.sheet_view.showGridLines = False
-    larguras = {"A": 26, "B": 8, "C": 60, "D": 28, "E": 48, "F": 30}
+    larguras = {"A": 26, "B": 8, "C": 60, "D": 28, "E": 48, "F": 34, "G": 34}
     for col, w in larguras.items():
         ws.column_dimensions[col].width = w
     ws["A1"] = "Título do painel:"; ws["A1"].font = Font(bold=True)
     ws["B1"].fill = PatternFill("solid", fgColor="FFF6D5"); ws.merge_cells("B1:D1")
     ws["E1"] = "(opcional; se vazio, usa o nome do arquivo)"; ws["E1"].font = Font(italic=True, color="777777")
     ws["A2"] = "RODADA 1 · painel único (100 a 500)"
-    ws["A2"].font = Font(bold=True, color="FFFFFF"); ws["A2"].fill = PatternFill("solid", fgColor=AZUL); ws.merge_cells("A2:F2")
-    cab = ["Categoria", "Valor", "Pista", "Resposta", "Explicação (opcional)", "Imagem: endereço https (opcional)"]
+    ws["A2"].font = Font(bold=True, color="FFFFFF"); ws["A2"].fill = PatternFill("solid", fgColor=AZUL); ws.merge_cells("A2:G2")
+    cab = ["Categoria", "Valor", "Pista", "Resposta", "Explicação (opcional)", "Imagem da pista: link (opcional)", "Imagem da resposta: link (opcional)"]
     for j, t in enumerate(cab, start=1):
         c = ws.cell(row=3, column=j, value=t); c.font = Font(bold=True, color="000000"); c.fill = PatternFill("solid", fgColor=OURO); c.border = borda
     ws.cell(row=34, column=1, value="RODADA 2 · painel duplo (valores em dobro, 200 a 1000) · opcional").font = Font(bold=True, color="FFFFFF")
-    ws.cell(row=34, column=1).fill = PatternFill("solid", fgColor=AZUL); ws.merge_cells("A34:F34")
+    ws.cell(row=34, column=1).fill = PatternFill("solid", fgColor=AZUL); ws.merge_cells("A34:G34")
     for rodada, inicio in ((1, 4), (2, 35)):
         for ci in range(6):
             cor = AZUL2 if ci % 2 == 0 else "FFFFFF"
             for k in range(5):
                 l = inicio + ci * 5 + k
                 ws.cell(row=l, column=2, value=VALORES[rodada][k])
-                for j in range(1, 7):
+                for j in range(1, 8):
                     c = ws.cell(row=l, column=j); c.border = borda; c.alignment = quebra
                     c.fill = PatternFill("solid", fgColor=cor)
                 ws.cell(row=l, column=1).font = Font(bold=(k == 0))
