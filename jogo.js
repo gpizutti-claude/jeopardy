@@ -476,6 +476,7 @@ function revelar() { if (!atual) return; $("#pista").classList.add("revelada"); 
 function fecharPista() { fecharFoto();
   if (!atual) return;
   estado.usadas[atual.k] = true;
+  if (!atual.final) estado.ultima = atual.k;
   atual = null; pararCrono(); salvar();
   $("#pista").className = "sobre"; $("#dd").className = "sobre";
   window.salaEventos?.pistaFechada();
@@ -737,6 +738,32 @@ function aviso(t) { abrirModal(`<p>${esc(t)}</p><div class="botoes"><button clas
 
 document.querySelectorAll("#topo [data-rodada]").forEach(b => b.onclick = () => { estado.rodada = +b.dataset.rodada; salvar(); desenharPainel(); });
 $("#btnFinal").onclick = abrirFinal;
+// Reabre a última pergunta fechada (sem Daily Double, para não pedir nova aposta).
+function reexibirUltima() {
+  if (!estado || atual) return;
+  const k = estado.ultima;
+  if (!k) { aviso("Nenhuma pergunta foi fechada ainda neste painel."); return; }
+  const [r, ci, l] = k.split("-").map(Number), cat = estado.painel.rodadas[r]?.[ci];
+  if (!cat) return;
+  if (estado.rodada !== r) { estado.rodada = r; desenharPainel(); }
+  atual = { k, valor: VALORES[r][l], cat: cat.nome, ...normPista(cat.pistas[l]), dd: false, reexibida: true };
+  mostrarPista();
+}
+// Devolve todas as perguntas ao painel e zera o placar, mantendo o mesmo painel e as mesmas equipes.
+function reiniciarPainel() {
+  if (!estado) return;
+  abrirModal(`<h2>Reiniciar painel?</h2><p>Todas as perguntas voltam ao painel, inclusive as já abertas, e o placar de todas as equipes volta a zero. Não dá para desfazer.</p>
+    <div class="botoes"><button onclick="fecharModal()">Cancelar</button><button class="primario" id="confReiniciar">Reiniciar painel</button></div>`);
+  $("#confReiniciar").onclick = () => {
+    fecharModal(); if (atual) { atual = null; pararCrono(); $("#pista").className = "sobre"; $("#dd").className = "sobre"; window.salaEventos?.pistaFechada(); }
+    const novo = novoJogo(estado.painel, estado.equipes.map(q => q.nome));
+    estado.usadas = {}; estado.dailyDoubles = novo.dailyDoubles; estado.controle = null; estado.rodada = 1; estado.ultima = null;
+    estado.equipes.forEach(q => { q.pontos = 0; });
+    salvar(); desenharTudo(); window.salaEventos?.equipesMudaram?.(); publicarHost();
+  };
+}
+$("#btnUltima").onclick = reexibirUltima;
+$("#btnReiniciar").onclick = reiniciarPainel;
 $("#btnTela").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.addEventListener("keydown", ev => {
   if (["INPUT", "SELECT", "TEXTAREA"].includes(ev.target.tagName)) return;
